@@ -34,6 +34,24 @@ The goals to support the intermediate and advanced paths are:
 
 - <span class="advanced"></span> This is an advanced learning goal.
 
+
+(sec-fundamental-relations)=
+## <span class="elementary"></span> Fundamental relations
+
+The modern underpinning of thermodynamics is statistical mechanics. In classical mechanics, the state of a system is determined by tracking the individual motion of all its particles. To describe properties of macroscopic systems such as fluids, this approach becomes impractical due to the sheer number of particles involved. As a resolution, statistical mechanics describes matter in thermal equilibrium in terms of macroscopic variables such as volume and temperature, while accounting for the underlying particle interactions through a statistical description.
+
+The theory is built around three ensembles, each corresponding to a particular set of physical constraints. A microcanonical ensemble describes a system with a fixed number of particles, volume, and energy, essentially an isolated system. The ensemble comprises all possible system states consistent with these constraints, with each state assumed equally likely. A canonical ensemble describes a system with a fixed number of particles and volume in thermal contact with its surroundings at a specified temperature. Its possible system states can have different energies, and each state is assigned a probability that depends on its energy and the specified temperature. The third, the grand canonical ensemble, also allows the number of particles to vary, describing a system that can exchange both energy and particles with its surroundings.
+
+The striking result of statistical mechanics is that each ensemble provides a function that encodes the underlying physics of the individual particles in terms of the macroscopic variables defining the ensemble. These functions, and their differentials, provide relations between the macroscopic thermodynamic properties of the system.
+
+For a fixed amount of a pure, simple compressible substance in thermodynamic equilibrium, the canonical ensemble leads to the differential relation
+:::{math}
+du=Tds-pdv,
+:::
+referred to as the fundamental relation of thermodynamics. It relates the specific internal energy, temperature, pressure, and specific volume to a quantity $s$ called specific entropy.
+
+
+
 (sec-energy-balance-between-equilibrium-states)=
 ## <span class="elementary"></span> Energy balance between two equilibrium states and the first law
 As the first step in the process of uncovering the thermodynamic framework, one investigates the time integral of the total energy balance {numref}`eq-total-energy-balance-material-volume` over a material volume from one spatially homogenous stationary equilibrium state to another. Between the initial and final states, heating or cooling of the volume is allowed. The fluid may also move in complicated patterns inside the volume, but the movement of the volume boundary is controlled by a specifically tailored external force. A relation is then discovered that associates the change in fluid's specific internal energy to the heat applied per unit mass and the changes in the state variables. In this analysis, gravitational acceleration is omitted to allow formation of spatially homogenous equilibrium states. If necessary, experiments could be conducted in space to suppress gravitational effects on equilibrium states. 
