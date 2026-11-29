@@ -36,7 +36,7 @@ The goals to support the intermediate and advanced paths are:
 
 
 (sec-fundamental-relations)=
-## <span class="elementary"></span> Fundamental relations
+## <span class="elementary"></span> Thermodynamic state functions and relations
 
 The modern underpinning of thermodynamics is statistical mechanics. In classical mechanics, the state of a system is determined by tracking the individual motion of all its particles. To describe properties of macroscopic systems such as fluids, this approach becomes impractical due to the sheer number of particles involved. As a resolution, statistical mechanics describes matter in thermal equilibrium in terms of macroscopic variables such as volume and temperature, while accounting for the underlying particle interactions through a statistical description.
 
@@ -48,7 +48,33 @@ For a fixed amount of a pure, simple compressible substance in thermodynamic equ
 :::{math}
 du=Tds-pdv,
 :::
-referred to as the fundamental relation of thermodynamics. It relates the specific internal energy, temperature, pressure, and specific volume to a quantity $s$ called specific entropy.
+referred to as the fundamental relation of thermodynamics. It relates the specific internal energy, temperature, pressure, and specific volume to a quantity $s$ called specific entropy. At first it might seem that by adopting the statistical mechanics result, one has only made the situation worse for finding an expression for internal energy. After all, the fundamental relation contains a completely new and undetermined state function. The contrary is true, though. The form of the fundamental relation ties the internal energy and entropy together in a specific way which actually reveals an expression for the derivative $(\partial u/\partial v)_T$ in terms of the equation of state.
+
+To see this, subtract the total differential $d(Ts)=Tds+sdT$ from both sides of the fundamental relation and combine it with the total differential of specific internal energy on the left. Then
+:::{math}
+df=d(u-Ts)=-sdT-pdv.
+:::
+Since the left side remains a total differential, $f=u-Ts$ is a function. And since the right side contains the differentials $dT$ and $dv$, the natural coordinates of the function $f$ are $T$ and $v$, meaning
+:::{math}
+df=\left(\frac{\partial f}{\partial T}\right)_vdT+\left(\frac{\partial f}{\partial v}\right)_Tdv
+:::
+the right side then implies that the specific entropy and pressure are derivatives of the function $f$ according to
+:::{math}
+s=-\left(\frac{\partial f}{\partial T}\right)_v,\qquad
+p=-\left(\frac{\partial f}{\partial v}\right)_T
+:::
+Futrher, since second derivatives of differentiable functions are exchangable, the existence of the function $f$ provides the derivative of entropy with respect to specific volume at constant temperature
+:::{math}
+\left(\frac{\partial s}{\partial v}\right)_T=-\frac{\partial}{\partial v}\frac{\partial f}{\partial T}=-\frac{\partial}{\partial T}\frac{\partial f}{\partial v}=\left(\frac{\partial p}{\partial T}\right)_v=\frac{\beta_p}{\kappa_T}
+:::
+If one then considers again the fundamental relation, one finds an expression for the derivative of internal energy with respect to specific volume at constant temperature
+:::{math}
+\begin{aligned}
+&du=Tds-pdv \\
+&\implies \left(\frac{\partial u}{\partial T}\right)_vdT+\left(\frac{\partial u}{\partial v}\right)_Tdv=T\left(\frac{\partial s}{\partial T}\right)_vdT+\left[T\left(\frac{\partial s}{\partial v}\right)_T-p\right]dv\\
+&\implies \left(\frac{\partial u}{\partial v}\right)_T=T\left(\frac{\partial p}{\partial T}\right)_v-p
+\end{aligned}
+:::
 
 
 
