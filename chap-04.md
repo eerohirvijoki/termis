@@ -7,7 +7,7 @@ numbering:
 ---
 
 # 4 Thermodynamic closure
-This chapter establishes the thermodynamic framework that culminates in the Helmholtz and Gibbs specific free energy functions $f$ and $g$ for pure substances. Once these functions are known in terms of their natural variables, the other thermodynamic properties can be obtained through differentiation. This provides the theoretical foundation for thermodynamic property libraries such as pyromat and coolprop. More fundamentally, the differential relations connecting  the specific internal energy $u$, enthalpy $h$, and entropy $s$ to the fluid's state variables temperature $T$, density $\rho$ or specific volume $v$, and pressure $p$ provide the thermodynamic closure required by the fluid equations. The resulting theory is later put to work in deriving convenient engineering relations, and the positioning of this chapter within the overall roadmap is illustrated in {numref}`fig-roadmap-chap-04`.
+This chapter establishes the thermodynamic framework that culminates in the Helmholtz and Gibbs specific free energy functions $f$ and $g$ for pure substances. Once these functions are known in terms of their natural variables, the other thermodynamic properties can be obtained through differentiation. This provides the theoretical foundation for thermodynamic property libraries such as pyromat and coolprop. More fundamentally, the differential relations connecting  the specific internal energy $u$, enthalpy $h$, and entropy $s$ to the fluid's state variables temperature $T$, density $\rho$ or specific volume $v$, and pressure $p$ provide the thermodynamic closure required by the fluid equations. The resulting theory is later put to work in deriving convenient engineering relations. The positioning of this chapter within the overall roadmap is illustrated in {numref}`fig-roadmap-chap-04`.
 
 :::{figure} ./figs/fig-roadmap-chap-04.svg
 :label: fig-roadmap-chap-04
@@ -16,11 +16,11 @@ This chapter establishes the thermodynamic framework that culminates in the Helm
 The positioning of the chapter content with respect to the roadmap.
 :::
 
-Establishing this framework involves considering a restricted class of quasistatic fluid flows for which viscous contributions to the energy balance can be neglected. Under these conditions, the fluid's energy balance takes the form of the first law of thermodynamics. It provides the basis for introducing the specific internal energy as a state function of the thermodynamic variables and relating its derivatives to experimental data obtained during heating of the substance. A related state function, the specific enthalpy, also emerges and plays a fundamental role in energy engineering applications involving steady-flow devices.
+The modern underpinning of thermodynamics is statistical mechanics. In classical mechanics, the state of a system is determined by tracking the individual motion of all its particles. To describe properties of macroscopic systems such as fluids, this approach becomes impractical due to the sheer number of particles involved. As a resolution, statistical mechanics describes matter in thermal equilibrium in terms of macroscopic variables such as volume and temperature, while accounting for the underlying particle interactions through a statistical description.
 
-An observation that, in every neighbourhood of an equilibrium state, there exist states that cannot be reached from it through a quasistatic process without addition or removal of heat, together with Carathéodory's theorem from mathematics, establishes the existence of entropy as a state function. This provides the foundation for the second law of thermodynamics. Although the mathematical argument establishing the existence of entropy is treated as an advanced topic, entropy and the second law are core results of thermodynamics. Once entropy has been introduced, the differential relations between the thermodynamic state functions and their natural variables lead to the specific Helmholtz and Gibbs free energies.
+The theory of statistical mechanics is built around three commonly used ensembles, each corresponding to a particular set of characterizing macroscopic variables and physical constraints. A microcanonical ensemble describes a system with a fixed number of particles, volume, and energy, essentially an isolated system that does not exchange particles or energy with its surroundings. The ensemble itself comprises all possible system states consistent with the constraints, with each state assumed equally likely. A system state in this context is a list of position and momentum vectors of all the particles in the system, and potentially of other degrees of freedom, such as the rigid rotation tensor for many-atomic molecules. A canonical ensemble describes a system with a fixed number of particles and volume that is in thermal contact with its surroundings at a specified temperature, essentially a closed system allowed to exchange energy with its surroundings. Its possible system states can have different energies, and each state is assigned a probability that depends on the state energy and the system temperature. The third, the grand canonical ensemble, also allows the number of particles to vary, describing a system that can exchange both energy and particles with its surroundings. 
 
-The chapter also develops supplementary theoretical foundations underlying these results. The fluid energy balance is first rearranged to classify mechanical contributions volumetric work pressure perturbations, and viscous dissipation, providing a basis for defining quasistatic processes. The path dependence of heat and volumetric work, together with the path independence of the change in internal energy in quasistatic processes, then provide the mathematical justification for internal energy to be a state function. These arguments are discussed in detail in the intermediate and advanced sections, while their results are summarized in the core sections. Readers primarily interested in the core engineering path may therefore skip the intermediate and advanced sections and focus on using the resulting thermodynamic relations to compute properties for a given state.
+The striking result of statistical mechanics is that each ensemble provides a function that encodes the underlying physics of the individual particles in terms of the macroscopic variables defining the ensemble. These functions, and their differentials, provide relations between the macroscopic thermodynamic properties of the system. In core path presented in these notes, this central result from statistical mechanics is taken as the starting point for thermodynamics. For those interested, the intermediate and advanced sections are used illustrate why the probabilistic view of statistical mechanics makes sense and how the central result is derived.
 
 ## Learning goals
 
@@ -35,52 +35,124 @@ The goals to support the intermediate and advanced paths are:
 - <span class="advanced"></span> This is an advanced learning goal.
 
 
-(sec-fundamental-relations)=
-## <span class="elementary"></span> Thermodynamic state functions and relations
+(sec-what-is-missing)=
+## <span class="elementary"></span> What is missing from a relation for internal energy?
 
-The modern underpinning of thermodynamics is statistical mechanics. In classical mechanics, the state of a system is determined by tracking the individual motion of all its particles. To describe properties of macroscopic systems such as fluids, this approach becomes impractical due to the sheer number of particles involved. As a resolution, statistical mechanics describes matter in thermal equilibrium in terms of macroscopic variables such as volume and temperature, while accounting for the underlying particle interactions through a statistical description.
-
-The theory is built around three ensembles, each corresponding to a particular set of physical constraints. A microcanonical ensemble describes a system with a fixed number of particles, volume, and energy, essentially an isolated system. The ensemble comprises all possible system states consistent with these constraints, with each state assumed equally likely. A canonical ensemble describes a system with a fixed number of particles and volume in thermal contact with its surroundings at a specified temperature. Its possible system states can have different energies, and each state is assigned a probability that depends on its energy and the specified temperature. The third, the grand canonical ensemble, also allows the number of particles to vary, describing a system that can exchange both energy and particles with its surroundings.
-
-The striking result of statistical mechanics is that each ensemble provides a function that encodes the underlying physics of the individual particles in terms of the macroscopic variables defining the ensemble. These functions, and their differentials, provide relations between the macroscopic thermodynamic properties of the system.
-
-For a fixed amount of a pure, simple compressible substance in thermodynamic equilibrium, the canonical ensemble leads to the differential relation
+For a fixed amount of a pure, simple compressible substance in thermodynamic equilibrium, statistical mechanics provides the fundamental relation
 :::{math}
+:label: eq-fundamental-relation-du
 du=Tds-pdv,
 :::
-referred to as the fundamental relation of thermodynamics. It relates the specific internal energy, temperature, pressure, and specific volume to a quantity $s$ called specific entropy. At first it might seem that by adopting the statistical mechanics result, one has only made the situation worse for finding an expression for internal energy. After all, the fundamental relation contains a completely new and undetermined state function. The contrary is true, though. The form of the fundamental relation ties the internal energy and entropy together in a specific way which actually reveals an expression for the derivative $(\partial u/\partial v)_T$ in terms of the equation of state.
+It relates the state function specific internal energy, the state variables temperature, pressure, and specific volume to another state function $s$ called specific entropy. 
 
-To see this, subtract the total differential $d(Ts)=Tds+sdT$ from both sides of the fundamental relation and combine it with the total differential of specific internal energy on the left. Then
+At first it might seem that by adopting the statistical mechanics result, one has only made the situation worse for finding an expression for the specific internal energy in terms of the state variables. After all, the fundamental relation contains a completely new and undetermined state function. The contrary is true, though. The form of the fundamental relation ties the internal energy and entropy together in a way which leads to an expression for the derivative $(\partial u/\partial v)_T$ in terms of the state variables.
+
+To see this, subtract the total differential $d(Ts)=Tds+sdT$ from both sides of the fundamental relation {numref}`eq-fundamental-relation-du`, which results in
 :::{math}
-df=d(u-Ts)=-sdT-pdv.
+d(u-Ts)=-sdT-pdv.
 :::
-Since the left side remains a total differential, $f=u-Ts$ is a function. And since the right side contains the differentials $dT$ and $dv$, the natural coordinates of the function $f$ are $T$ and $v$, meaning
-:::{math}
-df=\left(\frac{\partial f}{\partial T}\right)_vdT+\left(\frac{\partial f}{\partial v}\right)_Tdv
-:::
-the right side then implies that the specific entropy and pressure are derivatives of the function $f$ according to
-:::{math}
-s=-\left(\frac{\partial f}{\partial T}\right)_v,\qquad
-p=-\left(\frac{\partial f}{\partial v}\right)_T
-:::
-Futrher, since second derivatives of differentiable functions are exchangable, the existence of the function $f$ provides the derivative of entropy with respect to specific volume at constant temperature
-:::{math}
-\left(\frac{\partial s}{\partial v}\right)_T=-\frac{\partial}{\partial v}\frac{\partial f}{\partial T}=-\frac{\partial}{\partial T}\frac{\partial f}{\partial v}=\left(\frac{\partial p}{\partial T}\right)_v=\frac{\beta_p}{\kappa_T}
-:::
-If one then considers again the fundamental relation, one finds an expression for the derivative of internal energy with respect to specific volume at constant temperature
+Since the left side remains a total differential, it defines a function $f=u-Ts$. Since the right side contains the differentials $dT$ and $dv$, the natural coordinates of the function $f$ are $T$ and $v$, meaning
 :::{math}
 \begin{aligned}
-&du=Tds-pdv \\
-&\implies \left(\frac{\partial u}{\partial T}\right)_vdT+\left(\frac{\partial u}{\partial v}\right)_Tdv=T\left(\frac{\partial s}{\partial T}\right)_vdT+\left[T\left(\frac{\partial s}{\partial v}\right)_T-p\right]dv\\
-&\implies \left(\frac{\partial u}{\partial v}\right)_T=T\left(\frac{\partial p}{\partial T}\right)_v-p
+df&=\left(\frac{\partial f}{\partial T}\right)_vdT+\left(\frac{\partial f}{\partial v}\right)_Tdv\\
+&=-sdT-pdv.
 \end{aligned}
 :::
+This implies that the specific entropy and pressure are functions of temperature and specific volume, and relate to the temperature and specific volume derivatives of the function $f$ via
+:::{math}
+s=-\left(\frac{\partial f}{\partial T}\right)_v,\qquad
+p=-\left(\frac{\partial f}{\partial v}\right)_T.
+:::
+Since second derivatives of a differentiable function are exchangable, one further finds the specific volume derivative of the specific entropy to be expressible in terms of state variables
+:::{math}
+\left(\frac{\partial s}{\partial v}\right)_T=-\frac{\partial}{\partial v}\frac{\partial f}{\partial T}=-\frac{\partial}{\partial T}\frac{\partial f}{\partial v}=\left(\frac{\partial p}{\partial T}\right)_v.
+:::
+Addressing then again the fundamental relation {numref}`eq-fundamental-relation-du` while taking $u$ and $s$ to be functions of $T$ and $v$, one finds that their derivatives are related
+:::{math}
+\left.
+\begin{aligned}
+du&=\left(\frac{\partial u}{\partial T}\right)_vdT+\left(\frac{\partial u}{\partial v}\right)_Tdv\\
+ds&=\left(\frac{\partial s}{\partial T}\right)_vdT+\left(\frac{\partial s}{\partial v}\right)_Tdv\\
+\end{aligned}
+\right\}
+\underset{du=Tds-pdv}{\implies}
+\left\{
+\begin{aligned}
+\left(\frac{\partial u}{\partial T}\right)_v&=T\left(\frac{\partial s}{\partial T}\right)_v\\
+\left(\frac{\partial u}{\partial v}\right)_T&=T\left(\frac{\partial s}{\partial v}\right)_T-p
+\end{aligned}\right.
+:::
+The existence the fundamental relation and specific entropy therefore lead to an expression for the specific volume derivative of specific internal energy expressible in terms of state variables
+:::{math}
+\left(\frac{\partial u}{\partial v}\right)_T&=T\left(\frac{\partial p}{\partial T}\right)_v-p,
+:::
+solving half of the original puzzle. The second half, an expression for $(\partial u/\partial T)_v$ is found by considering how a material volume reacts to heating. Before that, a second revelation is made concerning the the fundamental relation.
+
+Temperature and specific volume are not the only options available to represent a thermodynamic state. Outside the two-phase liquid-vapor region, temperature and pressure could be chosen as well. From a practical perspective they often are more convenient than temperature and specific volume. It may be easier to place a force censor into a fluid than to weigh the fluid and calculate its volume, especially in applications where the fluid is moving. To change variables into $T$ and $p$, add a total differential $d(pv-Ts)$ to both sides of the fundamental relation {numref}`eq-fundamental-relation-du`. This results in
+:::{math}
+d(u+pv-Ts)=-sdT+vdp.
+:::
+Since the left side remains a total differential, it now defines a function $g=u+pv-Ts$ with natural coordinates $T$ and $p$. The differential of $g$ satisfies
+:::{math}
+\begin{aligned}
+dg&=\left(\frac{\partial g}{\partial T}\right)_pdT+\left(\frac{\partial g}{\partial p}\right)_Tdp\\
+&=-sdT+vdp,
+\end{aligned}
+:::
+and implies that entropy and specific volume can be treated as functions of temperature and pressure that relate to the function $g$ via its derivatives
+:::{math}
+s=-\left(\frac{\partial g}{\partial T}\right)_p,\qquad v=\left(\frac{\partial g}{\partial p}\right)_T.
+:::
+The exchange of second derivatives in particular implies that 
+:::{math}
+:label: eq-ds-dp-T
+\left(\frac{\partial s}{\partial p}\right)_T=-\frac{\partial}{\partial p}\frac{\partial g}{\partial T}=-\frac{\partial}{\partial T}\frac{\partial g}{\partial p}=-\left(\frac{\partial v}{\partial T}\right)_p.
+:::
+To find how $u$ is related to $s$ in the $T$-$p$ coordinates, add only a total differential $d(pv)$ to the fundamental relation {numref}`eq-fundamental-relation-du`, which results in 
+:::{math}
+d(u+pv)=Tds+vdp.
+:::
+The left sided now defines a state function $h=u+pv$, for which the state variables $T$ and $p$ can be chosen as coordinates. For this new function one finds
+:::{math}
+\left.
+\begin{aligned}
+dh&=\left(\frac{\partial h}{\partial T}\right)_pdT+\left(\frac{\partial h}{\partial p}\right)_Tdp\\
+ds&=\left(\frac{\partial s}{\partial T}\right)_pdT+\left(\frac{\partial s}{\partial p}\right)_Tdp\\
+\end{aligned}
+\right\}
+\underset{dh=Tds+vdp}{\implies}
+\left\{
+\begin{aligned}
+\left(\frac{\partial h}{\partial T}\right)_p&=T\left(\frac{\partial s}{\partial T}\right)_p\\
+\left(\frac{\partial h}{\partial p}\right)_T&=T\left(\frac{\partial s}{\partial p}\right)_T+v
+\end{aligned}\right.
+:::
+and the equation {numref}`eq-ds-dp-T` then implies 
+:::{math}
+\left(\frac{\partial h}{\partial p}\right)_T&=v-T\left(\frac{\partial v}{\partial T}\right)_p.
+:::
+Since specific internal energy can be written $u=h-pv$, its differential in the $T$-$p$ coordinates becomes
+:::{math}
+\begin{aligned}
+du&=dh-pdv-vdp\\
+&=\left[\left(\frac{\partial h}{\partial T}\right)_p-p\left(\frac{\partial v}{\partial T}\right)_p\right]dT+\left[\left(\frac{\partial h}{\partial p}\right)_T-p\left(\frac{\partial v}{\partial p}\right)_T-v\right]dp\\
+&=\left(\frac{\partial u}{\partial T}\right)_pdT+\left(\frac{\partial u}{\partial p}\right)_Tdp
+\end{aligned}
+:::
+Since $(\partial h/\partial p)_T$ is known in terms of state variables, the only unknown left is $(\partial h/\partial T)_p$. This one, too, can be determined by considering how a material volume reacts to heating.
+
+(sec-hard-disks)=
+## <span class="intermediate"></span> Hard disks in a 2D-box and the distribution of states in equilibrium
+
+(sec-partition-function)=
+## <span class="advanced"></span> Derivation of the fundamental relation from statistical mechanics
+
 
 
 
 (sec-energy-balance-between-equilibrium-states)=
 ## <span class="elementary"></span> Energy balance between two equilibrium states and the first law
-As the first step in the process of uncovering the thermodynamic framework, one investigates the time integral of the total energy balance {numref}`eq-total-energy-balance-material-volume` over a material volume from one spatially homogenous stationary equilibrium state to another. Between the initial and final states, heating or cooling of the volume is allowed. The fluid may also move in complicated patterns inside the volume, but the movement of the volume boundary is controlled by a specifically tailored external force. A relation is then discovered that associates the change in fluid's specific internal energy to the heat applied per unit mass and the changes in the state variables. In this analysis, gravitational acceleration is omitted to allow formation of spatially homogenous equilibrium states. If necessary, experiments could be conducted in space to suppress gravitational effects on equilibrium states. 
+As the first step to connect the temperature derivatives of specific internal energy and enthalpy to measurable quantities, one investigates the time integral of the total energy balance {numref}`eq-total-energy-balance-material-volume` over a material volume from one spatially homogenous stationary equilibrium state to another. Between the initial and final states, heating or cooling of the volume is allowed. The fluid may also move in complicated patterns inside the volume, but the movement of the volume boundary is controlled by a specifically tailored external force. A relation is then discovered that associates the change in fluid's specific internal energy to the heat applied per unit mass and the changes in the state variables. In this analysis, gravitational acceleration is omitted to allow formation of spatially homogenous equilibrium states. If necessary, experiments could be conducted in space to suppress gravitational effects on equilibrium states. 
 
 For flow processes within a material volume $V(t)$ from one homogenous stationary equilibrium state at time $t_0$ to another at time $t_1$, denote with $U(t)$ and $KE(t)$ the instantaneous total internal and kinetic energies
 :::{math}
@@ -160,75 +232,16 @@ The initial and final states in the expreriments illustrated in {numref}`fig-hea
 :::{math}
 :label: eq-delta-u-specific-constant-v-p
 \begin{aligned}
-(\Delta u)_v&=(q)_v,\\
-(\Delta u)_p&=(q)_p-p(\Delta v)_p.
+(q)_v&=(\Delta u)_v,\\
+(q)_p&=(\Delta u)_p+p(\Delta v)_p=(\Delta h)_p.
 \end{aligned}
 :::
 Although the the experiment leading to these results was conducted specifically using a cylinder and a piston, the result applies to arbitrary geometries. General requirement is that the expansion happens against a constant external pressure which is required to match the initial equilibrium pressure of the fluid.
 
-General flow processes between two equilibrium states do not happen at constant volume or against a constant external pressure. Instead, both volume and pressure of the final equilibrium state can differ from the initial state values. Nevertheless, the changes in the state quantities between two general equilibrium states can be constructed from the changes in sequential processes that happen at constant volume and against constant external pressure. To understand this, consider a general heating process between two equlibrium states
-:::{math}
-\begin{pmatrix}
-T\\
-p\\
-v\\
-u
-\end{pmatrix} \underset{q}{\to} 
-\begin{pmatrix}
-T+\Delta T\\
-p+\Delta p\\
-v+\Delta v\\
-u+\Delta u
-\end{pmatrix}.
-:::
-Construct then a two-stage process that first heats the substance so that the external pressure is constant, and then heats the substance at constant volume
-:::{math}
-\begin{pmatrix}
-T\\
-p\\
-v\\
-u
-\end{pmatrix}
-\underset{(q)_p}{\to}
-\begin{pmatrix}
-T+(\Delta T)_p\\
-p\\
-v+(\Delta v)_p\\
-u+(\Delta u)_p
-\end{pmatrix}
-\underset{(q)_{v+\Delta v}}{\to}
-\begin{pmatrix}
-T+(\Delta T)_p+(\Delta T)_{v+\Delta v}\\
-p+(\Delta p)_{v+\Delta v}\\
-v+(\Delta v)_p\\
-u+(\Delta u)_p+(\Delta u)_{v+\Delta v}
-\end{pmatrix}
-:::
-
-For the two-stage process to end up in the same state as the one-stage process, the total changes in the temperature and specific internal energy must satisfy
-:::{math}
-\begin{aligned}
-\Delta T&=(\Delta T)_{v+\Delta v}+(\Delta T)_p,\\
-\Delta u&=(\Delta u)_{v+\Delta v}+(\Delta u)_p,
-\end{aligned}
-:::
-while $(\Delta p)_{v+\Delta v}=\Delta p$ and $(\Delta v)_{p}=\Delta v$. The total change in the specific internal energy can then be manipulated into
-:::{math}
-\begin{aligned}
-\Delta u&=\frac{(\Delta u)_{v+\Delta v}}{(\Delta T)_{v+\Delta v}}(\Delta T)_{v+\Delta v}+\frac{(\Delta u)_p}{(\Delta T)_p}(\Delta T)_p\\
-&=\frac{(\Delta u)_{v+\Delta v}}{(\Delta T)_{v+\Delta v}}\Delta T+\left[\frac{(\Delta u)_p}{(\Delta T)_p}-\frac{(\Delta u)_{v+\Delta v}}{(\Delta T)_{v+\Delta v}}\right]\frac{(\Delta T)_p}{(\Delta v)_p}\Delta v.
-\end{aligned}
-:::
-Substituting {numref}`eq-delta-u-specific-constant-v-p`, one finds an expression for the change in the specific internal energy in a general process that is proportional to the changes in the temperature and the specific volume
-:::{math}
-:label: eq-delta-u-delta-T-delta-v
-\Delta u=\frac{(q)_{v+\Delta v}}{(\Delta T)_{v+\Delta v}}\Delta T+\left[\left(\frac{(q)_p}{(\Delta T)_p}-\frac{(q)_{v+\Delta v}}{(\Delta T)_{v+\Delta v}}\right)\frac{(\Delta T)_p}{(\Delta v)_p}-p\right]\Delta v.
-:::
-This is the first clue that changes in specific internal energy between two equilibrium states could potentially be related purely to the fluid's state variables and changes in them. 
 
 (sec-cp-cv)=
-## <span class="elementary"></span> Specific heats
-The second step towards the thermodynamics framework involves relating the heat applied during a process from one equilibrium state to another to the state variables and the changes in them. This is achieved with quantities referred to as specific heats.
+## <span class="elementary"></span> Specific heats to the rescue
+The second step in connecting the missing derivatives of specific internal energy and enthalpy to measurable quantities involves relating the heat applied during a process from one equilibrium state to another to the state variables and the changes in them. This is achieved with quantities referred to as specific heats.
 
 When pure water is gradually heated from one equilibrium state to another at constant volume as in {numref}`fig-heating-cylinder-constant-v`, the temperature is observed to change as in {numref}`fig-heat-delta-T-isochoric`. Starting from the triple line $T=0.01^\circ\text{C}$ at the saturated liquid state ($v=0.001\,\text{m}^3/\text{kg}$), the temperature of the liquid water begins to smoothly increase in reaction to the added heat per unit mass. If the starting point for heating is shifted from the saturated liquid state towards the saturated vapor end of the triple line ($v=206\,\text{m}^3/\text{kg}$), the behaviour differs. The curve behaves first smoothly, then a sharp turn appears, after which the curve behaves smoothly again. The initial state for such curves lies in the liquid-vapor two-phase region, and the change in the curve behaviour corresponds to crossing either the saturated liquid or saturated vapor curve into the single phase region. Similar behaviour is observed for other pure substances as well.
 
@@ -256,39 +269,24 @@ The temperature rise between two equilibrium states in single phase, either at c
 :::{math}
 :label: eq-specific-heats-definitions
 \begin{aligned}
-c_v&=\lim_{(\Delta T)_v\to 0}\frac{(q)_v}{(\Delta T)_v},\\
-c_p&=\lim_{(\Delta T)_p\to 0}\frac{(q)_p}{(\Delta T)_p}.
+c_v&=\lim_{(\Delta T)_v\to 0}\frac{(q)_v}{(\Delta T)_v}=\lim_{(\Delta T)_v\to 0}\frac{(\Delta u)_v}{(\Delta T)_v},\\
+c_p&=\lim_{(\Delta T)_p\to 0}\frac{(q)_p}{(\Delta T)_p}=\lim_{(\Delta T)_p\to 0}\frac{(\Delta h)_p}{(\Delta T)_p}.
 \end{aligned}
 :::
-Since the slopes of the curves in {numref}`fig-heat-delta-T-isochoric` and {numref}`fig-heat-delta-T-isobaric` are not constant, both $c_v$ and $c_p$ are functions of the fluid's thermodynamic state. They describe the heat required per unit temperature change under the specified constraint, and are not defined in the phase-change regions. Notably, the specific heats as such do not immediately provide the total heat applied to transition from one equlibrium state to another. Following {numref}`sec-energy-balance-between-equilibrium-states`, and considering again the two-stage process 
+Since the slopes of the curves in {numref}`fig-heat-delta-T-isochoric` and {numref}`fig-heat-delta-T-isobaric` are not constant, both $c_v$ and $c_p$ are functions of the fluid's thermodynamic state. They describe the heat required per unit temperature change under the specified constraint, and are not defined in the phase-change regions. At the limit where the initial and final equilibrium states of the material volume are infinitesimally close to each other, one finds
 :::{math}
-\begin{pmatrix}
-T\\
-p\\
-v\\
-u
-\end{pmatrix}
-\underset{(q)_p}{\to}
-\begin{pmatrix}
-T+(\Delta T)_p\\
-p\\
-v+(\Delta v)_p\\
-u+(\Delta u)_p
-\end{pmatrix}
-\underset{(q)_{v+\Delta v}}{\to}
-\begin{pmatrix}
-T+(\Delta T)_p+(\Delta T)_{v+\Delta v}\\
-p+(\Delta p)_{v+\Delta v}\\
-v+(\Delta v)_p\\
-u+(\Delta u)_p+(\Delta u)_{v+\Delta v}
-\end{pmatrix},
+\begin{aligned}
+&\lim_{(\Delta T)_v\to 0}\frac{(\Delta u)_v}{(\Delta T)_v}=\left(\frac{\partial u}{\partial T}\right)_v\\
+&\lim_{(\Delta T)_p\to 0}\frac{(\Delta h)_p}{(\Delta T)_p}=\left(\frac{\partial h}{\partial T}\right)_p.
+\end{aligned}
 :::
-one finds that the total heat $q=(q)_{v+\Delta v}+(q)_p$ applied per unit mass in the two-stage process equals
+Therefore the missing derivatives of specific internal enegy and enthalpy correspond to the experimentally measurable specific heat capacities
 :::{math}
-:label: eq-q-delta-T-delta-v
-q=\frac{(q)_{v+\Delta v}}{(\Delta T)_{v+\Delta v}}\Delta T+\left[\frac{(q)_p}{(\Delta T)_p}-\frac{(q)_{v+\Delta v}}{(\Delta T)_{v+\Delta v}}\right]\frac{(\Delta T)_p}{(\Delta v)_p}\Delta v.
+\begin{aligned}
+\left(\frac{\partial u}{\partial T}\right)_v&=c_v\\
+\left(\frac{\partial h}{\partial T}\right)_p&=c_p.
+\end{aligned}
 :::
-While the ratios ratios of heat increments to finite temperature increments are related to the specific heats, they become equal only at the limit of vanishing temperature change. A resolution to this issue is offered in the next section.
 
 For water, the dependency of the specific heats $c_v$ and $c_p$ on the thermodynamic state variables are illustrated in {numref}`fig-cv-cp-H2O` in $v$-$T$ diagrams. One recognizes the isocontours of both $c_v$ and $c_p$ to be almost perfectly vertical in a region where temperature is high enough and water vapor is dilute enough (low density, high specific volume). This indicates that the specific heats in the ideal gas region approximately depend on temperature only. For gases, this is a commonly used approximation, and often even a constant value is sufficient over a large temperature range. The accurate values of the specific heats can be computed with both pyromat and coolprop libraries as in the {numref}`example-cv-cp-evaluation`.
 
@@ -324,154 +322,26 @@ The specific heats can be computed with both the pyromat and coolprop libraries.
 At the requested state point both pyromat and coolprop return $c_v=2.23\,\text{kJ}/\text{kg}/\text{K}$ and $c_p=4.00\,\text{kJ}/\text{kg}/\text{K}$. The values can be confirmed from {numref}`fig-cv-cp-H2O`.
 ::::
 
-## <span class="elementary"></span> Quasistatic processes and preliminary differential forms for specific internal energy and heat
-The expressions {numref}`eq-delta-u-delta-T-delta-v` and {numref}`eq-q-delta-T-delta-v` derived in {numref}`sec-energy-balance-between-equilibrium-states` and {numref}`sec-cp-cv` relate the change in specific internal energy between two equilibrium and the heat needed for a specific process between such equilibrium states to corresponding changes in temperature and specific volume. The propotionality coefficients in the expressions unfortunately involve ratios of finite heat increments to finite temperature increments that are not expressible with state variables as such. The specific heats are the limiting values of these ratios when the temperature increments vanish. The third step towards the thermodynamic framework is therefore to construct a sequence of increasingly small changes between equilibrium states. In the limit that the sequential changes become infinitesimal, the change in specific internal energy and the associated heat can then be expressed as line integrals involving only the specific heats and local changes in the state variables.
 
-Consider a material volume of fluid subjected to a sequence of processes, each beginning and ending in a stationary and spatially homogeneous equilibrium state. The ending equilibrium state of each process sequence serves as the initial equilibrium state for the next according to
-:::{math}
-\begin{pmatrix}
-T_0\\
-p_0\\
-v_0\\
-u_0
-\end{pmatrix} \underset{q_0}{\to} \dots \underset{q_{i-1}}{\to}
-\begin{pmatrix}
-T_i\\
-p_i\\
-v_i\\
-u_i
-\end{pmatrix}
-\underset{q_{i}}{\to}
-\begin{pmatrix}
-T_{i+1}\\
-p_{i+1}\\
-v_{i+1}\\
-u_{i+1}
-\end{pmatrix}
-\underset{q_{i+1}}{\to} \dots \underset{q_{N-1}}{\to}
-\begin{pmatrix}
-T_N\\
-p_N\\
-v_N\\
-u_N
-\end{pmatrix},
-:::
-until the final equilibrium state is reached. Each process between two successive equilibrium states, denoted by $i$ and $i+1$, is constructed in two stages. First, the substance is heated or cooled against a constant external pressure $p_i$. Second, it is heated or cooled at constant volume $v_{i+1}$. Therefore, for each sequence, the two-stage process is following
-:::{math}
-\begin{pmatrix}
-T_i\\
-p_i\\
-v_i\\
-u_i
-\end{pmatrix}
-\underset{(q)_{p_i}}{\to}
-\begin{pmatrix}
-T_i+(\Delta T)_{p_i}\\
-p_i\\
-v_i+(\Delta v)_{p_i}\\
-u_i+(\Delta u)_{p_i}
-\end{pmatrix}
-\underset{(q)_{v_i+\Delta v_i}}{\to}
-\begin{pmatrix}
-T_i+(\Delta T)_{p_i}+(\Delta T)_{v_i+\Delta v_i}\\
-p_i+(\Delta p)_{v_i+\Delta v_i}\\
-v_i+(\Delta v)_{p_i}\\
-u_i+(\Delta u)_{p_i}+(\Delta u)_{v_i+\Delta v_i}
-\end{pmatrix}
-=
-\begin{pmatrix}
-T_{i+1}\\
-p_{i+1}\\
-v_{i+1}\\
-u_{i+1}
-\end{pmatrix}.
-:::
-<span style="color: red;"> Add here a visualization of the longer process with each sequence constructed from a two-stage process.</span>
-This construction is identical to the two-stage process introduced in {numref}`sec-energy-balance-between-equilibrium-states`, and therefore the relations {numref}`eq-delta-u-delta-T-delta-v` and {numref}`eq-q-delta-T-delta-v` apply to every successive pair of equilibrium states.
-The total changes in temperature and specific internal energy and the accumulated heat over the entire sequence are obtained by adding the corresponding changes and accumulations between successive equilibrium states
+(sec-u-h-s-f-g)=
+## <span class="elementary"></span> Thermodynamic state functions and potentials
+
+The key results from the previous sections for the state functions now are
 :::{math}
 \begin{aligned}
-\Delta T&=\sum_{i=0}^{N-1}\Delta T_i=\sum_{i=0}^{N-1}\left[(\Delta T)_{v_i+\Delta v_i}+(\Delta T)_{p_i}\right],\\
-\Delta u&=\sum_{i=0}^{N-1}\Delta u_i=\sum_{i=0}^{N-1}\left[(\Delta u)_{v_i+\Delta v_i}+(\Delta u)_{p_i}\right],\\
-q&=\sum_{i=0}^{N-1}q_i=\sum_{i=0}^{N-1}\left[(q)_{v_i+\Delta v_i}+(q)_{p_i}\right],
+du&=c_vdT+\left[T\left(\frac{\partial p}{\partial T}\right)_v-p\right]dv\\
+dh&=c_pdT+\left[v-T\left(\frac{\partial v}{\partial T}\right)_p\right]dp\\
 \end{aligned}
 :::
-while the changes in specific volume and pressure during any of the two-stage steps satisfy
+and 
 :::{math}
-\begin{aligned}
-(\Delta v)_{p_i}&=\Delta v_i,\\
-(\Delta p)_{v_i+\Delta v_i}&=\Delta p_i.
+ds=\begin{aligned}
+&\frac{c_v}{T}dT+\left(\frac{\partial p}{\partial T}\right)_v dv\\
+&\frac{c_p}{T}dT-\left(\frac{\partial v}{\partial T}\right)_p dp
 \end{aligned}
 :::
-Applying then {numref}`eq-delta-u-delta-T-delta-v` and {numref}`eq-q-delta-T-delta-v` to each successive pair of equilibrium states gives the Riemann sums for accumulated heat per unit mass and change in the specific internal energy
-:::{math}
-\begin{aligned}
-q&=\sum_{i=0}^{N-1}\left[\frac{(q)_{v_i+\Delta v_i}}{(\Delta T)_{v_i+\Delta v_i}}\Delta T_i+\left(\frac{(q)_{p_i}}{(\Delta T)_{p_i}}-\frac{(q)_{v_i+\Delta v_i}}{(\Delta T)_{v_i+\Delta v_i}}\right)\frac{(\Delta T)_{p_i}}{(\Delta v)_{p_i}}\Delta v_i\right],\\
-\Delta u&=q-\sum_{i=0}^{N-1}p_i\Delta v_i.
-\end{aligned}
-:::
-Now consider a sequence of increasingly refined constructions in which the maximum change in the state variables between successive equilibrium states approaches zero. <span style="color: red;"> Add here an illustration how the process approaches a smooth process.</span> In particular, the temperature changes during both stages and the changes in specific volume approach zero. The ratios appearing in the summation consequently approach the specific heats and the local derivative of temperature with respect to specific volume at constant pressure:
-:::{math}
-\begin{aligned}
-\frac{(q)_{p_i}}{(\Delta T)_{p_i}}&\to c_p, 
-&\frac{(q)_{v_i+\Delta v_i}}{(\Delta T)_{v_i+\Delta v_i}}, &\to c_v, 
-&\frac{(\Delta T)_{p_i}}{(\Delta v)_{p_i}}&\to\left(\frac{\partial T}{\partial v}\right)_p
-\end{aligned}
-:::
-Although the individual contributions approach zero, their accumulated sums remain finite. The Riemann sums for the accumulated heat per unit mass and the change in specific internal energy therefore becomes line integrals along a continuous curve $C$ of equilibrium states
-:::{math}
-\begin{aligned}
-q&=\int_C\left[c_vdT+(c_p-c_v)\left(\frac{\partial T}{\partial v}\right)_pdv\right]\\
-\Delta u&= q-\int_Cpdv 
-\end{aligned}
-:::
-Similarly, the accumulated changes in pressure, temperature and specific volume become the line integrals
-:::{math}
-\Delta p=\int_C dp, \quad \Delta T=\int_C dT, \quad \Delta v=\int_C dv,
-:::
-where the differentials $dv$, $dp$, and $dT$ are related through the equilibrium equation of state the way discussed in {numref}`sec-beta-kappa`
-:::{math}
-dv=v\beta_pdT-v\kappa_Tdp.
-:::
-A process described by a continuous curve of equilibrium states is referred to as a *quasistatic process*. It represents an idealization in which the substance passes through a continuous succession of equilibrium states. Such a process can be approximated experimentally by sufficiently slow changes in the external conditions, allowing the substance to remain close to equilibrium throughout the process. An example of such an experimental arrangement is illustrated in {numref}`fig-quasistatic-process`. 
-:::{figure} ./figs/fig-quasistatic-process.svg
-:label: fig-quasistatic-process
-:align: center
-:width: 90%
-Sand is slowly poured from a beaker onto the piston-like lid of a cylinder containing a substance, gradually increasing the external load. Heating or cooling may be applied simultaneously. If the loading and heating or cooling are sufficiently gradual, the substance remains close to mechanical and thermodynamic equilibrium, with nearly uniform pressure and only small spatial variations in its thermodynamic state.
-::::
-
-The accumulated heat per unit mass and the change in the specific internal energy are line integrals of the differential forms
-:::{math}
-\begin{aligned}
-\delta q&=c_vdT+(c_p-c_v)\left(\frac{\partial T}{\partial v}\right)_pdv,\\
-\delta u&=\delta q-pdv.
-\end{aligned}
-:::
-Both are mathematical objects that only exist on a manifold of equilibrium states. A careful investigation of the line integrals $\int_C\delta q$ and $\int_C pdv$ shows their values to depend on the choice of the curve $C$ but the value of their difference $\int_C(\delta q-pdv)$ to depend only on the end points of the curve $C$. Consequently, mathematics tells that the differential $\delta u$ is in fact a total differential $du$, which establishes the specific internal energy to be a function of the states variables $u=u(v,T)$. The details of this realization are provided in the intermediate {numref}`sec-path-dependency` for those interested.
-
-With the specific energy a function of the state variables, it's total differential becomes
-:::{math}
-du=\left(\frac{\partial u}{\partial T}\right)_vdT+\left(\frac{\partial u}{\partial v}\right)_Tdv
-:::
-As this must equal $du=\delta q-pdv$ one finds the following expressions for the partial derivatives of the specific internal energy
-:::{math}
-\left(\frac{\partial u}{\partial T}\right)_v=c_v, \qquad \left(\frac{\partial u}{\partial v}\right)_T=(c_p-c_v)\left(\frac{\partial T}{\partial v}\right)_p-p,
-:::
-that can be evaluated with known experimental data. The closure problem of the fluid equations {numref}`eq-fluid-equations` in now effectively resolved. The equilibrium equation of state can be use for the pressure in appearing in the stress tensor, and the material derivative of specific internal energy can be expressed
-:::{math}
-\begin{aligned}
-\rho\frac{Du}{Dt}&=\rho\left(\frac{\partial u}{\partial T}\right)_v\frac{DT}{Dt}+\rho\left(\frac{\partial u}{\partial\rho}\right)_T\frac{D\rho}{Dt}\\
-&=\rho\left(\frac{\partial u}{\partial T}\right)_v\frac{DT}{Dt}-\left(\frac{\partial u}{\partial v}\right)_T\frac{1}{\rho}\frac{D\rho}{Dt}
-\end{aligned}
-:::
-Since $(\partial u/\partial T)_v$ and $(\partial u/\partial v)_T$ are expressible in terms of $c_v$, $c_p$, $p$, and $\beta_p$ that are functions of $T$ and $v$ (or equivalently of $\rho$), substituting the fluid equations for density and specific internal energy provides a partial differential equation for temperature.
-
-(sec-path-dependency)=
-## <span class="intermediate"></span> Path dependency of heat and volumetric work, internal energy as a state function
 
 
-
-
+## <span class="elementary"></span> Fluid equations for temperature and entropy
 
 
