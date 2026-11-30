@@ -142,7 +142,7 @@ du&=dh-pdv-vdp\\
 Since $(\partial h/\partial p)_T$ is known in terms of state variables, the only unknown left is $(\partial h/\partial T)_p$. This one, too, can be determined by considering how a material volume reacts to heating.
 
 (sec-hard-disks)=
-## <span class="intermediate"></span> Hard disks in a 2D-box and the distribution of states in equilibrium
+## <span class="intermediate"></span> Hard disks in a 2D-box and the distribution of states in thermodynamic equilibrium
 
 (sec-partition-function)=
 ## <span class="advanced"></span> Derivation of the fundamental relation from statistical mechanics
@@ -328,20 +328,91 @@ At the requested state point both pyromat and coolprop return $c_v=2.23\,\text{k
 
 The key results from the previous sections for the state functions now are
 :::{math}
+:label: eq-du-and-dh
 \begin{aligned}
-du&=c_vdT+\left[T\left(\frac{\partial p}{\partial T}\right)_v-p\right]dv\\
+du&=c_vdT+\left[T\left(\frac{\partial p}{\partial T}\right)_v-p\right]dv,\\
 dh&=c_pdT+\left[v-T\left(\frac{\partial v}{\partial T}\right)_p\right]dp\\
 \end{aligned}
 :::
 and 
 :::{math}
-ds=\begin{aligned}
+:label: eq-ds
+ds=\left\{\begin{aligned}
 &\frac{c_v}{T}dT+\left(\frac{\partial p}{\partial T}\right)_v dv\\
 &\frac{c_p}{T}dT-\left(\frac{\partial v}{\partial T}\right)_p dp
-\end{aligned}
+\end{aligned}\right.
 :::
 
 
-## <span class="elementary"></span> Fluid equations for temperature and entropy
+The functions $u$, $h$, and $s$ for water are illustrated in the $v$-$T$ diagrams in {numref}`fig-vT-u-H2O`, {numref}`fig-vT-h-H2O`, and {numref}`fig-vT-s-H2O`. In the diagrams for $u$ and $h$, one may observe the isocontours of $u$ and $h$ both to be almost vertical and horizontally equidistant at sufficiently large $v$. In such domains, both functions approximately depend on the temperature only, reflecting the behaviour of the specific heats in the same regions. This is a common feature in the gaseous phase, that internal energy and enthalpy are approximately functions of temperature only.
+
+:::{figure} ./figs/fig-vT-u-H2O.svg
+:label: fig-vT-u-H2O
+:align: center
+:width: 100%
+The isocontours of $u$ in a $v$-$T$ diagram for water.
+:::
+
+:::{figure} ./figs/fig-vT-h-H2O.svg
+:label: fig-vT-h-H2O
+:align: center
+:width: 100%
+The isocontours of $h$ in a $v$-$T$ diagram for water.
+:::
+
+:::{figure} ./figs/fig-vT-s-H2O.svg
+:label: fig-vT-s-H2O
+:align: center
+:width: 100%
+The isocontours of $s$ in a $v$-$T$ diagram for water.
+:::
+
+In engineering applications, one often likes to use slightly different diagrams. These are the $p$-$h$ and $v$-$T$ diagrams, illustrated for water in {numref}`fig-ph-T-x-H2O` and {numref}`fig-Ts-p-H2O`.
+
+:::{figure} ./figs/fig-ph-T-x-H2O.svg
+:label: fig-ph-T-x-H2O
+:align: center
+:width: 100%
+The $p$-$h$ diagram for water.
+:::
+
+:::{figure} ./figs/fig-Ts-p-H2O.svg
+:label: fig-Ts-p-H2O
+:align: center
+:width: 100%
+The $T$-$s$ diagram for water.
+:::
 
 
+
+## <span class="intermediate"></span> Construction of an ideal gas model from NASA polynomials
+
+
+## <span class="elementary"></span> Fluid equations for temperature
+Given that the function for the specific internal energy $u(T,\rho)$, in terms of temperature and density (or specific volume), is single valued, it can be inverted to evaluate temperature $T(u,\rho)$ as a function of specific internal energy and density (or specific volume). This implies that the fluid equations {numref}`eq-fluid-equations` describing the evolution of the fields $(\rho, \bm{v}, u)$ now form a well-defined closed set of partial differential equations and no longer contain more fields than there are equations for. This happens as both pressure $p=p(\rho,T(u,\rho))$ and temperature $T(u,\rho)$, that are needed to evaluate the stress and heat flux in the fluid equations, can now be computed as functions of density and specific internal energy. This is, however, not the only way to achieve a closure of the fluid equations.
+
+With specific internal energy a function of temperature and density, chain rule of differentiation provides that the expression for the material derivative of the field $u(\bm{x},t)=u(T(\bm{x},t),\rho(\bm{x},t))$ is given by
+:::{math}
+\frac{Du}{Dt}=\left(\frac{\partial u}{\partial T}\right)_\rho\frac{DT}{Dt}+\left(\frac{\partial u}{\partial \rho}\right)_T\frac{D\rho}{Dt}
+:::
+Since $\rho=1/v$ the density derivative of specific internal energy becomes
+:::{math}
+\left(\frac{\partial u}{\partial \rho}\right)_T=\left(\frac{\partial u}{\partial v}\right)_T\left(\frac{\partial v}{\partial \rho}\right)_T=-\frac{1}{\rho^2}\left(\frac{\partial u}{\partial v}\right)_T
+:::
+The differential {numref}`eq-du-and-dh` provides expressions for the partial derivatives of $u$ with respect to $T$ and $v$, and one finds that
+:::{math}
+\rho\frac{Du}{Dt}=\rho c_v\frac{DT}{Dt}-\left(T\left(\frac{\partial p}{\partial T}\right)_v-p\right)\frac{1}{\rho}\frac{D\rho}{Dt}
+:::
+Substituting the fluid equations for specific internal energy and density, a fluid equation for temperature is then obtained
+:::{math}
+:label: eq-fluid-T
+\rho c_v\frac{DT}{Dt}=-\nabla\cdot\bm{q}+q_V+\bm{\tau}:\nabla\bm{v}-T\left(\frac{\partial p}{\partial T}\right)_v\nabla\cdot\bm{v}
+:::
+In literature, one often sees various versions of the temperature equation. Often the divergence of the velocity field is assumed small, and viscous heating effects are ignored. Under certain circumstances, these are defensible approximations and modeling choices that simplify the equation for analytic calculations. One also tends to see that the isochoric specific heat is replaced with the isobaric specific heat. Strictly speaking, this is defensible only if they are very close to each other in numerical value, but a mistake otherwise that carries a historic burden. 
+
+::::{proof:example}
+Illustrate here what happens in a stationary fluid. Provide an example of transient case between two large plates.
+::::
+
+## <span class="elementary"></span> Fluid equation for entropy and the second law of thermodynamics
+Where the specific internal energy as a function of temparature and density admitted derivation of a local partial differential equation for temperature, the fundamental relation {numref}`eq-fundamental-relation-du` together with fluid equations for density and internal energy lead to a local partial differential  eqution for entropy. Integrating the equation over a material volume then leads to the second law of thermodynamics.

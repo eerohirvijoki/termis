@@ -194,7 +194,7 @@ line_liq = Line2D([0], [0],color="red",linewidth=2)
 line_vap = Line2D([0], [0],color="green",linewidth=2)
 ax.legend(handles=[line_u,line_liq,line_vap],labels=[r'$u\,(\text{kJ}/\text{kg})$','Saturated liquid','Saturated vapor'],loc='upper center',frameon=False,bbox_to_anchor=(0.5, 1.08),ncol=3)
 
-fig.savefig('../figs/fig-vT-u-H2O.pdf',bbox_inches='tight')
+fig.savefig('../figs/fig-vT-u-H2O.svg',bbox_inches='tight')
 plt.close(fig)
 
 ########################################################
@@ -255,7 +255,7 @@ line_liq = Line2D([0], [0],color="red",linewidth=2)
 line_vap = Line2D([0], [0],color="green",linewidth=2)
 ax.legend(handles=[line_h,line_liq,line_vap],labels=[r'$h\,(\text{kJ}/\text{kg})$','Saturated liquid','Saturated vapor'],loc='upper center',frameon=False,bbox_to_anchor=(0.5, 1.08),ncol=3)
 
-fig.savefig('../figs/fig-vT-h-H2O.pdf',bbox_inches='tight')
+fig.savefig('../figs/fig-vT-h-H2O.svg',bbox_inches='tight')
 plt.close(fig)
 
 #####################################################
@@ -323,7 +323,7 @@ line_liq = Line2D([0], [0],color="red",linewidth=2)
 line_vap = Line2D([0], [0],color="green",linewidth=2)
 ax.legend(handles=[line_s,line_liq,line_vap],labels=[r'$s\,(\text{kJ}/\text{kg}/\text{K})$','Saturated liquid','Saturated vapor'],loc='upper center',frameon=False,bbox_to_anchor=(0.5, 1.08),ncol=3)
 
-fig.savefig('../figs/fig-vT-s-H2O.pdf',bbox_inches='tight')
+fig.savefig('../figs/fig-vT-s-H2O.svg',bbox_inches='tight')
 plt.close(fig)
 
 ###################################################
@@ -392,6 +392,7 @@ line_liq = Line2D([0], [0],color="red",linewidth=2)
 line_vap = Line2D([0], [0],color="green",linewidth=2)
 ax.legend(handles=[line_T,line_x,line_liq,line_vap],labels=[r'$T\,(^\circ\text{C})$',r'$x$','Saturated liquid','Saturated vapor'],loc='upper center',frameon=False,bbox_to_anchor=(0.5, 1.08),ncol=4)
 
+fig.savefig('../figs/fig-ph-T-x-H2O.svg',bbox_inches='tight')
 fig.savefig('../figs/fig-ph-T-x-H2O.pdf',bbox_inches='tight')
 plt.close(fig)
 
@@ -459,6 +460,7 @@ line_liq = Line2D([0], [0],color="red",linewidth=2)
 line_vap = Line2D([0], [0],color="green",linewidth=2)
 ax.legend(handles=[line_T,line_x,line_liq,line_vap],labels=[r'$p\,(\text{bar})$',r'$x$','Saturated liquid','Saturated vapor'],loc='upper center',frameon=False,bbox_to_anchor=(0.5, 1.08),ncol=4)
     
+fig.savefig('../figs/fig-Ts-p-H2O.svg',bbox_inches='tight')
 fig.savefig('../figs/fig-Ts-p-H2O.pdf',bbox_inches='tight')
 plt.close(fig)
 
