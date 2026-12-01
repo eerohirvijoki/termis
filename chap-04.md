@@ -415,4 +415,36 @@ Illustrate here what happens in a stationary fluid. Provide an example of transi
 ::::
 
 ## <span class="elementary"></span> Fluid equation for entropy and the second law of thermodynamics
-Where the specific internal energy as a function of temparature and density admitted derivation of a local partial differential equation for temperature, the fundamental relation {numref}`eq-fundamental-relation-du` together with fluid equations for density and internal energy lead to a local partial differential  eqution for entropy. Integrating the equation over a material volume then leads to the second law of thermodynamics.
+Where the specific internal energy $u(T,\rho)$, as a function of temparature and density, admitted derivation of a local partial differential equation for temperature, the fundamental relation {numref}`eq-fundamental-relation-du` together with fluid equations {numref}`eq-fluid-equations` for density and internal energy lead to a local partial differential equation for entropy $s(\bm{x},t)$. Integrating the equation over a material volume then leads to the second law of thermodynamics that will play an important role in the analysis of engineering components.
+
+Rewrite the fundamental relation {numref}`eq-fundamental-relation-du` as
+:::{math}
+ds=\frac{1}{T}du+\frac{p}{T}dv=\frac{1}{T}du-\frac{p}{T\rho^2}d\rho.
+:::
+From this relation one finds the derivatives
+:::{math}
+\left(\frac{\partial s}{\partial u}\right)_\rho=\frac{1}{T}, \qquad \left(\frac{\partial s}{\partial \rho}\right)_u=-\frac{p}{T\rho^2}
+:::
+With the help of the chain rule and the fluid equations {numref}`eq-fluid-equations`, one may now calculate the material derivative of the specific entropy field $s(u(\bm{x},t),\rho(\bm{x},t))$ and obtain
+:::{math}
+\begin{aligned}
+\rho\frac{Ds}{Dt}&=\left(\frac{\partial s}{\partial u}\right)_\rho\rho\frac{Du}{Dt}+\left(\frac{\partial s}{\partial \rho}\right)_u\rho\frac{D\rho}{Dt}\\
+&=\frac{-\nabla\cdot\bm{q}+q_V+\bm{\sigma}:\bm{v}+p(\nabla\cdot\bm{v})}{T}
+\end{aligned}
+:::
+Substituting the expressions for heat stress tensor and heat flux, the final form of the local partial differential equation for specific entropy is found
+:::{math}
+\rho\frac{Ds}{Dt}=\nabla\cdot\left(\frac{-\bm{q}}{T}\right)+\frac{q_V}{T}+\underbrace{\frac{\lambda|\nabla T|^2}{T^2}}_{\geq 0}+\underbrace{\frac{2\mu\bm{D}:\bm{D}+\zeta(\nabla\cdot\bm{v})^2}{T}}_{\geq 0}.
+:::
+Notably, the last two contributions are always non-negative. Integrating the equation over a material volume, and using the indentity {numref}`eq-rho-identity`, one finds that the time derivative of entropy contained in a material volume is
+:::{math}
+\begin{aligned}
+\frac{d}{dt}\int_{V(t)}\rho sdV&=\int_{\partial V(t)}\frac{-\bm{q}\cdot\bm{\hat{n}}}{T}dA+\int_{V(t)}\frac{q_V}{T}dV\\
+&\quad + \int_{V(t)}\left(\frac{\lambda|\nabla T|^2}{T^2}+\frac{2\mu\bm{D}:\bm{D}+\zeta(\nabla\cdot\bm{v})^2}{T}\right)dV
+\end{aligned}
+:::
+If there is no heat transfer through the volume boundary ($\bm{q}=\bm{0}$) or local generation ($q_V=0$) within the volume, the entropy can only increase until temperature and velocity fields become homogenous, and the fluid achieves an equilibrium state. This fact is referred to as the second law of thermodynamics.
+
+## Summary
+Write here the chapter summary.
+
