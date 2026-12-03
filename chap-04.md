@@ -387,63 +387,93 @@ The $T$-$s$ diagram for water.
 
 ## <span class="intermediate"></span> Construction of an ideal gas model from NASA polynomials
 
+(sec-temperature-equation)=
+## <span class="elementary"></span> Fluid temperature equation
+Given that the function for the specific internal energy $u(T,\rho)$ is single valued, it can be inverted. Consequently, both temperature $T(u,\rho)$ and pressure $p=p(\rho,T(u,\rho))$, that are needed to evaluate the stress $\bm{\sigma}$ and heat flux $\bm{q}$ in the fluid equations, can now be computed as functions of density and specific internal energy. This implies that the fluid equations {numref}`eq-fluid-equations` describing the evolution of the fields $(\rho, \bm{v}, u)$ now form a well-defined, closed set of partial differential equations, and no longer contain more fields than there are equations for. Inverting the relation $u(T,\rho)$, however, is not the only way to achieve a closure of the fluid equations. The partial differential equation for the specific internal energy can be directly substituted with a partial differential equation for temperature, avoiding the use of internal energy alltogether.
 
-## <span class="elementary"></span> Fluid equations for temperature
-Given that the function for the specific internal energy $u(T,\rho)$, in terms of temperature and density (or specific volume), is single valued, it can be inverted to evaluate temperature $T(u,\rho)$ as a function of specific internal energy and density (or specific volume). This implies that the fluid equations {numref}`eq-fluid-equations` describing the evolution of the fields $(\rho, \bm{v}, u)$ now form a well-defined closed set of partial differential equations and no longer contain more fields than there are equations for. This happens as both pressure $p=p(\rho,T(u,\rho))$ and temperature $T(u,\rho)$, that are needed to evaluate the stress and heat flux in the fluid equations, can now be computed as functions of density and specific internal energy. This is, however, not the only way to achieve a closure of the fluid equations.
-
-With specific internal energy a function of temperature and density, chain rule of differentiation provides that the expression for the material derivative of the field $u(\bm{x},t)=u(T(\bm{x},t),\rho(\bm{x},t))$ is given by
+To see this, use $v=1/\rho$ and consequently $dv=-\rho^{-2}d\rho$ to express the differential {numref}`eq-du-and-dh` for the specific internal energy in the form
 :::{math}
-\frac{Du}{Dt}=\left(\frac{\partial u}{\partial T}\right)_\rho\frac{DT}{Dt}+\left(\frac{\partial u}{\partial \rho}\right)_T\frac{D\rho}{Dt}
+du=c_vdT+\left[p-T\left(\frac{\partial p}{\partial T}\right)_\rho\right]\frac{1}{\rho^2}d\rho.
 :::
-Since $\rho=1/v$ the density derivative of specific internal energy becomes
+Consequently, the derivatives of $u$ with respect to $T$ and $\rho$ are
 :::{math}
-\left(\frac{\partial u}{\partial \rho}\right)_T=\left(\frac{\partial u}{\partial v}\right)_T\left(\frac{\partial v}{\partial \rho}\right)_T=-\frac{1}{\rho^2}\left(\frac{\partial u}{\partial v}\right)_T
+\left(\frac{\partial u}{\partial T}\right)_\rho=c_v,\qquad \left(\frac{\partial u}{\partial \rho}\right)_T=\left[p-T\left(\frac{\partial p}{\partial T}\right)_\rho\right]\frac{1}{\rho^2}.
 :::
-The differential {numref}`eq-du-and-dh` provides expressions for the partial derivatives of $u$ with respect to $T$ and $v$, and one finds that
+Using the chain rule of differentiation, the material derivative of the specific internal energy field $u(\bm{x},t)=u(T(\bm{x},t),\rho(\bm{x},t))$ becomes
 :::{math}
-\rho\frac{Du}{Dt}=\rho c_v\frac{DT}{Dt}-\left(T\left(\frac{\partial p}{\partial T}\right)_v-p\right)\frac{1}{\rho}\frac{D\rho}{Dt}
+\begin{aligned}
+\frac{Du}{Dt}&=\left(\frac{\partial u}{\partial T}\right)_\rho\frac{DT}{Dt}+\left(\frac{\partial u}{\partial \rho}\right)_T\frac{D\rho}{Dt}\\
+&=c_v\frac{DT}{Dt}+\left[p-T\left(\frac{\partial p}{\partial T}\right)_\rho\right]\frac{1}{\rho^2}\frac{D\rho}{Dt}
+\end{aligned}
 :::
-Substituting the fluid equations for specific internal energy and density, a fluid equation for temperature is then obtained
+Multiplying with $\rho$, substituting the fluid equations for specific internal energy and density {numref}`eq-fluid-equations`, and rearranging for $DT/Dt$, a local partial differential equation equation for temperature is obtained
 :::{math}
 :label: eq-fluid-T
-\rho c_v\frac{DT}{Dt}=-\nabla\cdot\bm{q}+q_V+\bm{\tau}:\nabla\bm{v}-T\left(\frac{\partial p}{\partial T}\right)_v\nabla\cdot\bm{v}
+\rho c_v\frac{DT}{Dt}=-\nabla\cdot\bm{q}+q_V+\bm{\sigma}:\nabla\bm{v}-T\left[\left(\frac{\partial p}{\partial T}\right)_\rho-p\right]\nabla\cdot\bm{v}.
 :::
-In literature, one often sees various versions of the temperature equation. Often the divergence of the velocity field is assumed small, and viscous heating effects are ignored. Under certain circumstances, these are defensible approximations and modeling choices that simplify the equation for analytic calculations. One also tends to see that the isochoric specific heat is replaced with the isobaric specific heat. Strictly speaking, this is defensible only if they are very close to each other in numerical value, but a mistake otherwise that carries a historic burden. 
+According to the constitutive relation {numref}`eq-constitutive-relations` and the tensor calculus rules, the double contraction of the stress tensor with the velocity gradient tensor becomes
+:::{math}
+\bm{\sigma}:\nabla\bm{v}=-p\nabla\cdot\bm{v}+\bm{\tau}:\nabla\bm{v}.
+:::
+With the viscous contribution to the stress $\bm{\tau}=2\mu\bm{D}+\zeta(\nabla\cdot\bm{v})\bm{I}$, and the expression {numref}`eq-D-tensor` for the traceless tensor $\bm{D}$, the double dot product of the viscous stress and velocity gradient becomes
+:::{math}
+:label: eq-viscous-heating-term
+\bm{\tau}:\nabla\bm{v}=2\mu\bm{D}:\bm{D}+\zeta(\nabla\cdot\bm{v})^2 \geq 0,
+:::
+which is always non-negative for both the shear and bulk viscosity coefficients $\mu\geq 0$ and $\zeta\geq 0$ are non-negative, and the double contraction of any rank-2 tensor with itself is always non-negative $\bm{D}:\bm{D}=\sum_{i,j=1}^3D_{ij}^2\geq 0$. Considering also the constitutive relation for heat flux $\bm{q}=-\lambda\nabla T$ and that $(\partial p/\partial T)_v=\beta_p/\kappa_T$, the fluid temperature equation finally takes the form
+:::{math}
+:label: eq-fluid-T-equation
+\underbrace{\rho c_v\frac{DT}{Dt}}_{\substack{\text{Change in}\\\text{temperature}\\\text{along the}\\\text{fluid flow}}}=\underbrace{\nabla\cdot(\lambda\nabla T)}_{\substack{\text{Temperature}\\\text{diffusion due}\\\text{to thermal}\\\text{conduction}}}+\underbrace{q_V}_{\substack{\text{Local}\\\text{heat}\\\text{source}}}+\underbrace{\bm{\tau}:\nabla\bm{v}}_{\substack{\text{Viscous}\\\text{heating,}\\\text{always}\,\geq 0}}-\underbrace{T\frac{\beta_p}{\kappa_T}\nabla\cdot\bm{v}}_{\substack{\text{Thermal}\\\text{expansion and}\\\text{compressibility}\\\text{driven change}}}
+:::
+
+In literature, one typically sees various versions of the temperature equation. Often the divergence of the velocity field is assumed negligible, and viscous heating effects are ignored. Under right circumstances, these approximations are defensible modeling choices that enable analytic calculations and solutions. More often than not one finds a temperature equation where the isochoric specific heat is replaced with the isobaric specific heat. Strictly speaking, this is defensible only if the two coeffients are very close to each other in numerical value but a mistake otherwise that appears to carry a historic burden. 
 
 ::::{proof:example}
-Illustrate here what happens in a stationary fluid. Provide an example of transient case between two large plates.
+Add here an example of calculating the stationary temperature field in a fluid bearing due to viscous heating.
 ::::
 
-## <span class="elementary"></span> Fluid equation for entropy and the second law of thermodynamics
-Where the specific internal energy $u(T,\rho)$, as a function of temparature and density, admitted derivation of a local partial differential equation for temperature, the fundamental relation {numref}`eq-fundamental-relation-du` together with fluid equations {numref}`eq-fluid-equations` for density and internal energy lead to a local partial differential equation for entropy $s(\bm{x},t)$. Integrating the equation over a material volume then leads to the second law of thermodynamics that will play an important role in the analysis of engineering components.
+## <span class="elementary"></span> Fluid entropy equation and the second law of thermodynamics
+Changes in the specific internal energy and the state variables are bound to changes in the specific entropy through the fundamental relation {numref}`eq-fundamental-relation-du`. This implies that temperature $T(s,\rho)$ and pressure $p(\rho,T(s,\rho))$ needed to evaluate the stress $\bm{\sigma}$ and heat flux $\bm{q}$ could be interpreted as functions of entropy and density. Consequently, the fluid equations can be closed also by finding a partial differential equation for the specific entropy field $s(\bm{x},t)$. More importantly though, once the equation is found, integrating it over a material volume $V(t)$ leads to the second law of thermodynamics that will play an essential role in engineering analysis of turbines, compressors, pumps and other flow devices that contribute to power plants and refrigerators.
 
-Rewrite the fundamental relation {numref}`eq-fundamental-relation-du` as
+To find the equation for entropy, use $v=1/\rho$ and consequently $dv=-\rho^{-2}d\rho$ to express the fundamental relation {numref}`eq-fundamental-relation-du` in the form
 :::{math}
-ds=\frac{1}{T}du+\frac{p}{T}dv=\frac{1}{T}du-\frac{p}{T\rho^2}d\rho.
+du=Tds+\frac{p}{\rho^2}d\rho.
 :::
-From this relation one finds the derivatives
+This implies that the specific internal energy, temperature, and pressure can indeed be interpreted as functions $u=u(s,\rho)$, $T=T(s,\rho)$, and $p=p(s,\rho)$ of specific entropy and density. Further, the implied partial derivatives of $u$ with respect to $s$ and $\rho$ are
 :::{math}
-\left(\frac{\partial s}{\partial u}\right)_\rho=\frac{1}{T}, \qquad \left(\frac{\partial s}{\partial \rho}\right)_u=-\frac{p}{T\rho^2}
+\left(\frac{\partial u}{\partial s}\right)_\rho=T,\qquad \left(\frac{\partial u}{\partial \rho}\right)_s=\frac{p}{\rho^2}.
 :::
-With the help of the chain rule and the fluid equations {numref}`eq-fluid-equations`, one may now calculate the material derivative of the specific entropy field $s(u(\bm{x},t),\rho(\bm{x},t))$ and obtain
-:::{math}
-\begin{aligned}
-\rho\frac{Ds}{Dt}&=\left(\frac{\partial s}{\partial u}\right)_\rho\rho\frac{Du}{Dt}+\left(\frac{\partial s}{\partial \rho}\right)_u\rho\frac{D\rho}{Dt}\\
-&=\frac{-\nabla\cdot\bm{q}+q_V+\bm{\sigma}:\bm{v}+p(\nabla\cdot\bm{v})}{T}
-\end{aligned}
-:::
-Substituting the expressions for heat stress tensor and heat flux, the final form of the local partial differential equation for specific entropy is found
-:::{math}
-\rho\frac{Ds}{Dt}=\nabla\cdot\left(\frac{-\bm{q}}{T}\right)+\frac{q_V}{T}+\underbrace{\frac{\lambda|\nabla T|^2}{T^2}}_{\geq 0}+\underbrace{\frac{2\mu\bm{D}:\bm{D}+\zeta(\nabla\cdot\bm{v})^2}{T}}_{\geq 0}.
-:::
-Notably, the last two contributions are always non-negative. Integrating the equation over a material volume, and using the indentity {numref}`eq-rho-identity`, one finds that the time derivative of entropy contained in a material volume is
+Using the chain rule of differentiation, the material derivative of the specific internal enegy field $u(\bm{x},t)=u(s(\bm{x},t),\rho(\bm{x},t))$ becomes
 :::{math}
 \begin{aligned}
-\frac{d}{dt}\int_{V(t)}\rho sdV&=\int_{\partial V(t)}\frac{-\bm{q}\cdot\bm{\hat{n}}}{T}dA+\int_{V(t)}\frac{q_V}{T}dV\\
-&\quad + \int_{V(t)}\left(\frac{\lambda|\nabla T|^2}{T^2}+\frac{2\mu\bm{D}:\bm{D}+\zeta(\nabla\cdot\bm{v})^2}{T}\right)dV
+\frac{Du}{Dt}&=\left(\frac{\partial u}{\partial s}\right)_\rho\frac{Ds}{Dt}+\left(\frac{\partial u}{\partial \rho}\right)_s\frac{D\rho}{Dt}\\
+&=T\frac{Ds}{Dt}+\frac{p}{\rho^2}\frac{D\rho}{Dt}
 \end{aligned}
 :::
-If there is no heat transfer through the volume boundary ($\bm{q}=\bm{0}$) or local generation ($q_V=0$) within the volume, the entropy can only increase until temperature and velocity fields become homogenous, and the fluid achieves an equilibrium state. This fact is referred to as the second law of thermodynamics.
+Multiplying with $\rho$, substituting the fluid equations {numref}`eq-fluid-equations` for specific internal energy and density, and rearranging for $Ds/Dt$, leads to a local partial differential equation for the specific entropy field
+:::{math}
+\rho\frac{Ds}{Dt}=\frac{-\nabla\cdot\bm{q}+q_V+\bm{\tau}:\nabla\bm{v}}{T}.
+:::
+Similar terms are observed as in the fluid's temperature equation {numref}`eq-fluid-T-equation`. Viscous heating $\bm{\tau}:\nabla\bm{v}$, divergence of the heat flux $\nabla\cdot\bm{q}$, and local volumetric heat sources $q_V$ contribute to the local time rate of change of specific entropy along the fluid flow. 
+
+To interpret the partial differential equation for the specific entropy from the perspective of a material volume, it is useful to rewrite the heat flux contribution as a divergence term. Using the calculus rules {numref}`eq-divergence-rules`, one obtains
+:::{math}
+\frac{-\nabla\cdot\bm{q}}{T}=\nabla\cdot\left(\frac{-\bm{q}}{T}\right)+\frac{\lambda|\nabla T|^2}{T^2}.
+:::
+Consequently, the local partial differential equation for specific entropy is rewritten as
+:::{math}
+\rho\frac{Ds}{Dt}=\nabla\cdot\left(\frac{-\bm{q}}{T}\right)+\frac{q_V}{T}+\frac{\lambda|\nabla T|^2}{T^2}+\frac{\bm{\tau}:\nabla\bm{v}}{T}.
+:::
+Using the identity {numref}`eq-rho-identity` with $\bm{f}=s$, integrating the above equation for specific entropy over a material volume $V(t)$, and converting the volume integral of the divergence term into a surface integral, one finds that the time derivative of entropy contained within a material volume becomes
+:::{math}
+\begin{aligned}
+\underbrace{\frac{d}{dt}\int_{V(t)}\rho sdV}_{\substack{\text{Time rate of change}\\\text{of total entropy within}\\\text{the material volume}\,V(t)}}&=\underbrace{\int_{\partial V(t)}\frac{-\bm{q}\cdot\bm{\hat{n}}}{T}dA}_{\substack{\text{Contribution from heat}\\\text{received through the}\\\text{volume boundary at the}\\\text{local boundary temperature}}}+\underbrace{\int_{V(t)}\frac{q_V}{T}dV}_{\substack{\text{Contribution from}\\\text{heat received}\\\text{volumetrically}\\\text{at the local}\\\text{temperature}}}\\
+&\quad + \underbrace{\int_{V(t)}\left(\frac{\lambda|\nabla T|^2}{T^2}+\frac{\bm{\tau}:\nabla\bm{v}}{T}\right)dV}_{\substack{\text{Contributions from temperature}\\\text{and velocity field non-uniformities.}\\\text{Both terms always non-negative}\,\geq 0}}
+\end{aligned}
+:::
+From the expression above, one observes that the entropy contained within a material volume may increase or decrease due to heat transfer either from caused by heat flux ($\bm{q}$) into or out from the volume or by local volumetric absorption or yield ($q_V$). However, spatially varying temperature and velocity fields ($\nabla T\neq \bm{0}$ and $\nabla\bm{v}\neq \bm{0}$) within the volume can only contribute by increasing the entropy, never decreasing it. Finally, if there is no heat transfer at all ($\bm{q}=\bm{0}$ and $q_V=0$), the entropy of a material volume keeps increasing until the temperature and velocity fields potentially become spatially homogenous and the volume achieves an equilibrium state. 
+
+This observation is known as the second law of thermodynamics. In engineering devices such as turbines, compressors and pumps, heat transfer through the device casing can often be assumed small. In such cases, the entropy of a material volume passing through the device can in practice never decrease. This condition restricts the state change of the fluid through the device and sets an upper limit for the achievable power from turbines and a minimum required power for a compressor or a pump to operate under hypthetical ideal conditions. This information is critical for power plant and refrigeration design and its implications will be discussed further when addressing the applications.
 
 ## Summary
 Write here the chapter summary.

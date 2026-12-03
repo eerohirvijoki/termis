@@ -1429,21 +1429,18 @@ This illustrates that stress symmetry does not imply the absence of shear stress
 
 
 ## <span class="elementary"></span> Conservation of energy
-Two physics principles, namely the conservation of mass and momentum, have been used so far, resulting in partial differential equations that describe the evolution of fluid's density and velocity. The fluid's thermodynamic state, however, cannot be described by density alone. A second independent thermodynamic property, such as temperature or pressure, is also needed. The final physics principle left to investigate is the energy balance. It turns out that no direct equation for temperature or pressure is found but an equation is obtained for the fluid's specific internal energy instead.
+Two physics principles, namely the conservation of mass and momentum, have been used so far, resulting in partial differential equations that describe the evolution of fluid's density and velocity. The fluid's thermodynamic state, however, cannot be described by density alone. A second independent thermodynamic property, such as temperature or pressure, is also needed. The final physics principle left to investigate is the energy balance. It turns out that no direct equation for temperature or pressure is immediately found but a local partial differential equation is obtained for the fluid's specific internal energy instead.
 
 A differential volume $dV$ of fluid contains a differential amount $\tfrac{1}{2}\rho|\bm{v}|^2dV$ of kinetic energy. Using the material derivative identity {numref}`eq-rho-identity` with $\bm{f}=\tfrac{1}{2}|\bm{v}|^2$, the rate of change of fluid's kinetic energy in a material volume $V(t)$ then becomes
 :::{math}
 \frac{d}{dt}\int_{V(t)}\frac{1}{2}\rho|\bm{v}|^2dV=\int_{V(t)}\rho\frac{D}{Dt}\frac{1}{2}|\bm{v}|^2dV=\int_{V(t)}\rho\bm{v}\cdot\frac{D\bm{v}}{Dt}dV.
 :::
-Substituting the Cauchy momentum equation {numref}`eq-cauchy` for the material derivative of the velocity field, one may further write
+Substituting the Cauchy momentum equation {numref}`eq-cauchy` for the material derivative of the velocity field, and using the vector identity {numref}`eq-divergence-rules` to write $\bm{v}\cdot\nabla\cdot\bm{\sigma}=\nabla\cdot(\bm{\sigma}\cdot\bm{v})-\bm{\sigma}:\nabla\bm{v}$, one may further write
 :::{math}
 :label: eq-local-rate-of-change-of-kinetic-energy
-\begin{aligned}
-\rho\frac{1}{2}\frac{D|\bm{v}|^2}{Dt}=\rho \bm{v}\cdot\frac{D\bm{v}}{Dt}&=\bm{v}\cdot\rho\bm{g}+\bm{v}\cdot\nabla\cdot\bm{\sigma}\\
-&=\bm{v}\cdot\rho\bm{g}+\nabla\cdot(\bm{\sigma}\cdot\bm{v})-\bm{\sigma}:\nabla\bm{v},
-\end{aligned}
+\frac{1}{2}\rho\frac{D|\bm{v}|^2}{Dt}=\rho \bm{v}\cdot\frac{D\bm{v}}{Dt}=\bm{v}\cdot\rho\bm{g}+\nabla\cdot(\bm{\sigma}\cdot\bm{v})-\bm{\sigma}:\nabla\bm{v},
 :::
-where the last step follows from the vector identity {numref}`eq-divergence-rules`. Then using the divergence theorem {numref}`eq-divergence-theorem` to convert the volume integral of $\nabla\cdot(\bm{\sigma}\cdot\bm{v})$ into a surface integral, one identifies the driving mechanisms for the rate of change of fluid's kinetic energy
+which is the fluid's local kinetic energy equation. Then using the divergence theorem {numref}`eq-divergence-theorem` to convert a volume integral of $\nabla\cdot(\bm{\sigma}\cdot\bm{v})$ into a surface integral, one identifies the driving mechanisms for the rate of change of fluid's kinetic energy in a material volume
 :::{math}
 :label: eq-material-rate-of-change-of-kinetic-energy
 \begin{aligned}
