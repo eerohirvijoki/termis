@@ -355,7 +355,27 @@ ds=\left\{\begin{aligned}
 &\frac{c_p}{T}dT-\left(\frac{\partial v}{\partial T}\right)_p dp
 \end{aligned}\right.
 :::
-
+Once the values of $u$ and $s$ are determined up to the constants $u_0$ and $s_0$ from the line integrals
+:::{math}
+\begin{aligned}
+u=u_0+\int_Cdu,\\
+s=s_0+\int_Cds,
+\end{aligned}
+:::
+the Helmholtz and Gibbs specific free energies $f$ and $g$ encountered in {numref}`sec-what-is-missing` can be computed
+:::{math}
+\begin{aligned}
+f&=u-Ts\\
+g&=h-Ts
+\end{aligned}
+:::
+and have the total differentials
+:::{math}
+\begin{aligned}
+df&=-sdT-pdv\\
+dg&=-sdT+vdp
+\end{aligned}
+:::
 
 The functions $u$, $h$, and $s$ for water are illustrated in the $v$-$T$ diagrams in {numref}`fig-vT-u-H2O`, {numref}`fig-vT-h-H2O`, and {numref}`fig-vT-s-H2O`. In the diagrams for $u$ and $h$, one may observe the isocontours of $u$ and $h$ both to be almost vertical and horizontally equidistant at sufficiently large $v$. In such domains, both functions approximately depend on the temperature only, reflecting the behaviour of the specific heats in the same regions. This is a common feature in the gaseous phase, that internal energy and enthalpy are approximately functions of temperature only.
 
