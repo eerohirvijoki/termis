@@ -41,29 +41,27 @@ The goals to support the intermediate and advanced paths are:
 For a fixed amount of a pure, simple compressible substance in thermodynamic equilibrium, statistical mechanics provides the fundamental relation
 :::{math}
 :label: eq-fundamental-relation-du
-du=Tds-pdv,
+du=Tds-pdv.
 :::
-It relates the state function specific internal energy, the state variables temperature, pressure, and specific volume to another state function $s$ called specific entropy. 
+It relates the state function specific internal energy $u$, the state variables temperature $T$, pressure $p$, and specific volume $v$ to another state function $s$ called specific entropy. At first it might seem that by adopting this statistical mechanics result, one has only made the situation worse for finding an expression for the specific internal energy in terms of the state variables. After all, the fundamental relation contains a completely new and undetermined state function. The contrary is true, though. The form of the fundamental relation ties the internal energy and entropy together in a way which leads to an expression for the derivative $(\partial u/\partial v)_T$ in terms of the state variables, leaving only the derivative $(\partial u/\partial T)_v$ unknown.
 
-At first it might seem that by adopting the statistical mechanics result, one has only made the situation worse for finding an expression for the specific internal energy in terms of the state variables. After all, the fundamental relation contains a completely new and undetermined state function. The contrary is true, though. The form of the fundamental relation ties the internal energy and entropy together in a way which leads to an expression for the derivative $(\partial u/\partial v)_T$ in terms of the state variables.
-
-To see this, subtract the total differential $d(Ts)=Tds+sdT$ from both sides of the fundamental relation {numref}`eq-fundamental-relation-du`, which results in
+To see this, subtract the total differential $d(Ts)=Tds+sdT$ from both sides of the fundamental relation {numref}`eq-fundamental-relation-du` to arrive at
 :::{math}
 d(u-Ts)=-sdT-pdv.
 :::
-Since the left side remains a total differential, it defines a function $f=u-Ts$. Since the right side contains the differentials $dT$ and $dv$, the natural coordinates of the function $f$ are $T$ and $v$, meaning
+Since the left side remains a total differential, it defines a function $f=u-Ts$ of the state variables. Since the right side contains the differentials $dT$ and $dv$, the natural variables of the function $f$ are $T$ and $v$, meaning
 :::{math}
 \begin{aligned}
 df&=\left(\frac{\partial f}{\partial T}\right)_vdT+\left(\frac{\partial f}{\partial v}\right)_Tdv\\
 &=-sdT-pdv.
 \end{aligned}
 :::
-This implies that the specific entropy and pressure are functions of temperature and specific volume, and relate to the temperature and specific volume derivatives of the function $f$ via
+This implies that the specific entropy and pressure can be interpreted as functions of temperature and specific volume, and relate to the derivatives of the function $f$ via
 :::{math}
 s=-\left(\frac{\partial f}{\partial T}\right)_v,\qquad
 p=-\left(\frac{\partial f}{\partial v}\right)_T.
 :::
-Since second derivatives of a differentiable function are exchangable, one further finds the specific volume derivative of the specific entropy to be expressible in terms of state variables
+Assuming the function $f$ to be twice differentiable, the second derivatives are exchangable and one furhter finds an expression for the $v$-derivative of $s$ in terms of state variables
 :::{math}
 \left(\frac{\partial s}{\partial v}\right)_T=-\frac{\partial}{\partial v}\frac{\partial f}{\partial T}=-\frac{\partial}{\partial T}\frac{\partial f}{\partial v}=\left(\frac{\partial p}{\partial T}\right)_v.
 :::
@@ -82,17 +80,18 @@ ds&=\left(\frac{\partial s}{\partial T}\right)_vdT+\left(\frac{\partial s}{\part
 \left(\frac{\partial u}{\partial v}\right)_T&=T\left(\frac{\partial s}{\partial v}\right)_T-p
 \end{aligned}\right.
 :::
-The existence the fundamental relation and specific entropy therefore lead to an expression for the specific volume derivative of specific internal energy expressible in terms of state variables
+The existence of the fundamental relation and the specific entropy therefore lead to an expression for the $v$-derivative of $u$ expressible in terms of state variables only
 :::{math}
-\left(\frac{\partial u}{\partial v}\right)_T&=T\left(\frac{\partial p}{\partial T}\right)_v-p,
+:label: eq-du-dv-T
+\left(\frac{\partial u}{\partial v}\right)_T&=T\left(\frac{\partial p}{\partial T}\right)_v-p.
 :::
-solving half of the original puzzle. The second half, an expression for $(\partial u/\partial T)_v$ is found by considering how a material volume reacts to heating. Before that, a second revelation is made concerning the the fundamental relation.
+This solves one half of the original puzzle. The second half, an expression for $(\partial u/\partial T)_v$ is found by considering how a material volume reacts to heating. Before that, an additional revelation can be made concerning the fundamental relation.
 
 Temperature and specific volume are not the only options available to represent a thermodynamic state. Outside the two-phase liquid-vapor region, temperature and pressure could be chosen as well. From a practical perspective they often are more convenient than temperature and specific volume. It may be easier to place a force censor into a fluid than to weigh the fluid and calculate its volume, especially in applications where the fluid is moving. To change variables into $T$ and $p$, add a total differential $d(pv-Ts)$ to both sides of the fundamental relation {numref}`eq-fundamental-relation-du`. This results in
 :::{math}
 d(u+pv-Ts)=-sdT+vdp.
 :::
-Since the left side remains a total differential, it now defines a function $g=u+pv-Ts$ with natural coordinates $T$ and $p$. The differential of $g$ satisfies
+Since the left side remains a total differential, it now defines a function $g=u+pv-Ts$ with natural variables $T$ and $p$. The differential of $g$ satisfies
 :::{math}
 \begin{aligned}
 dg&=\left(\frac{\partial g}{\partial T}\right)_pdT+\left(\frac{\partial g}{\partial p}\right)_Tdp\\
@@ -103,16 +102,16 @@ and implies that entropy and specific volume can be treated as functions of temp
 :::{math}
 s=-\left(\frac{\partial g}{\partial T}\right)_p,\qquad v=\left(\frac{\partial g}{\partial p}\right)_T.
 :::
-The exchange of second derivatives in particular implies that 
+Assuming $g$ to be twice differentiable, the exchange of second derivatives in then implies
 :::{math}
 :label: eq-ds-dp-T
 \left(\frac{\partial s}{\partial p}\right)_T=-\frac{\partial}{\partial p}\frac{\partial g}{\partial T}=-\frac{\partial}{\partial T}\frac{\partial g}{\partial p}=-\left(\frac{\partial v}{\partial T}\right)_p.
 :::
-To find how $u$ is related to $s$ in the $T$-$p$ coordinates, add only a total differential $d(pv)$ to the fundamental relation {numref}`eq-fundamental-relation-du`, which results in 
+To find how $u$ is related to $s$ in the $T$-$p$ coordinates, add a total differential $d(pv)$ to the fundamental relation {numref}`eq-fundamental-relation-du` to arrive at
 :::{math}
 d(u+pv)=Tds+vdp.
 :::
-The left sided now defines a state function $h=u+pv$, for which the state variables $T$ and $p$ can be chosen as coordinates. For this new function one finds
+The left side now defines a new state function $h=u+pv$, referred to as specific enthalpy. Choosing to represent the specific enthalpy and entropy with the state variables $T$ and $p$, one finds
 :::{math}
 \left.
 \begin{aligned}
@@ -129,9 +128,10 @@ ds&=\left(\frac{\partial s}{\partial T}\right)_pdT+\left(\frac{\partial s}{\part
 :::
 and the equation {numref}`eq-ds-dp-T` then implies 
 :::{math}
+:label: eq-dh-dp-T
 \left(\frac{\partial h}{\partial p}\right)_T&=v-T\left(\frac{\partial v}{\partial T}\right)_p.
 :::
-Since specific internal energy can be written $u=h-pv$, its differential in the $T$-$p$ coordinates becomes
+Since the specific internal energy can be written $u=h-pv$, its differential in the $T$ and $p$ variables becomes
 :::{math}
 \begin{aligned}
 du&=dh-pdv-vdp\\
@@ -140,6 +140,8 @@ du&=dh-pdv-vdp\\
 \end{aligned}
 :::
 Since $(\partial h/\partial p)_T$ is known in terms of state variables, the only unknown left is $(\partial h/\partial T)_p$. This one, too, can be determined by considering how a material volume reacts to heating.
+
+Here the fundamental relation {numref}`eq-fundamental-relation-du` necessary for the mathematical manipulations was assumed given and stated to originate from statistical mechanics. For those interested in how the fundamental relation is arrived at, {numref}`sec-hard-disks` first provides a motivation for the statistical study of equilibrium properties, after which {numref}`sec-partition-function` illustrates the derivation of the fundamental relation. Those interested in the following only the core path may skip these two sections and continue with {numref}`sec-energy-balance-between-equilibrium-states`.
 
 (sec-hard-disks)=
 ## <span class="intermediate"></span> Hard disks in a 2D-box and the distribution of states in thermodynamic equilibrium
@@ -166,14 +168,14 @@ and with $\dot{W}(t)$ and $W$ the instantaneous mechanical contact work rate and
 :::{math}
 \dot{W}(t)=-\int_{\partial V(t)}\bm{v}\cdot\delta\bm{F}_s=-\int_{\partial V(t)}\bm{v}\cdot\bm{t}dA, \qquad W=\int_{t_0}^{t_1}\dot{W}dt.
 :::
-While the differential surface force $\delta\bm{F}_s$ is exerted onto the fluid, the minus sign in the work rate $\dot{W}$ accounts for the work the fluid does against the exerted force. In the absence of gravity, the total energy balance {numref}`eq-total-energy-balance-material-volume`, when integrated over the time interval $t\in[t_0,t_1]$, then provides
+The differential surface force $\delta\bm{F}_s$ is exerted onto the fluid, and the minus sign in the work rate expression $\dot{W}$ accounts for the work the fluid does against the exerted force. In the absence of gravity, the total energy balance {numref}`eq-total-energy-balance-material-volume`, when integrated over the time interval $t\in[t_0,t_1]$, then provides
 :::{math}
 :label: eq-first-law-macroscopic
 \Delta U=Q-W,
 :::
-where $\Delta U=U(t_1)-U(t_0)$ is the change in the total internal energy of the material volume. The change in the total kinetic energy $\Delta KE=KE(t_1)-KE(t_0)=0$ vanishes for the fluid is assumed to be at rest both in the initial and final equilibrium states. In literature, the equation {numref}`eq-first-law-macroscopic` is often referred to as the first law of thermodynamics in closed systems with varying interpretations. Here the equation is strictly used to describe energy conservation in the absence of gravitational effects between two homogenous equilibrium states that are at rest.
+where $\Delta U=U(t_1)-U(t_0)$ is the change in the total internal energy of the material volume. The change in the total kinetic energy $\Delta KE=KE(t_1)-KE(t_0)=0$ vanishes for the fluid is assumed to be at rest both in the initial and final equilibrium states. In literature, the equation {numref}`eq-first-law-macroscopic` is often referred to as the first law of thermodynamics in closed systems, and its interpretations and definitions tend vary to a degree. Here the equation is strictly used to describe energy conservation in the absence of gravitational effects between two homogenous equilibrium states that are stationary.
 
-Consider then two experiments illustrated in {numref}`fig-heating-cylinder`. A fluid is confined in a cylinder with a movable piston. Initially, at time $t_0$, the fluid is at rest and in a thermodynamic equilibrium state with spatially homogenous temperature and pressure. The external force needed to maintain the piston in place corresponds to the equilibrium pressure of the fluid. Heating (or cooling) is then applied at the fluid boundary which causes temperature gradients to develop in the fluid. Through local thermal expansion (or shrinking), density gradients form, the fluid begins to move a little, and small pressure gradients develop. Depending on whether the external force is adjusted over time or not, the piston may stay in place as in {numref}`fig-heating-cylinder-constant-v` or move as in {numref}`fig-heating-cylinder-constant-p`. Once heat is turned off the fluid begins to settle as viscous effects and heat conductivity locally turn velocity and temperature gradients into internal energy, until a new spatially homogenous equilibrium state is reached at some later time $t_1$.
+Consider then two experiments illustrated in {numref}`fig-heating-cylinder`. A fluid is confined in a cylinder with a movable piston. Initially, at time $t_0$, the fluid is at rest and in a thermodynamic equilibrium state with spatially homogenous temperature and pressure. The external force needed to maintain the piston in place corresponds to the equilibrium pressure of the fluid. Heating (or cooling) is then applied at the fluid boundary which causes temperature gradients to develop in the fluid. Through local thermal expansion (or shrinking), density gradients form, the fluid begins to move a little, and small pressure gradients develop. Depending on whether the external force is adjusted over time or not, the piston may stay in place as in {numref}`fig-heating-cylinder-constant-v` or move as in {numref}`fig-heating-cylinder-constant-p`. Once heat is turned off, the fluid begins to settle. Viscous effects and heat conductivity locally turn velocity and temperature gradients into internal energy, until a new spatially homogenous equilibrium state is reached at some later time $t_1$.
 ::::{figure}
 :label: fig-heating-cylinder
 :align: center
@@ -200,9 +202,9 @@ On solid surfaces, the fluid velocity $\bm{v}|_{\partial V(t)}$ matches the surf
 :label: eq-delta-U-constant-V
 (\Delta U)_{v_0}=(Q)_{v_0},
 :::
-where the notation $(\cdot)_{v}$ refers to a flow process where the average specific volume over the material volume remains constant (both mass and total volume remain fixed). The result implies that all of the heat applied is converted into fluid's internal energy in a constant volume. If the external force does not match the surface force, the piston experience a non-zero net force and begins to move. Consequently, the part of the fluid's surface touching the piston moves as well. On the piston surface, the fluid velocity is therefore $\bm{v}|_{A_p}=v_p\bm{\hat{z}}$ where $v_p(t)$ denotes the velocity of the piston with respect to the cylinder axis of orientation. Neither the work rate $\dot{W}(t)$ nor the total work $W$ the fluid does remain zero then. 
+where the notation $(\cdot)_{v}$ refers to a flow process where the average specific volume over the material volume remains constant (both mass and total volume remain fixed). The result implies that all of the heat applied is converted into fluid's internal energy in a constant volume. If the external force does not match the surface force, the piston experiences a non-zero net force and begins to move. Consequently, the part of the fluid's surface touching the piston moves as well. On the piston surface, the fluid velocity is therefore $\bm{v}|_{A_p}=v_p\bm{\hat{z}}$ where $v_p(t)$ denotes the velocity of the piston with respect to the cylinder axis of orientation. Neither the work rate $\dot{W}(t)$ nor the total work $W$ the fluid does remain zero then. 
 
-To relate the work the fluid does to the external force, one uses Newton's second law, according to which the piston velocity $v_p$ satisfies the differential equation
+To relate the work the fluid does to the external force, one exploits Newton's second law. According to it the piston velocity $v_p$ satisfies the differential equation
 :::{math}
 m_p\underbrace{\frac{dv_p}{dt}}_{\substack{\text{Piston}\\\text{accele-}\\\text{ration}}}=\overbrace{-\bm{\hat{z}}\cdot\underbrace{\int_{A_p(t)}\bm{t}dA}_{\substack{\text{Contact force}\\\text{exerted by}\\\text{the piston}\\\text{to the fluid}}}}^{\substack{\text{Component of the}\\\text{contact force exerted}\\\text{by the fluid to the}\\\text{piston into the direction}\\\text{of the piston movement}}}-F.
 :::
@@ -221,7 +223,7 @@ If the external force, throughout the interval $t\in[t_0,t_1]$, equals the force
 :::{math}
 F(t)=p_0A_p \quad \implies \quad \int_{t_0}^{t_1}Fv_pdt=p_0A_p\int_{t_0}^{t_1}v_pdt=p_0(V_1-V_0).
 :::
-The change in the fluids internal energy then equals 
+The change in the fluids internal energy over the material volume then equals 
 :::{math}
 :label: eq-delta-U-constant-p
 (\Delta U)_{p_0}=(Q)_{p_0}-p_0(\Delta V)_{p_0}, 
@@ -236,7 +238,7 @@ The initial and final states in the expreriments illustrated in {numref}`fig-hea
 (q)_p&=(\Delta u)_p+p(\Delta v)_p=(\Delta h)_p.
 \end{aligned}
 :::
-Although the the experiment leading to these results was conducted specifically using a cylinder and a piston, the result applies to arbitrary geometries. General requirement is that the expansion happens against a constant external pressure which is required to match the initial equilibrium pressure of the fluid.
+Although the the experiment leading to these results was conducted specifically using a cylinder and a piston, the result applies to arbitrary geometries. The general requirement is that the expansion happens against a constant external pressure, which is required to match the initial and final equilibrium pressure of the fluid.
 
 
 (sec-cp-cv)=
@@ -273,18 +275,11 @@ c_v&=\lim_{(\Delta T)_v\to 0}\frac{(q)_v}{(\Delta T)_v}=\lim_{(\Delta T)_v\to 0}
 c_p&=\lim_{(\Delta T)_p\to 0}\frac{(q)_p}{(\Delta T)_p}=\lim_{(\Delta T)_p\to 0}\frac{(\Delta h)_p}{(\Delta T)_p}.
 \end{aligned}
 :::
-Since the slopes of the curves in {numref}`fig-heat-delta-T-isochoric` and {numref}`fig-heat-delta-T-isobaric` are not constant, both $c_v$ and $c_p$ are functions of the fluid's thermodynamic state. They describe the heat required per unit temperature change under the specified constraint, and are not defined in the phase-change regions. At the limit where the initial and final equilibrium states of the material volume are infinitesimally close to each other, one finds
+Since the slopes of the curves in {numref}`fig-heat-delta-T-isochoric` and {numref}`fig-heat-delta-T-isobaric` are not constant, both $c_v$ and $c_p$ are functions of the fluid's thermodynamic state. They describe the heat required per unit temperature change under the specified constraint, and are not defined in the phase-change regions. At the limit where the initial and final equilibrium states of the material volume are infinitesimally close to each other, one finds the missing derivatives to correspond to the specific heats
 :::{math}
 \begin{aligned}
-&\lim_{(\Delta T)_v\to 0}\frac{(\Delta u)_v}{(\Delta T)_v}=\left(\frac{\partial u}{\partial T}\right)_v\\
-&\lim_{(\Delta T)_p\to 0}\frac{(\Delta h)_p}{(\Delta T)_p}=\left(\frac{\partial h}{\partial T}\right)_p.
-\end{aligned}
-:::
-Therefore the missing derivatives of specific internal enegy and enthalpy correspond to the experimentally measurable specific heat capacities
-:::{math}
-\begin{aligned}
-\left(\frac{\partial u}{\partial T}\right)_v&=c_v\\
-\left(\frac{\partial h}{\partial T}\right)_p&=c_p.
+&\lim_{(\Delta T)_v\to 0}\frac{(\Delta u)_v}{(\Delta T)_v}=\left(\frac{\partial u}{\partial T}\right)_v=c_v,\\
+&\lim_{(\Delta T)_p\to 0}\frac{(\Delta h)_p}{(\Delta T)_p}=\left(\frac{\partial h}{\partial T}\right)_p=c_p.
 \end{aligned}
 :::
 
@@ -326,12 +321,12 @@ At the requested state point both pyromat and coolprop return $c_v=2.23\,\text{k
 (sec-u-h-s-f-g)=
 ## <span class="elementary"></span> Thermodynamic state functions and potentials
 
-The key results from the previous sections for the state functions now are
+With the specific heats from {numref}`sec-cp-cv` providing the missing temperature derivatives identified in {numref}`sec-what-is-missing`, the thermodynamic picture is completed. For the specific internal energy $u$ and the specific enthalpy $h$, the derivatives {numref}`eq-du-dv-T` and {numref}`eq-dh-dp-T` together with the specific heats $c_v$ and $c_p$ provide the following differentials
 :::{math}
 :label: eq-du-and-dh
 \begin{aligned}
 du&=c_vdT+\left[T\left(\frac{\partial p}{\partial T}\right)_v-p\right]dv,\\
-dh&=c_pdT+\left[v-T\left(\frac{\partial v}{\partial T}\right)_p\right]dp\\
+dh&=c_pdT+\left[v-T\left(\frac{\partial v}{\partial T}\right)_p\right]dp.
 \end{aligned}
 :::
 and 
