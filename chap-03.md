@@ -1708,6 +1708,7 @@ The heat flux is constant throughout the fluid layer and directed downwards, fro
 Thus, the heat transfer rate increases with the thermal conductivity, the plate area, and the temperature difference, while decreasing with the distance between the plates.
 ::::
 
+(sec-fluid-summary)=
 ## Summary
 For a material volume of fluid, analysis of mass, momentum, and energy conservation leads to the following local partial differential equations
 :::{math}

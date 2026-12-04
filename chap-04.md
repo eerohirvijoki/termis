@@ -37,35 +37,44 @@ The goals to support the intermediate and advanced paths are:
 
 (sec-what-is-missing)=
 ## <span class="elementary"></span> What is missing from a relation for internal energy?
+The issue with the fluid equations identified in {numref}`sec-fluid-summary` is that they require a relation of the form $u=u(T,\rho)$ for the specific internal energy before a closed set of partial differential equations is obtained. Without one, there are fewer equations than fields needed to evaluate them. Energy is not a directly observable or measurable quantity, though. Fortunately, the changes of it usually are. A change in a function $u(T,\rho$) from state $(T_0,\rho_0)$ to state $(T_1,\rho_1)$ can be computed as the line integral
+:::{math}
+u(T_1,\rho_1)=u(T_0,\rho_0)+\int_Cdu,
+:::
+with $C$ being a curve in the space of the state variables and $du$ a total differential of the function $u$. In terms of $T$ and $v$ as the chosen variables, the total differential becomes
+:::{math}
+du=\left(\frac{\partial u}{\partial T}\right)_v dT+\left(\frac{\partial u}{\partial v}\right)_Tdv,
+:::
+and the curve $C=(v,T)$ is a continuous set of connected points in a $v$-$T$ diagram. If both $(\partial u/\partial T)_v$ and $(\partial u/\partial v)_T$ along such curve can be computed from measurable state variables, then the line integral can be evaluated, and the the function $u(T,v)$ constructed from many such line integrals with respect to a single fixed reference point value. To address this issue properly, one uses results from statistical mechanics.
 
-For a fixed amount of a pure, simple compressible substance in thermodynamic equilibrium, statistical mechanics provides the fundamental relation
+For a fixed amount of a pure, simple compressible substance in thermodynamic equilibrium, statistical mechanics provides an equation known as the fundamental relation
 :::{math}
 :label: eq-fundamental-relation-du
 du=Tds-pdv.
 :::
-It relates the state function specific internal energy $u$, the state variables temperature $T$, pressure $p$, and specific volume $v$ to another state function $s$ called specific entropy. At first it might seem that by adopting this statistical mechanics result, one has only made the situation worse for finding an expression for the specific internal energy in terms of the state variables. After all, the fundamental relation contains a completely new and undetermined state function. The contrary is true, though. The form of the fundamental relation ties the internal energy and entropy together in a way which leads to an expression for the derivative $(\partial u/\partial v)_T$ in terms of the state variables, leaving only the derivative $(\partial u/\partial T)_v$ unknown.
+It relates the state function specific internal energy $u$, the state variables temperature $T$, pressure $p$, and specific volume $v$ to another state function $s$ called specific entropy. Like the entire fundamental relation, entropy has a statistical mechanics origin. At first it might seem that by adopting this statistical mechanics result, one has only made the situation worse for finding an expression for the specific internal energy in terms of the state variables. After all, the fundamental relation contains a completely new and undetermined state function, the specific entropy $s$. The contrary is true, though. The form of the fundamental relation binds internal energy and entropy together in a way which leads to an expression for the derivative $(\partial u/\partial v)_T$ in terms of the state variables, leaving only the derivative $(\partial u/\partial T)_v$ unknown.
 
 To see this, subtract the total differential $d(Ts)=Tds+sdT$ from both sides of the fundamental relation {numref}`eq-fundamental-relation-du` to arrive at
 :::{math}
 d(u-Ts)=-sdT-pdv.
 :::
-Since the left side remains a total differential, it defines a function $f=u-Ts$ of the state variables. Since the right side contains the differentials $dT$ and $dv$, the natural variables of the function $f$ are $T$ and $v$, meaning
+Since the left side remains a total differential, it defines a function $f=u-Ts$ of the state variables, referred to as the Helmholtz specific free energy. Like the fundamental relation and entropy, Helmholtz free energy has a statistical mechanics origin, and an important one at that. Since the right side contains the differentials $dT$ and $dv$, the natural variables of the function $f$ are $T$ and $v$, meaning
 :::{math}
 \begin{aligned}
 df&=\left(\frac{\partial f}{\partial T}\right)_vdT+\left(\frac{\partial f}{\partial v}\right)_Tdv\\
 &=-sdT-pdv.
 \end{aligned}
 :::
-This implies that the specific entropy and pressure can be interpreted as functions of temperature and specific volume, and relate to the derivatives of the function $f$ via
+This implies that the specific entropy and pressure can be interpreted as functions of temperature and specific volume, and that they relate to the derivatives of the function $f$ via
 :::{math}
 s=-\left(\frac{\partial f}{\partial T}\right)_v,\qquad
 p=-\left(\frac{\partial f}{\partial v}\right)_T.
 :::
-Assuming the function $f$ to be twice differentiable, the second derivatives are exchangable and one furhter finds an expression for the $v$-derivative of $s$ in terms of state variables
+Assuming the function $f$ to be twice differentiable, the second derivatives of it are exchangable in order, and one finds an expression for the $v$-derivative of $s$ in terms of state variables
 :::{math}
 \left(\frac{\partial s}{\partial v}\right)_T=-\frac{\partial}{\partial v}\frac{\partial f}{\partial T}=-\frac{\partial}{\partial T}\frac{\partial f}{\partial v}=\left(\frac{\partial p}{\partial T}\right)_v.
 :::
-Addressing then again the fundamental relation {numref}`eq-fundamental-relation-du` while taking $u$ and $s$ to be functions of $T$ and $v$, one finds that their derivatives are related
+Addressing then again the fundamental relation {numref}`eq-fundamental-relation-du`, while taking $u$ and $s$ to be functions of $T$ and $v$, one finds that the derivatives of $u$ and $s$ are related
 :::{math}
 \left.
 \begin{aligned}
@@ -80,18 +89,18 @@ ds&=\left(\frac{\partial s}{\partial T}\right)_vdT+\left(\frac{\partial s}{\part
 \left(\frac{\partial u}{\partial v}\right)_T&=T\left(\frac{\partial s}{\partial v}\right)_T-p
 \end{aligned}\right.
 :::
-The existence of the fundamental relation and the specific entropy therefore lead to an expression for the $v$-derivative of $u$ expressible in terms of state variables only
+The existence of the fundamental relation and the specific entropy therefore lead to an expression for the $v$-derivative of $u$ that is expressible in terms of state variables only
 :::{math}
 :label: eq-du-dv-T
 \left(\frac{\partial u}{\partial v}\right)_T&=T\left(\frac{\partial p}{\partial T}\right)_v-p.
 :::
-This solves one half of the original puzzle. The second half, an expression for $(\partial u/\partial T)_v$ is found by considering how a material volume reacts to heating. Before that, an additional revelation can be made concerning the fundamental relation.
+This observation solves one half of the original puzzle. The second half, an expression for $(\partial u/\partial T)_v$ is found by considering how a material volume reacts to heating. Before that, an additional revelation can be made concerning the fundamental relation.
 
 Temperature and specific volume are not the only options available to represent a thermodynamic state. Outside the two-phase liquid-vapor region, temperature and pressure could be chosen as well. From a practical perspective they often are more convenient than temperature and specific volume. It may be easier to place a force censor into a fluid than to weigh the fluid and calculate its volume, especially in applications where the fluid is moving. To change variables into $T$ and $p$, add a total differential $d(pv-Ts)$ to both sides of the fundamental relation {numref}`eq-fundamental-relation-du`. This results in
 :::{math}
 d(u+pv-Ts)=-sdT+vdp.
 :::
-Since the left side remains a total differential, it now defines a function $g=u+pv-Ts$ with natural variables $T$ and $p$. The differential of $g$ satisfies
+Since the left side remains a total differential, it now defines a function $g=u+pv-Ts$ with respect to natural state variables $T$ and $p$. The function $g$ is referred to as the Gibbs specific free energy, and has statistical mechanics origin, though not quite as elementary as the Helmholtz energy $f$. The differential of $g$ satisfies
 :::{math}
 \begin{aligned}
 dg&=\left(\frac{\partial g}{\partial T}\right)_pdT+\left(\frac{\partial g}{\partial p}\right)_Tdp\\
@@ -111,7 +120,7 @@ To find how $u$ is related to $s$ in the $T$-$p$ coordinates, add a total differ
 :::{math}
 d(u+pv)=Tds+vdp.
 :::
-The left side now defines a new state function $h=u+pv$, referred to as specific enthalpy. Choosing to represent the specific enthalpy and entropy with the state variables $T$ and $p$, one finds
+The left side now defines a new state function $h=u+pv$, referred to as specific enthalpy, a sister quantity to the specific internal energy. Choosing to represent the specific enthalpy and entropy with the state variables $T$ and $p$, one finds
 :::{math}
 \left.
 \begin{aligned}
@@ -141,7 +150,7 @@ du&=dh-pdv-vdp\\
 :::
 Since $(\partial h/\partial p)_T$ is known in terms of state variables, the only unknown left is $(\partial h/\partial T)_p$. This one, too, can be determined by considering how a material volume reacts to heating.
 
-Here the fundamental relation {numref}`eq-fundamental-relation-du` necessary for the mathematical manipulations was assumed given and stated to originate from statistical mechanics. For those interested in how the fundamental relation is arrived at, {numref}`sec-hard-disks` first provides a motivation for the statistical study of equilibrium properties, after which {numref}`sec-partition-function` illustrates the derivation of the fundamental relation. Those interested in the following only the core path may skip these two sections and continue with {numref}`sec-energy-balance-between-equilibrium-states`.
+Here the fundamental relation {numref}`eq-fundamental-relation-du` necessary for the mathematical manipulations was assumed given and stated to originate from statistical mechanics. For those interested in how the fundamental relation is arrived at, the intermediate {numref}`sec-hard-disks` first provides a motivation for the statistical study of equilibrium properties, after which the advanced {numref}`sec-partition-function` illustrates the derivation of the fundamental relation. Those interested in following only the core path may jump over these two sections and continue with {numref}`sec-energy-balance-between-equilibrium-states`.
 
 (sec-hard-disks)=
 ## <span class="intermediate"></span> Hard disks in a 2D-box and the distribution of states in thermodynamic equilibrium
@@ -321,7 +330,9 @@ At the requested state point both pyromat and coolprop return $c_v=2.23\,\text{k
 (sec-u-h-s-f-g)=
 ## <span class="elementary"></span> Thermodynamic state functions and potentials
 
-With the specific heats from {numref}`sec-cp-cv` providing the missing temperature derivatives identified in {numref}`sec-what-is-missing`, the thermodynamic picture is completed. For the specific internal energy $u$ and the specific enthalpy $h$, the derivatives {numref}`eq-du-dv-T` and {numref}`eq-dh-dp-T` together with the specific heats $c_v$ and $c_p$ provide the following differentials
+With the specific heats from {numref}`sec-cp-cv` providing the temperature derivatives of specific internal energy and enthalpy, that were the only ingredients identified missing in {numref}`sec-what-is-missing`, the thermodynamic picture is now completed. The function $u(T,v)$ needed to close the fluid equations can be constructed from its derivatives, and so can the other thermodynamic state functions encountered in {numref}`sec-what-is-missing`, namely the specific enthalpy $h$, specific entropy $s$, and the Helmholtz and Gibbs specific free energies $f$ and $g$. Of specific interest are the functions $f$ and $g$. Their determination enables calculation of the rest of thermodynamic data by differentiation. The thermodynamic data libraries coolprop and pyromat rely exactly on this approach.
+
+For the specific internal energy $u$ and the specific enthalpy $h$, the derivatives {numref}`eq-du-dv-T` and {numref}`eq-dh-dp-T` together with the specific heats $c_v$ and $c_p$ provide the following differentials
 :::{math}
 :label: eq-du-and-dh
 \begin{aligned}
@@ -329,7 +340,14 @@ du&=c_vdT+\left[T\left(\frac{\partial p}{\partial T}\right)_v-p\right]dv,\\
 dh&=c_pdT+\left[v-T\left(\frac{\partial v}{\partial T}\right)_p\right]dp.
 \end{aligned}
 :::
-and 
+Since $u$ and $h=u+pv$ are related, the fundamental relation can be writen in two different ways, one with respect to the specific internal energy and the other in terms of the specific enthalpy
+:::{math}
+\begin{aligned}
+du&=Tds-pdv\\
+dh&=Tds+vdp
+\end{aligned}
+:::
+For the specific entropy, the fundamental relations with respect to $du$ and $dh$ together with the differentials {numref}`eq-du-and-dh` provide two compact differentials with respect to different state variable pairs
 :::{math}
 :label: eq-ds
 ds=\left\{\begin{aligned}
