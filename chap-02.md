@@ -689,6 +689,7 @@ Running the script results in $\beta_p = 0.261266\,\text{K}^{-1}$ and $\kappa_T=
 
 ::::
 
+(sec-differential-relations)=
 ## <span class="intermediate"></span> Differential relations between state variables
 
 The isobaric thermal expansion coefficient $\beta_p$ and the isothermal compressibility coeffcient $\kappa_T$ that describe the relative changes in volume with respect to temperature and pressure, respectively, are examples of differential relations between the state variables applicable in single-phase regions. They are not the only differential relations, though, as one could equally investigate the differential dependency of pressure on temperature at a fixed volume. It turns out, however, that all other derivatives can be expressed in terms of $\beta_p$ and $\kappa_T$.
@@ -706,13 +707,10 @@ dT=\left(\frac{\partial T}{\partial p}\right)_vdp+\left(\frac{\partial T}{\parti
 :::
 
 As the differentials $dp$, $dv$, and $dT$ are the same on both sides of the equations, one may algebraically rearrange the equations and find relations between the partial derivatives. For example, one may manipulate the differential resulting from the function $v(T,p)$ into
-
 :::{math}
-\begin{aligned}
-dv&=\left(\frac{\partial v}{\partial T}\right)_pdT+\left(\frac{\partial v}{\partial p}\right)_T dp & &\implies & &\left\{\begin{aligned}
+dv=\left(\frac{\partial v}{\partial T}\right)_pdT+\left(\frac{\partial v}{\partial p}\right)_T dp \implies \left\{\begin{aligned}
 dp&=\frac{1}{\left(\frac{\partial v}{\partial p}\right)_T}dv-\frac{\left(\frac{\partial v}{\partial T}\right)_p}{\left(\frac{\partial v}{\partial p}\right)_T}dT,\\
 dT&=\frac{1}{\left(\frac{\partial v}{\partial T}\right)_p}dv-\frac{\left(\frac{\partial v}{\partial p}\right)_T }{\left(\frac{\partial v}{\partial T}\right)_p}dp.\end{aligned}\right.
-\end{aligned}
 :::
 
 Comparing the manipulated expressions with the differentials resulting directly from differentiation of the functions $p(v,T)$ and $T(p,v)$, one identifies relations between the partial derivatives and confirms them to be expressible in terms of $\beta_p$ and $\kappa_T$. For example the different expressions for pressure differential $dp$ provide
@@ -733,13 +731,14 @@ dT&=\frac{1}{\left(\frac{\partial v}{\partial T}\right)_p}dv-\frac{\left(\frac{\
 dT&=\left(\frac{\partial T}{\partial p}\right)_vdp+\left(\frac{\partial T}{\partial v}\right)_p dv\end{aligned}\right\}
 \implies 
 \left\{\begin{aligned}
-\left(\frac{\partial T}{\partial v}\right)_p&=-\frac{\left(\frac{\partial v}{\partial p}\right)_T}{\left(\frac{\partial v}{\partial T}\right)_p}=\frac{\kappa_T}{\beta_p},\\
-\left(\frac{\partial T}{\partial p}\right)_v&=\frac{1}{\left(\frac{\partial v}{\partial T}\right)_p}=\frac{1}{v\beta_p}.
+\left(\frac{\partial T}{\partial p}\right)_v&=-\frac{\left(\frac{\partial v}{\partial p}\right)_T}{\left(\frac{\partial v}{\partial T}\right)_p}=\frac{\kappa_T}{\beta_p},\\
+\left(\frac{\partial T}{\partial v}\right)_p&=\frac{1}{\left(\frac{\partial v}{\partial T}\right)_p}=\frac{1}{v\beta_p}.
 \end{aligned}\right.
 :::
 
-The mutual derivatives between $p$, $v$, and $T$ are therefore all expressible in terms of $\beta_p$ and $\kappa_T$ and related to each other. Particularly one finds that for any permuted combination of $\{x,y,z\}\in\{p,v,T\}$ with $x\neq y\neq z$, one finds two useful rules
+The mutual derivatives between $p$, $v$, and $T$ are therefore all expressible in terms of $\beta_p$ and $\kappa_T$ and related to each other. Particularly one finds that for any permuted combination of $\{x,y,z\}\in\{p,v,T\}$ with $x\neq y\neq z$, the following rules hold
 :::{math}
+:label: eq-derivative-permutation
 \left(\frac{\partial x}{\partial y}\right)_z\left(\frac{\partial y}{\partial x}\right)_z=1, \qquad \left(\frac{\partial x}{\partial y}\right)_z\left(\frac{\partial y}{\partial z}\right)_x\left(\frac{\partial z}{\partial x}\right)_y=-1.
 :::
 
