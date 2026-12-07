@@ -16,40 +16,40 @@
     },
     flowbox/.style={
         draw,
+        fill=white,
         rounded corners=3pt,
         align=center,
         text width=5.4cm,
         minimum height=1.05cm,
         inner sep=6pt
     },
-    closure/.style={
+    branchbox/.style={
         flowbox,
-        text width=9.0cm,
+        text width=7.0cm,
         minimum height=1.15cm,
-        fill=gray!10,
+        fill=gray!30,
         line width=1pt
     },
-    applications/.style={
+    chapterbox/.style={
         flowbox,
         text width=9.0cm,
         minimum height=1.15cm,
-        fill=gray!10,
+        fill=gray!30,
         line width=1pt
     }
 ]
 
 % -------------------------------------------------
-% Thermodynamic branch
+% Properties of pure substances
 % -------------------------------------------------
 
-\node[flowbox] (measurements) {
-    \textbf{Equilibrium measurements}\\[3pt]
-    $p,\quad v,\quad \rho,\quad T$
+\node[branchbox] (properties) {
+    \textbf{Properties of pure substances}%\\[4pt]
 };
 
-\node[flowbox, right=of measurements] (conservation) {
-    \textbf{Conservation laws}\\[3pt]
-    Mass, momentum, and energy
+\node[flowbox, below=of properties] (measurements) {
+    \textbf{Experimental measurements}\\[3pt]
+    $p,\quad v,\quad \rho,\quad T$
 };
 
 \node[flowbox, below=of measurements] (response) {
@@ -61,14 +61,24 @@
     $
 };
 
+\draw[flow] (properties) -- (measurements);
 \draw[flow] (measurements) -- (response);
 
 \fill[flowbox,ultra thick,green!50!black,opacity=0.3] ($(measurements.north east)+(0.25,0.25)$) rectangle ($(response.south west)+(-0.25,-0.25)$);
 
 
 % -------------------------------------------------
-% Fluid-dynamic branch
+% Mechanics of fluids
 % -------------------------------------------------
+
+\node[branchbox, right=1cm of properties] (mechanics) {
+    \textbf{Mechanics of fluids}%\\[4pt]
+};
+
+\node[flowbox, below=of mechanics] (conservation) {
+    \textbf{Conservation laws}\\[3pt]
+    Mass, momentum, and energy
+};
 
 \node[flowbox, below=of conservation] (motion) {
     \textbf{Governing equations}\\[3pt]
@@ -81,15 +91,15 @@
     $
 };
 
+\draw[flow] (mechanics) -- (conservation);
 \draw[flow] (conservation) -- (motion);
 
-
 % -------------------------------------------------
-% Joining stage: closure
+% Thermodynamic closure
 % -------------------------------------------------
 
-\node[closure, below=10mm of motion, xshift=-4.2cm] (closure) {
-    \textbf{Thermodynamic and constitutive closure}%\\[4pt]
+\node[chapterbox, below=10mm of motion, xshift=-4.2cm] (closure) {
+    \textbf{Thermodynamic closure}%\\[4pt]
 };
 
 \draw[flow] (response.south)
@@ -100,29 +110,32 @@
     -- ++(0,-5mm)
     -| ([xshift=2.2cm]closure.north);
 
-    
-% -------------------------------------------------
-% Thermodynamic relations and state functions
-% -------------------------------------------------
-
-\node[flowbox, below=of closure, text width=8.2cm] (energy) {
-    \textbf{Quasistatic energy relations}\\[3pt]
-    $c_p,\quad c_v,\quad u,\quad h$
+\node[flowbox, below=of closure, text width=8.2cm] (energymeasurements) {
+    \textbf{Experimental measurements}\\[3pt]
+    $c_p,\quad c_v$
 };
 
-\node[flowbox, below=of energy, text width=8.2cm] (potentials) {
-    \textbf{Thermodynamic state functions}\\[3pt]
-    $s,\quad f,\quad g$
+\node[flowbox, below=of energymeasurements, text width=8.2cm] (statefunctions) {
+    \textbf{State functions and potentials}\\[3pt]
+    $u,\quad h,\quad s,\quad f,\quad g$
 };
 
-\draw[flow] (closure) -- (energy);
-\draw[flow] (energy) -- (potentials);
+
+\node[flowbox, below=of statefunctions, text width=8.2cm] (closuremotion) {
+    \textbf{Alternative fluid equations}\\[3pt]
+    $\partial_tT,\quad \partial_ts$
+};
+
+
+\draw[flow] (closure) -- (energymeasurements);
+\draw[flow] (energymeasurements) -- (statefunctions);
+\draw[flow] (statefunctions) -- (closuremotion);
 
 % -------------------------------------------------
 % Applications
 % -------------------------------------------------
 
-\node[applications, below=of potentials] (applications) {
+\node[chapterbox, below=of closuremotion] (applications) {
     \textbf{Closed macroscopic theory}
 };
 
@@ -136,10 +149,11 @@
     Power plants, refrigeration, reciprocating engines
 };
 
-\draw[flow] (potentials) -- (applications);
+\draw[flow] (closuremotion) -- (applications);
 \draw[flow] (applications) -- (balance);
 \draw[flow] (balance) -- (modeling);
 
 \end{tikzpicture}
 
 \end{document}
+

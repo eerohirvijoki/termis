@@ -7,7 +7,7 @@ numbering:
 ---
 
 # 4 Thermodynamic closure
-This chapter establishes the thermodynamic framework that culminates in the Helmholtz and Gibbs specific free energy functions $f$ and $g$ for pure substances. Once these functions are known in terms of their natural variables, the other thermodynamic properties can be obtained through differentiation. This provides the theoretical foundation for thermodynamic property libraries such as pyromat and coolprop. More fundamentally, the differential relations connecting  the specific internal energy $u$, enthalpy $h$, and entropy $s$ to the fluid's state variables temperature $T$, density $\rho$ or specific volume $v$, and pressure $p$ provide the thermodynamic closure required by the fluid equations. The resulting theory is later put to work in deriving convenient engineering relations. The positioning of this chapter within the overall roadmap is illustrated in {numref}`fig-roadmap-chap-04`.
+This chapter establishes the thermodynamic framework that culminates in the Helmholtz and Gibbs free energy functions $f$ and $g$ for pure substances. Once these potential functions are known in terms of their natural variables, the remaining thermodynamic properties can be obtained through differentiation. The framework provides the theoretical foundation for thermodynamic property libraries such as pyromat and coolprop. Moreover, the resulting differential relations for the specific internal energy $u$, enthalpy $h$, and entropy $s$ in terms of the fluid's state variables temperature $T$, density $\rho$ or specific volume $v$, and pressure $p$ provide the thermodynamic closure required by the fluid equations. Consequently, fluid equations for temperature and specific entropy are found and the second law of thermodynamics established. Later, the resulting theory is put to work to derive convenient engineering relations for various devices. The positioning of this chapter within the overall roadmap is illustrated in {numref}`fig-roadmap-chap-04`.
 
 :::{figure} ./figs/fig-roadmap-chap-04.svg
 :label: fig-roadmap-chap-04
@@ -20,7 +20,7 @@ The modern underpinning of thermodynamics is statistical mechanics. In classical
 
 The theory of statistical mechanics is built around three commonly used ensembles, each corresponding to a particular set of characterizing macroscopic variables and physical constraints. A microcanonical ensemble describes a system with a fixed number of particles, volume, and energy, essentially an isolated system that does not exchange particles or energy with its surroundings. The ensemble itself comprises all possible system states consistent with the constraints, with each state assumed equally likely. A system state in this context is a list of position and momentum vectors of all the particles in the system, and potentially of other degrees of freedom, such as the rigid rotation tensor for many-atomic molecules. A canonical ensemble describes a system with a fixed number of particles and volume that is in thermal contact with its surroundings at a specified temperature, essentially a closed system allowed to exchange energy with its surroundings. Its possible system states can have different energies, and each state is assigned a probability that depends on the state energy and the system temperature. The third, the grand canonical ensemble, also allows the number of particles to vary, describing a system that can exchange both energy and particles with its surroundings. 
 
-The striking result of statistical mechanics is that each ensemble provides a function that encodes the underlying physics of the individual particles in terms of the macroscopic variables defining the ensemble. These functions, and their differentials, provide relations between the macroscopic thermodynamic properties of the system. In core path presented in these notes, this central result from statistical mechanics is taken as the starting point for thermodynamics. For those interested, the intermediate and advanced sections are used illustrate why the probabilistic view of statistical mechanics makes sense and how the central result is derived.
+The striking result of statistical mechanics is that each ensemble provides a function that encodes the underlying physics of the individual particles in terms of the macroscopic variables defining the ensemble. These functions, and their differentials, provide the fundamental relation between the macroscopic thermodynamic properties of the system. For the core path, this central result from statistical mechanics is taken as the starting point for thermodynamics. For those interested, the intermediate and advanced sections illustrate also how this central result is derived.
 
 ## Learning goals
 
@@ -33,6 +33,10 @@ The goals to support the intermediate and advanced paths are:
 - <span class="intermediate"></span> This is an intermediate learning goal.
 
 - <span class="advanced"></span> This is an advanced learning goal.
+
+
+(sec-what-is-missing)=
+## <span class="elementary"></span> Differential forms and line integrals
 
 
 (sec-what-is-missing)=
@@ -272,6 +276,7 @@ If pure water is instead heated from one equilibrium state to another against a 
 Water temperature when heated from $T=0.01^\circ\text{C}$ through subsequent equilibrium states with constant pressure.
 ::::
 
+(example-heat-visual-estimation)=
 ::::{proof:example}
 From {numref}`fig-heat-delta-T-isobaric` one may observe that it requires approximately $420\,\text{kJ}$ of heat to increase the temperature of $1\,\text{kg}$ of liquid water from $0^\circ\text{C}$ to $100^\circ\text{C}$ at a pressure of $1\,\text{bar}$. After the temperature of $100^\circ\text{C}$ has been achieved, boiling the $1\,\text{kg}$ of water takes approximately an additional $2260\,\text{kJ}$ of heat. 
 ::::
@@ -292,7 +297,7 @@ Since the slopes of the curves in {numref}`fig-heat-delta-T-isochoric` and {numr
 \end{aligned}
 :::
 
-For water, the dependency of the specific heats $c_v$ and $c_p$ on the thermodynamic state variables are illustrated in {numref}`fig-cv-cp-H2O` in $v$-$T$ diagrams. One recognizes the isocontours of both $c_v$ and $c_p$ to be almost perfectly vertical in a region where temperature is high enough and water vapor is dilute enough (low density, high specific volume). This indicates that the specific heats in the ideal gas region approximately depend on temperature only. For gases, this is a commonly used approximation, and often even a constant value is sufficient over a large temperature range. The accurate values of the specific heats can be computed with both pyromat and coolprop libraries as in the {numref}`example-cv-cp-evaluation`.
+For water, the dependency of the specific heats $c_v$ and $c_p$ on the thermodynamic state variables are illustrated in {numref}`fig-cv-cp-H2O` in $v$-$T$ diagrams. One recognizes the isocontours of both $c_v$ and $c_p$ to be almost perfectly vertical in a region where temperature is high enough and water vapor is dilute enough (low density, high specific volume). This indicates that the specific heats in the ideal gas region approximately depend on temperature only. For gases, this is a commonly used approximation, and often even a constant value is sufficient over a large temperature range. The accurate values of the specific heats can be computed with both pyromat and coolprop libraries as in the {numref}`example-cv-cp-evaluation`. The values can then be used to estimate, how much heat is needed to increase the temperature of a substance at constant volume or against a constant external pressure as in {numref}`example-heat-from-cp-cv`.
 
 ::::{figure}
 :label: fig-cv-cp-H2O
@@ -326,11 +331,32 @@ The specific heats can be computed with both the pyromat and coolprop libraries.
 At the requested state point both pyromat and coolprop return $c_v=2.23\,\text{kJ}/\text{kg}/\text{K}$ and $c_p=4.00\,\text{kJ}/\text{kg}/\text{K}$. The values can be confirmed from {numref}`fig-cv-cp-H2O`.
 ::::
 
+(example-heat-from-cp-cv)=
+::::{proof:example}
+The heat required to increase the substance temperature at constant volume or at constant pressure in single phase can be computed with the integrals
+:::{math}
+:enumerate: false
+\begin{aligned}
+(q)_v&=\int_{T_0}^{T_1}c_vdT,\\
+(q)_p&=\int_{T_0}^{T_1}c_pdT.
+\end{aligned}
+:::
+The specific heats $c_v$ and $c_p$ for such calculation are available from pyromat or coolprop, as in {numref}`example-cv-cp-evaluation`, and the integral can be computed numerically using, for example, the trapezoidal rule. The script below provides an example calculation of the heat required to raise temperature of water from close to $0^\circ\text{C}$ until close to $100^\circ\text{C}$ at constant a pressure of $1\,\text{bar}$:
+
+```{literalinclude} python/example-heat-to-increase-temperature.py
+:language: python
+:start-line: 0
+:end-line: 25
+:linenos:
+```
+
+Runing the script prints out $417\,\text{kJ}/\text{kg}$, which is close to the value of $420\,\text{kJ}/\text{kg}$ estimated visually in {numref}`example-heat-visual-estimation`.
+::::
+
 
 (sec-u-h-s)=
 ## <span class="elementary"></span> Thermodynamic state functions
-
-With the specific heats from {numref}`sec-cp-cv` providing the temperature derivatives of specific internal energy and enthalpy, that were the only ingredients identified missing in {numref}`sec-what-is-missing`, the thermodynamic picture is now completed. The function $u(T,v)$ needed to close the fluid equations can be constructed from its derivatives, and so can the other thermodynamic state functions encountered in {numref}`sec-what-is-missing`, namely the specific enthalpy $h$, specific entropy $s$, and the Helmholtz and Gibbs specific free energies $f$ and $g$. Of specific interest are the functions $f$ and $g$. Their determination enables calculation of the rest of thermodynamic data by differentiation. The thermodynamic data libraries coolprop and pyromat rely exactly on this approach.
+The specific heats from {numref}`sec-cp-cv` provide the temperature derivatives of specific internal energy $u$ and specific enthalpy $h$, which in {numref}`sec-what-is-missing` were identified as the only ingredients missing. The thermodynamic picture is therefore complete. The specific internal energy $u$ needed to close the fluid equations can be constructed from its derivatives, and so can the other thermodynamic state functions $h$ and $s$ encountered in {numref}`sec-what-is-missing`.
 
 For the specific internal energy $u$ and the specific enthalpy $h$, the derivatives {numref}`eq-du-dv-T` and {numref}`eq-dh-dp-T` together with the specific heats $c_v$ and $c_p$ provide the following differentials
 :::{math}
@@ -343,27 +369,36 @@ dh&=c_pdT+\left[v-T\left(\frac{\partial v}{\partial T}\right)_p\right]dp.
 Since $u$ and $h=u+pv$ are related, the fundamental relation can be writen in two different ways, one with respect to the specific internal energy and the other in terms of the specific enthalpy
 :::{math}
 \begin{aligned}
-du&=Tds-pdv\\
-dh&=Tds+vdp
+du&=Tds-pdv,\\
+dh&=Tds+vdp.
 \end{aligned}
 :::
 For the specific entropy, the fundamental relations with respect to $du$ and $dh$ together with the differentials {numref}`eq-du-and-dh` provide two compact differentials with respect to different state variable pairs
 :::{math}
 :label: eq-ds
 ds=\left\{\begin{aligned}
-&\frac{c_v}{T}dT+\left(\frac{\partial p}{\partial T}\right)_v dv\\
-&\frac{c_p}{T}dT-\left(\frac{\partial v}{\partial T}\right)_p dp
+&\frac{c_v}{T}dT+\left(\frac{\partial p}{\partial T}\right)_v dv,\\
+&\frac{c_p}{T}dT-\left(\frac{\partial v}{\partial T}\right)_p dp.
 \end{aligned}\right.
 :::
-Once the values of $u$ and $s$ are determined up to the constants $u_0$ and $s_0$ from the line integrals
+Using the total differentials, the values of the state functions $u$, $h$, and $s$ can be determined up to the constants $u_0$, $h_0=u_p+p_0v_0$, and $s_0$ from the line integrals
 :::{math}
 \begin{aligned}
 u=u_0+\int_Cdu,\\
-s=s_0+\int_Cds,
+h=h_0+\int_Cdh,\\
+s=s_0+\int_Cds.
 \end{aligned}
 :::
 
-The functions $u$, $h$, and $s$ for water are illustrated in the $v$-$T$ diagrams in {numref}`fig-vT-u-H2O`, {numref}`fig-vT-h-H2O`, and {numref}`fig-vT-s-H2O`. In the diagrams for $u$ and $h$, one may observe the isocontours of $u$ and $h$ both to be almost vertical and horizontally equidistant at sufficiently large $v$. In such domains, both functions approximately depend on the temperature only, reflecting the behaviour of the specific heats in the same regions. This is a common feature in the gaseous phase, that internal energy and enthalpy are approximately functions of temperature only.
+::::{proof:example}
+Add here an example line integral calculation of a change in specific internal energy using the differential form. Use coolprop data 
+::::
+
+To avoid calculating the changes in the state functions via line integration every time, both pyromat and coolprop offer methods to evaluate them directly from the specified state variables. For water, the functions $u$, $h$, and $s$ are illustrated in the $v$-$T$ diagrams in {numref}`fig-vT-u-H2O`, {numref}`fig-vT-h-H2O`, and {numref}`fig-vT-s-H2O`. In the diagrams for $u$ and $h$, one may observe the isocontours of $u$ and $h$ both to be almost vertical and horizontally equidistant at sufficiently large $v$. In such domains, both functions approximately depend on the temperature only, reflecting the behaviour of the specific heats in the same region illustrated in {numref}`fig-cv-H2O` and {numref}`fig-cp-H2O`. This is a common feature in the gaseous phase, that internal energy and enthalpy are approximately functions of temperature only. In the diagram for $s$, no simple vertical or horizontal segments appear. However, in the gaseous region, the isocontours of specific entropy appear to behave in a strikingly uniform manner. This behaviour can be explained by studying the differential {numref}`eq-ds` along the specific entropy iscontours for which $ds=0$. In such case, the specific volume and temperature satisty the differential equation
+:::{math}
+\frac{d\ln v}{dT}\underset{ds=0}{=}-\frac{c_v}{vT}\left(\frac{\partial T}{\partial p}\right)_v\underset{\text{Ideal gas}}{=}-\frac{c_v}{R_sT}.
+:::
+As the isochoric specific heat for a gas is approximately a function of temperature only and a rather constant as well, the slope of the specific entropy isocontours in the log-linear scale should be negative and depend approximately only on temperature. And exactly this behaviour is seen in {numref}`fig-vT-s-H2O` in the gas region. 
 
 :::{figure} ./figs/fig-vT-u-H2O.svg
 :label: fig-vT-u-H2O
@@ -386,6 +421,14 @@ The isocontours of $h$ in a $v$-$T$ diagram for water.
 The isocontours of $s$ in a $v$-$T$ diagram for water.
 :::
 
+::::{proof:example}
+Add here an example how the values of $u$, $h$, and $s$ are obtained from pyromat and coolprop
+::::
+
+::::{proof:example}
+Add here an example demonstrating that the heat added in {numref}`example-heat-from-cp-cv` is equal to the internal energy of enthalpy change.
+::::
+
 In engineering applications, one often likes to use slightly different diagrams. These are the $p$-$h$ and $v$-$T$ diagrams, illustrated for water in {numref}`fig-ph-T-x-H2O` and {numref}`fig-Ts-p-H2O`.
 
 :::{figure} ./figs/fig-ph-T-x-H2O.svg
@@ -402,8 +445,11 @@ The $p$-$h$ diagram for water.
 The $T$-$s$ diagram for water.
 :::
 
+
 (sec-f-g)=
 ## <span class="elementary"></span> Thermodynamic potentials
+Of specific interest are the functions $f$ and $g$. Their determination enables calculation of the rest of thermodynamic data by differentiation. The thermodynamic data libraries coolprop and pyromat rely exactly on this approach. 
+
 The Helmholtz and Gibbs specific free energies $f$ and $g$ encountered in {numref}`sec-what-is-missing` can be computed
 :::{math}
 \begin{aligned}
