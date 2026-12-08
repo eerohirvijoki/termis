@@ -491,10 +491,10 @@ The library has separate methods for critical point and triple line information,
 :lineno-match:
 ```
 
-The acceptable input parameter pairs for the methods, that can be formed from the state variables $p$, $v$, $\rho$, $T$, and $x$, are listed in {numref}`tab:chap-02:pyromat-variable-pairs` together with their applicability domains (single-phase or two-phase). The full documentation and introdyctory tutorial are available at [http://pyromat.org/documentation.html](http://pyromat.org/documentation.html).
+The acceptable input parameter pairs for the methods, that can be formed from the state variables $p$, $v$, $\rho$, $T$, and $x$, are listed in {numref}`tab-pyromat-state-variable-pairs` together with their applicability domains (single-phase or two-phase). The full documentation and introdyctory tutorial are available at [http://pyromat.org/documentation.html](http://pyromat.org/documentation.html).
 
 :::{table} Acceptable pyromat input parameter pairs formable from the variables $p$, $v$, $\rho$, $T$, and $x$.
-:label: tab:chap-02:pyromat-variable-pairs
+:label: tab-pyromat-state-variable-pairs
 :align: center
 :class: booktabs
 
@@ -530,10 +530,10 @@ Like pyromat, also coolprop has methods for critical point and triple line infor
 :lineno-match:
 ```
 
-The acceptable input parameter pairs and their corresponding input keys for the update-method, that can be formed from the state variables $p$, $v$, $\rho$, $T$, and $x$, are listed in {numref}`tab:chap-02:coolprop-variable-pairs`. The full documentation is available at [https://coolprop.org](https://coolprop.org).
+The acceptable input parameter pairs and their corresponding input keys for the update-method, that can be formed from the state variables $p$, $v$, $\rho$, $T$, and $x$, are listed in {numref}`tab-coolprop-state-variable-pairs`. The full documentation is available at [https://coolprop.org](https://coolprop.org).
 
 :::{table} Acceptable coolprop input parameter pairs from the variables $p$, $v$, $\rho$, $T$, and $x$ and the required key. Applicability domain of the pairs.
-:label: tab:chap-02:coolprop-variable-pairs
+:label: tab-coolprop-state-variable-pairs
 :align: center
 :class: booktabs
 

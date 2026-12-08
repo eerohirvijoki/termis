@@ -37,10 +37,6 @@ The goals to support the intermediate and advanced paths are:
 
 (sec-what-is-missing)=
 ## <span class="elementary"></span> Differential forms and line integrals
-
-
-(sec-what-is-missing)=
-## <span class="elementary"></span> What is missing from a relation for internal energy?
 The issue with the fluid equations identified in {numref}`sec-fluid-summary` is that they require a relation of the form $u=u(T,\rho)$ for the specific internal energy before a closed set of partial differential equations is obtained. Without one, there are fewer equations than fields needed to evaluate them. Energy is not a directly observable or measurable quantity, though. Fortunately, the changes of it usually are. A change in a function $u(T,\rho$) from state $(T_0,\rho_0)$ to state $(T_1,\rho_1)$ can be computed as the line integral
 :::{math}
 u(T_1,\rho_1)=u(T_0,\rho_0)+\int_Cdu,
@@ -50,6 +46,10 @@ with $C$ being a curve in the space of the state variables and $du$ a total diff
 du=\left(\frac{\partial u}{\partial T}\right)_v dT+\left(\frac{\partial u}{\partial v}\right)_Tdv,
 :::
 and the curve $C=(v,T)$ is a continuous set of connected points in a $v$-$T$ diagram. If both $(\partial u/\partial T)_v$ and $(\partial u/\partial v)_T$ along such curve can be computed from measurable state variables, then the line integral can be evaluated, and the the function $u(T,v)$ constructed from many such line integrals with respect to a single fixed reference point value. To address this issue properly, one uses results from statistical mechanics.
+
+
+(sec-what-is-missing)=
+## <span class="elementary"></span> What is missing from a relation for internal energy?
 
 For a fixed amount of a pure, simple compressible substance in thermodynamic equilibrium, statistical mechanics provides an equation known as the fundamental relation
 :::{math}
@@ -350,15 +350,13 @@ The specific heats $c_v$ and $c_p$ for such calculation are available from pyrom
 :linenos:
 ```
 
-Runing the script prints out $417\,\text{kJ}/\text{kg}$, which is close to the value of $420\,\text{kJ}/\text{kg}$ estimated visually in {numref}`example-heat-visual-estimation`.
+Running the script prints out $417\,\text{kJ}/\text{kg}$, which is close to the value of $420\,\text{kJ}/\text{kg}$ estimated visually in {numref}`example-heat-visual-estimation`.
 ::::
 
 
 (sec-u-h-s)=
 ## <span class="elementary"></span> Thermodynamic state functions
-The specific heats from {numref}`sec-cp-cv` provide the temperature derivatives of specific internal energy $u$ and specific enthalpy $h$, which in {numref}`sec-what-is-missing` were identified as the only ingredients missing. The thermodynamic picture is therefore complete. The specific internal energy $u$ needed to close the fluid equations can be constructed from its derivatives, and so can the other thermodynamic state functions $h$ and $s$ encountered in {numref}`sec-what-is-missing`.
-
-For the specific internal energy $u$ and the specific enthalpy $h$, the derivatives {numref}`eq-du-dv-T` and {numref}`eq-dh-dp-T` together with the specific heats $c_v$ and $c_p$ provide the following differentials
+For the specific internal energy $u$ and the specific enthalpy $h$, the derivatives {numref}`eq-du-dv-T` and {numref}`eq-dh-dp-T` found in {numref}`sec-what-is-missing` together with the specific heats $c_v=(\partial u/\partial T)_v$ and $c_p=(\partial h/\partial T)_p$ introduced in {numref}`sec-cp-cv` provide the following differentials
 :::{math}
 :label: eq-du-and-dh
 \begin{aligned}
@@ -366,14 +364,14 @@ du&=c_vdT+\left[T\left(\frac{\partial p}{\partial T}\right)_v-p\right]dv,\\
 dh&=c_pdT+\left[v-T\left(\frac{\partial v}{\partial T}\right)_p\right]dp.
 \end{aligned}
 :::
-Since $u$ and $h=u+pv$ are related, the fundamental relation can be writen in two different ways, one with respect to the specific internal energy and the other in terms of the specific enthalpy
+Since $u$ and $h=u+pv$ are related, the fundamental relation {numref}`eq-fundamental-relation-du` can be expressed also in terms of enthalpy $h$. The two forms carrying the same information read
 :::{math}
 \begin{aligned}
 du&=Tds-pdv,\\
 dh&=Tds+vdp.
 \end{aligned}
 :::
-For the specific entropy, the fundamental relations with respect to $du$ and $dh$ together with the differentials {numref}`eq-du-and-dh` provide two compact differentials with respect to different state variable pairs
+The differential for specific entropy can now be written as $ds=(1/T)du+(p/T)dv$ or $ds=(1/T)dh-(v/T)dp$. Substituing the differentials {numref}`eq-du-and-dh` for specific internal energy and enthalpy, compact expressions for the specific entropy differentials are found
 :::{math}
 :label: eq-ds
 ds=\left\{\begin{aligned}
@@ -381,20 +379,99 @@ ds=\left\{\begin{aligned}
 &\frac{c_p}{T}dT-\left(\frac{\partial v}{\partial T}\right)_p dp.
 \end{aligned}\right.
 :::
-Using the total differentials, the values of the state functions $u$, $h$, and $s$ can be determined up to the constants $u_0$, $h_0=u_p+p_0v_0$, and $s_0$ from the line integrals
+In terms of the total differential $du$, $dh$, and $ds$, the values of the state functions $u$, $h$, and $s$ can be determined up to constants $u_0$, $h_0=u_0+p_0v_0$, and $s_0$ from the line integrals
 :::{math}
 \begin{aligned}
 u=u_0+\int_Cdu,\\
 h=h_0+\int_Cdh,\\
-s=s_0+\int_Cds.
+s=s_0+\int_Cds,
 \end{aligned}
 :::
+where the curve $C$ is a set of points in the state variable space expressible in terms of any choice of two state variables that uniquely determine the state. Such an example calculation is provided in {numref}`example-delta-u`. 
 
+(example-delta-u)=
 ::::{proof:example}
-Add here an example line integral calculation of a change in specific internal energy using the differential form. Use coolprop data 
+Along a curve $C=(T,v)$, the change in specific internal energy can be calculated by parametrizing the curve as $C(\ell)=(T(\ell),v(\ell))$ with respect to $\ell\in[0,1]$. Taking into account that
+:::{math}
+:enumerated: false
+\left(\frac{\partial p}{\partial T}\right)_v=\frac{\beta_p}{\kappa_T},
+:::
+the line integral for the change in specific internal energy transforms into an ordinary integral over the parameter $\ell$ and becomes
+:::{math}
+:enumerated: false
+u_1-u_0=\int_Cdu=\int_0^1\left[c_v\frac{dT}{d\ell}+\left(T\frac{\beta_p}{\kappa_T}-p\right)\frac{dv}{d\ell}\right]d\ell
+:::
+Pressure $p$, the isochoric specific heat $c_v$, the isobaric thermal expansion coefficient $\beta_p$ and the isothermal compressibility coefficient $\kappa_T$ can all be evaluated as functions of $T$ and $v$ using the coolprop library. The integral can then be computed using the function quad from scipy.integrate library. The script below showcases the calculation along two different curves $C_a$ and $C_b$ that both start at the state $T_0=500^\circ\text{C}$ and $v_0=0.01\,\text{m}^3/\text{kg}$ and end at the state $T_1=200^\circ\text{C}$ and $v_1=1\,\text{m}^3/\text{kg}$.
+```{literalinclude} python/example-delta-u.py
+:language: python
+:start-line: 0
+:end-line: 47
+:linenos:
+```
+Running the script returns $u_1-u_0=-207.245\,\text{kJ}/\text{kg}$ along both curves. This illustrates that the change in specific internal energy, as well as in specific enthalpy and entropy, is indepedent of how the curve for the integration is chosen.
+
+:::{image} ./figs/example-fig-delta-u-curves.svg
+:align: center
+:width: 90%
+:::
+
 ::::
 
-To avoid calculating the changes in the state functions via line integration every time, both pyromat and coolprop offer methods to evaluate them directly from the specified state variables. For water, the functions $u$, $h$, and $s$ are illustrated in the $v$-$T$ diagrams in {numref}`fig-vT-u-H2O`, {numref}`fig-vT-h-H2O`, and {numref}`fig-vT-s-H2O`. In the diagrams for $u$ and $h$, one may observe the isocontours of $u$ and $h$ both to be almost vertical and horizontally equidistant at sufficiently large $v$. In such domains, both functions approximately depend on the temperature only, reflecting the behaviour of the specific heats in the same region illustrated in {numref}`fig-cv-H2O` and {numref}`fig-cp-H2O`. This is a common feature in the gaseous phase, that internal energy and enthalpy are approximately functions of temperature only. In the diagram for $s$, no simple vertical or horizontal segments appear. However, in the gaseous region, the isocontours of specific entropy appear to behave in a strikingly uniform manner. This behaviour can be explained by studying the differential {numref}`eq-ds` along the specific entropy iscontours for which $ds=0$. In such case, the specific volume and temperature satisty the differential equation
+To avoid calculating the changes in the state functions via line integration every time, both pyromat and coolprop offer methods to evaluate the state functions directly from the specified state variables. In pyromat one calls the methods e(), h(), and s() as below 
+```{literalinclude} python/example-uhs-evaluation.py
+:language: python
+:start-line: 0
+:end-line: 21
+:linenos:
+```
+All of the state function methods can be called with the acceptable input state variable pairs listed in {numref}`tab-pyromat-state-variable-pairs`.
+In Coolprop, one first updates the AbstractState instance and then calls the methods umass(), hmass(), and smass() as below 
+```{literalinclude} python/example-uhs-evaluation.py
+:language: python
+:start-line: 23
+:end-line: 43
+:linenos:
+:lineno-match:
+```
+The acceptable state variable input pairs to evaluate the state functions with coolprop are listed in {numref}`tab-coolprop-state-variable-pairs`. Additionally, the state functions $u$, $h$, and $s$ can be used as input variables to evaluate state variables. The acceptable pairs are listed in {numref}`tab-pyromat-state-function-input-pairs` and {numref}`tab-coolprop-state-function-input-pairs`.
+
+:::{table} Acceptable pyromat input parameter pairs that include the state functions $u$, $h$, and $s$.
+:label: tab-pyromat-state-function-input-pairs
+:align: center
+:class: booktabs
+
+| Variable pair | Input pair | Single-phase | Two-phase |
+|:---|:---|:---:|:---:|
+| $(p,\{u,h,s\})$ | p and $\{$e, h, s$\}$ | Yes | Yes |
+| $(T,\{u,h,s\})$ | p and $\{$e, h, s$\}$ | Yes | Yes |
+| $(d,\{u,h,s\})$ | p and $\{$e, h, s$\}$ | Yes | Yes |
+| $(v,\{u,h,s\})$ | p and $\{$e, h, s$\}$ | Yes | Yes |
+| $(x,\{u,h,s\})$ | p and $\{$e, h, s$\}$ | No  | Yes |
+:::
+
+:::{table} Acceptable coolpropt input parameter pairs that include the state functions $u$, $h$, and $s$.
+:label: tab-coolprop-state-function-input-pairs
+:align: center
+:class: booktabs
+
+| Variable pair | Input Key | Single-phase | Two-phase |
+|:---|:---|:---:|:---:|
+| $(\rho,u)$ | DmassUmass_INPUTS | Yes | Yes |
+| $(\rho,h)$ | DmassHmass_INPUTS | Yes | Yes |
+| $(\rho,s)$ | DmassSmass_INPUTS | Yes | Yes |
+| $(p,s)$ | PSmass_INPUTS | Yes | Yes |
+| $(p,u)$ | PUmass_INPUTS | Yes | Yes |
+| $(h,p)$ | HmassP_INPUTS | Yes | Yes |
+| $(T,u)$ | TUmass_INPUTS | Yes | Yes |
+| $(h,T)$ | HmassT_INPUTS | Yes | Yes |
+| $(s,T)$ | SmassT_INPUTS | Yes | Yes |
+| $(x,s)$ | QSmass_INPUTS | No | Yes |
+| $(h,x)$ | HmassQ_INPUTS | No | Yes |
+| $(s,u)$ | SmassUmass_INPUTS | Yes | Yes |
+| $(h,s)$ | HmassSmass_INPUTS | Yes | Yes |
+:::
+
+For water, the functions $u$, $h$, and $s$ are illustrated in the $v$-$T$ diagrams in {numref}`fig-vT-u-H2O`, {numref}`fig-vT-h-H2O`, and {numref}`fig-vT-s-H2O`. In the diagrams for $u$ and $h$, one may observe the isocontours of $u$ and $h$ both to be almost vertical and horizontally equidistant at sufficiently large $v$. In such domains, both functions approximately depend on the temperature only, reflecting the behaviour of the specific heats in the same region illustrated in {numref}`fig-cv-H2O` and {numref}`fig-cp-H2O`. This is a common feature in the gaseous phase, that internal energy and enthalpy are approximately functions of temperature only. In the diagram for $s$, no simple vertical or horizontal segments appear. However, in the gaseous region, the isocontours of specific entropy appear to behave in a strikingly uniform manner. This behaviour can be explained by studying the differential {numref}`eq-ds` along the specific entropy iscontours for which $ds=0$. In such case, the specific volume and temperature satisty the differential equation
 :::{math}
 \frac{d\ln v}{dT}\underset{ds=0}{=}-\frac{c_v}{vT}\left(\frac{\partial T}{\partial p}\right)_v\underset{\text{Ideal gas}}{=}-\frac{c_v}{R_sT}.
 :::
@@ -422,10 +499,6 @@ The isocontours of $s$ in a $v$-$T$ diagram for water.
 :::
 
 ::::{proof:example}
-Add here an example how the values of $u$, $h$, and $s$ are obtained from pyromat and coolprop
-::::
-
-::::{proof:example}
 Add here an example demonstrating that the heat added in {numref}`example-heat-from-cp-cv` is equal to the internal energy of enthalpy change.
 ::::
 
@@ -445,9 +518,11 @@ The $p$-$h$ diagram for water.
 The $T$-$s$ diagram for water.
 :::
 
+(sec-clapeyron-equation)=
+## <span class="intermediate"></span> Clapeyron equation for the saturation curve
 
 (sec-f-g)=
-## <span class="elementary"></span> Thermodynamic potentials
+## <span class="elementary"></span> Thermodynamic potentials and calculation of properties
 Of specific interest are the functions $f$ and $g$. Their determination enables calculation of the rest of thermodynamic data by differentiation. The thermodynamic data libraries coolprop and pyromat rely exactly on this approach. 
 
 The Helmholtz and Gibbs specific free energies $f$ and $g$ encountered in {numref}`sec-what-is-missing` can be computed
