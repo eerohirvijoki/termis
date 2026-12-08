@@ -267,7 +267,7 @@ When pure water is gradually heated from one equilibrium state to another at con
 Water temperature when heated from temperature of $T=0.01^\circ\text{C}$ through subsequent equilibrium states close to each other that all share the same volume.
 ::::
 
-If pure water is instead heated from one equilibrium state to another against a constant external pressure as in {numref}`fig-heating-cylinder-constant-p`, the temperature response to the applied heat per unit mass differs. As shown in {numref}`fig-heat-delta-T-isobaric`, for pressure values below that of the critical point, the temperature first increases as heat is added but then suddenly flattens out completely, before continuing to rise again. For pressure values above that of the critical point, the curve rises constantly instead, with no flat segment. The part of the curve before the flat segment corresponds to temperature rise in the liquid phase, the flat segment to the phase change from saturated liquid to saturated vapor that happens at constant temperature and pressure, and the rising curve after the flat segment to temperature rise in gaseous phase.
+If pure water is instead heated from one equilibrium state to another against a constant external pressure as in {numref}`fig-heating-cylinder-constant-p`, the temperature response to the applied heat per unit mass differs. As shown in {numref}`fig-heat-delta-T-isobaric`, for pressure values below that of the critical point (approximately $220.6\,\text{bar}$ for pure water), the temperature first increases as heat is added but then suddenly flattens out completely, before continuing to rise smoothly again. For pressure values above that of the critical point, the curve rises constantly instead, with no flat segment. The part of the curve before the flat segment corresponds to temperature rise in the liquid phase, the flat segment to the phase change from saturated liquid to saturated vapor that happens at constant temperature and pressure, and the rising curve after the flat segment to temperature rise in gaseous phase.
 
 ::::{figure} ./figs/fig-heat-delta-T-isobaric.svg
 :label: fig-heat-delta-T-isobaric
@@ -281,7 +281,7 @@ Water temperature when heated from $T=0.01^\circ\text{C}$ through subsequent equ
 From {numref}`fig-heat-delta-T-isobaric` one may observe that it requires approximately $420\,\text{kJ}$ of heat to increase the temperature of $1\,\text{kg}$ of liquid water from $0^\circ\text{C}$ to $100^\circ\text{C}$ at a pressure of $1\,\text{bar}$. After the temperature of $100^\circ\text{C}$ has been achieved, boiling the $1\,\text{kg}$ of water takes approximately an additional $2260\,\text{kJ}$ of heat. 
 ::::
 
-The temperature rise between two equilibrium states in single phase, either at common volume or against a constant external pressure, is characterized by the local slope of the curves in {numref}`fig-heat-delta-T-isochoric` and {numref}`fig-heat-delta-T-isobaric`. However, it is more appealing to consider the heat per unit mass one needs to increase the temperature of a substance by one Kelvin. Therefore the response to heating is described with the inverse of the local slope, which defines the specific heats
+The heating-induced temperature rise between two equilibrium states, either at common volume or against a constant external pressure, is characterized by the local slope of the curves in {numref}`fig-heat-delta-T-isochoric` and {numref}`fig-heat-delta-T-isobaric`. However, it is more appealing to consider the heat required per unit mass one needs to increase the temperature of a substance by one Kelvin. Therefore the response to heating is described with the inverse of the local slope, which defines the specific heats
 :::{math}
 :label: eq-specific-heats-definitions
 \begin{aligned}
@@ -289,7 +289,7 @@ c_v&=\lim_{(\Delta T)_v\to 0}\frac{(q)_v}{(\Delta T)_v}=\lim_{(\Delta T)_v\to 0}
 c_p&=\lim_{(\Delta T)_p\to 0}\frac{(q)_p}{(\Delta T)_p}=\lim_{(\Delta T)_p\to 0}\frac{(\Delta h)_p}{(\Delta T)_p}.
 \end{aligned}
 :::
-Since the slopes of the curves in {numref}`fig-heat-delta-T-isochoric` and {numref}`fig-heat-delta-T-isobaric` are not constant, both $c_v$ and $c_p$ are functions of the fluid's thermodynamic state. They describe the heat required per unit temperature change under the specified constraint, and are not defined in the phase-change regions. At the limit where the initial and final equilibrium states of the material volume are infinitesimally close to each other, one finds the missing derivatives to correspond to the specific heats
+Since the slopes of the curves in {numref}`fig-heat-delta-T-isochoric` and {numref}`fig-heat-delta-T-isobaric` are not constant, both $c_v$ and $c_p$ are functions of the fluid's thermodynamic state. The specific heat $c_v$ is defined everywhere, except exactly at the saturation curve where a discontinuity occurs in {numref}`fig-heat-delta-T-isochoric`. The specific heat $c_p$, on the other hand is defined only outside the two-phase region for the inverse slopes of the curves in {numref}`fig-heat-delta-T-isobaric` at the flat region that correspond to phase change are infinite and canot be defined. Instead, the heat required to achive a phase change at constant external pressure is reffered to as latent heat. At the limit where the initial and final equilibrium states of the material volume are infinitesimally close to each other, one finds the missing derivatives of specific internal energy and enthalpy with respect to temperature to correspond to the specific heats
 :::{math}
 \begin{aligned}
 &\lim_{(\Delta T)_v\to 0}\frac{(\Delta u)_v}{(\Delta T)_v}=\left(\frac{\partial u}{\partial T}\right)_v=c_v,\\
@@ -297,7 +297,7 @@ Since the slopes of the curves in {numref}`fig-heat-delta-T-isochoric` and {numr
 \end{aligned}
 :::
 
-For water, the dependency of the specific heats $c_v$ and $c_p$ on the thermodynamic state variables are illustrated in {numref}`fig-cv-cp-H2O` in $v$-$T$ diagrams. One recognizes the isocontours of both $c_v$ and $c_p$ to be almost perfectly vertical in a region where temperature is high enough and water vapor is dilute enough (low density, high specific volume). This indicates that the specific heats in the ideal gas region approximately depend on temperature only. For gases, this is a commonly used approximation, and often even a constant value is sufficient over a large temperature range. The accurate values of the specific heats can be computed with both pyromat and coolprop libraries as in the {numref}`example-cv-cp-evaluation`. The values can then be used to estimate, how much heat is needed to increase the temperature of a substance at constant volume or against a constant external pressure as in {numref}`example-heat-from-cp-cv`.
+For water, the dependency of the specific heats $c_v$ and $c_p$ on the thermodynamic state variables are illustrated in {numref}`fig-cv-cp-H2O` in $v$-$T$ diagrams. One recognizes the isocontours of both $c_v$ and $c_p$ to be almost perfectly vertical in a region where temperature is high enough and water vapor is dilute enough (low density, high specific volume). This indicates that the specific heats in the ideal gas region approximately depend on temperature only. For gases, this is a commonly used approximation, and often even a constant value is sufficient over a large temperature range. The accurate values of the specific heats can be computed with both pyromat and coolprop libraries as in the {numref}`example-cv-cp-evaluation`. For evaluating $c_v$, any of the pairs listed in {numref}`tab-pyromat-state-variable-pairs` and {numref}`tab-coolprop-state-variable-pairs` can be used to update the state. For evaluating $c_p$, the pairs valid outside the two-phase region are applicable. The evaluated values can then be used to estimate how much heat is needed to increase the temperature of a substance at constant volume or against a constant external pressure as in {numref}`example-heat-from-cp-cv`.
 
 ::::{figure}
 :label: fig-cv-cp-H2O
@@ -329,6 +329,7 @@ The specific heats can be computed with both the pyromat and coolprop libraries.
 :linenos:
 ```
 At the requested state point both pyromat and coolprop return $c_v=2.23\,\text{kJ}/\text{kg}/\text{K}$ and $c_p=4.00\,\text{kJ}/\text{kg}/\text{K}$. The values can be confirmed from {numref}`fig-cv-cp-H2O`.
+
 ::::
 
 (example-heat-from-cp-cv)=
@@ -356,7 +357,7 @@ Running the script prints out $417\,\text{kJ}/\text{kg}$, which is close to the 
 
 (sec-u-h-s)=
 ## <span class="elementary"></span> Thermodynamic state functions
-For the specific internal energy $u$ and the specific enthalpy $h$, the derivatives {numref}`eq-du-dv-T` and {numref}`eq-dh-dp-T` found in {numref}`sec-what-is-missing` together with the specific heats $c_v=(\partial u/\partial T)_v$ and $c_p=(\partial h/\partial T)_p$ introduced in {numref}`sec-cp-cv` provide the following differentials
+The fundamental relation stated in {numref}`sec-what-is-missing` enabled finding the expressions {numref}`eq-du-dv-T` and {numref}`eq-dh-dp-T` for the volume and pressure derivatives of the specific internal energy $u$ and enthalpy $h$, respectively. The specific heats introduced in {numref}`sec-cp-cv` provided the missing temperature derivatives of the two state functions at constant volume and pressure, respectively. Together, these pieces of information enable defining the following total differentials for the specific internal energy and enthalpy
 :::{math}
 :label: eq-du-and-dh
 \begin{aligned}
@@ -364,14 +365,16 @@ du&=c_vdT+\left[T\left(\frac{\partial p}{\partial T}\right)_v-p\right]dv,\\
 dh&=c_pdT+\left[v-T\left(\frac{\partial v}{\partial T}\right)_p\right]dp.
 \end{aligned}
 :::
-Since $u$ and $h=u+pv$ are related, the fundamental relation {numref}`eq-fundamental-relation-du` can be expressed also in terms of enthalpy $h$. The two forms carrying the same information read
+The differential for $u$ is defined everywhere except exactly at the saturation curve. In the two-phase region the derivative $(\partial p/\partial T)_v=dp_\text{sat}(T)/dT$ is independent of the specific volume, though, and only function of temperature. The differential for $h$ is only defined outside the two-phase region for both $c_p$ and $(\partial v/\partial T)_p$ are undefined within the two-phase region.
+
+Since $u$ and $h=u+pv$ are related, the fundamental relation {numref}`eq-fundamental-relation-du` can be expressed also in terms of enthalpy $h$. The two forms are given by
 :::{math}
 \begin{aligned}
 du&=Tds-pdv,\\
 dh&=Tds+vdp.
 \end{aligned}
 :::
-The differential for specific entropy can now be written as $ds=(1/T)du+(p/T)dv$ or $ds=(1/T)dh-(v/T)dp$. Substituing the differentials {numref}`eq-du-and-dh` for specific internal energy and enthalpy, compact expressions for the specific entropy differentials are found
+The differential for specific entropy can now be written as $ds=(1/T)du+(p/T)dv$ or $ds=(1/T)dh-(v/T)dp$. Substituing the differentials {numref}`eq-du-and-dh` for specific internal energy and enthalpy, two expressions for the specific entropy differentials are found with respect to different state variable pairs
 :::{math}
 :label: eq-ds
 ds=\left\{\begin{aligned}
@@ -379,36 +382,35 @@ ds=\left\{\begin{aligned}
 &\frac{c_p}{T}dT-\left(\frac{\partial v}{\partial T}\right)_p dp.
 \end{aligned}\right.
 :::
-In terms of the total differential $du$, $dh$, and $ds$, the values of the state functions $u$, $h$, and $s$ can be determined up to constants $u_0$, $h_0=u_0+p_0v_0$, and $s_0$ from the line integrals
+The first one, expressed in the state variables $T$ and $v$, is valid everywhere the same way $du$ is. The second one, expressed in terms of $T$ and $p$, is valid only outside the two-phase region, similarly to as $dh$ is. From the total differentials $du$ and $ds$, the changes of the state functions $u$ and $s$ from state $(T_0,v_0)$ to state $(T_1,v_1)$ can be calculated from the line integrals
 :::{math}
 \begin{aligned}
-u=u_0+\int_Cdu,\\
-h=h_0+\int_Cdh,\\
-s=s_0+\int_Cds,
+u(T_1,v_1)=u(T_0,v_0)+\int_Cdu,\\
+s(T_1,v_1)=s(T_0,v_0)+\int_Cds,
 \end{aligned}
 :::
-where the curve $C$ is a set of points in the state variable space expressible in terms of any choice of two state variables that uniquely determine the state. Such an example calculation is provided in {numref}`example-delta-u`. 
+where the curve $C=(T,v) $ is any set of connected points in a $v$-$T$ diagram from the state $(T_0,v_0)$ to the state $(T_1,v_1)$. Once the change in $u$ is computed, the change in specific enthalpy is obtained using $h=u+pv$. An example calculation is provided in {numref}`example-delta-u`. 
 
 (example-delta-u)=
 ::::{proof:example}
-Along a curve $C=(T,v)$, the change in specific internal energy can be calculated by parametrizing the curve as $C(\ell)=(T(\ell),v(\ell))$ with respect to $\ell\in[0,1]$. Taking into account that
+Parametrize the curve as $C(\ell)=(T(\ell),v(\ell))$ with respect to $\ell\in[0,1]$. Taking into account that
 :::{math}
 :enumerated: false
 \left(\frac{\partial p}{\partial T}\right)_v=\frac{\beta_p}{\kappa_T},
 :::
-the line integral for the change in specific internal energy transforms into an ordinary integral over the parameter $\ell$ and becomes
+the line integral for the change in specific internal energy transforms into an ordinary integral over the parameter $\ell$ and the change in the specific internal energy between the states $(T_0,v_0)$ and $(T_1,v_1)$ becomes
 :::{math}
 :enumerated: false
-u_1-u_0=\int_Cdu=\int_0^1\left[c_v\frac{dT}{d\ell}+\left(T\frac{\beta_p}{\kappa_T}-p\right)\frac{dv}{d\ell}\right]d\ell
+u(T_1,v_1)=u(T_0,v_0)+\int_0^1\left[c_v\frac{dT}{d\ell}+\left(T\frac{\beta_p}{\kappa_T}-p\right)\frac{dv}{d\ell}\right]d\ell
 :::
-Pressure $p$, the isochoric specific heat $c_v$, the isobaric thermal expansion coefficient $\beta_p$ and the isothermal compressibility coefficient $\kappa_T$ can all be evaluated as functions of $T$ and $v$ using the coolprop library. The integral can then be computed using the function quad from scipy.integrate library. The script below showcases the calculation along two different curves $C_a$ and $C_b$ that both start at the state $T_0=500^\circ\text{C}$ and $v_0=0.01\,\text{m}^3/\text{kg}$ and end at the state $T_1=200^\circ\text{C}$ and $v_1=1\,\text{m}^3/\text{kg}$.
+Pressure $p$, the isochoric specific heat $c_v$, the isobaric thermal expansion coefficient $\beta_p$ and the isothermal compressibility coefficient $\kappa_T$ can all be evaluated as functions of $T(\ell)$ and $v(\ell)$ using the coolprop library. The integral can then be computed using the function quad from scipy.integrate library. The script below showcases the calculation along two different curves $C_a$ and $C_b$ that both start at the state $T_0=500^\circ\text{C}$ and $v_0=0.01\,\text{m}^3/\text{kg}$ and end at the state $T_1=200^\circ\text{C}$ and $v_1=1\,\text{m}^3/\text{kg}$.
 ```{literalinclude} python/example-delta-u.py
 :language: python
 :start-line: 0
 :end-line: 47
 :linenos:
 ```
-Running the script returns $u_1-u_0=-207.245\,\text{kJ}/\text{kg}$ along both curves. This illustrates that the change in specific internal energy, as well as in specific enthalpy and entropy, is indepedent of how the curve for the integration is chosen.
+Running the script returns $u(T_1,v_1)-u(T_0,v_0)=-207.245\,\text{kJ}/\text{kg}$ along both curves. This illustrates that the change in specific internal energy, as well as in specific enthalpy and entropy, is indepedent of how the curve for the integration is chosen.
 
 :::{image} ./figs/example-fig-delta-u-curves.svg
 :align: center
@@ -417,7 +419,7 @@ Running the script returns $u_1-u_0=-207.245\,\text{kJ}/\text{kg}$ along both cu
 
 ::::
 
-To avoid calculating the changes in the state functions via line integration every time, both pyromat and coolprop offer methods to evaluate the state functions directly from the specified state variables. In pyromat one calls the methods e(), h(), and s() as below 
+By fixing a reference state $(T_0,v_0)$, the state functions can be evalated at any other state (T,v)$ with respect to the reference state by calculating the associated line integral. To avoid repetitive manual calculations of the line integrals every time a value of the functions is of interest, both pyromat and coolprop offer methods to evaluate the state functions from the specified state variables. In pyromat one calls the methods e(), h(), and s() as below: 
 ```{literalinclude} python/example-uhs-evaluation.py
 :language: python
 :start-line: 0
@@ -433,7 +435,7 @@ In Coolprop, one first updates the AbstractState instance and then calls the met
 :linenos:
 :lineno-match:
 ```
-The acceptable state variable input pairs to evaluate the state functions with coolprop are listed in {numref}`tab-coolprop-state-variable-pairs`. Additionally, the state functions $u$, $h$, and $s$ can be used as input variables to evaluate state variables. The acceptable pairs are listed in {numref}`tab-pyromat-state-function-input-pairs` and {numref}`tab-coolprop-state-function-input-pairs`.
+The acceptable state variable input pairs to update the substance state with coolprop are listed in {numref}`tab-coolprop-state-variable-pairs`. Additionally, the state functions $u$, $h$, and $s$ can be used as input variables to evaluate state variables as in {numref}`example-state-variables-from-state-functions`. The acceptable input pairs are listed in {numref}`tab-pyromat-state-function-input-pairs` and {numref}`tab-coolprop-state-function-input-pairs`.
 
 :::{table} Acceptable pyromat input parameter pairs that include the state functions $u$, $h$, and $s$.
 :label: tab-pyromat-state-function-input-pairs
@@ -471,6 +473,11 @@ The acceptable state variable input pairs to evaluate the state functions with c
 | $(h,s)$ | HmassSmass_INPUTS | Yes | Yes |
 :::
 
+(example-state-variables-from-state-functions)=
+::::{proof:example}
+Add here an example of how does one use enthalpy and pressure to calculate temperature.
+::::
+
 For water, the functions $u$, $h$, and $s$ are illustrated in the $v$-$T$ diagrams in {numref}`fig-vT-u-H2O`, {numref}`fig-vT-h-H2O`, and {numref}`fig-vT-s-H2O`. In the diagrams for $u$ and $h$, one may observe the isocontours of $u$ and $h$ both to be almost vertical and horizontally equidistant at sufficiently large $v$. In such domains, both functions approximately depend on the temperature only, reflecting the behaviour of the specific heats in the same region illustrated in {numref}`fig-cv-H2O` and {numref}`fig-cp-H2O`. This is a common feature in the gaseous phase, that internal energy and enthalpy are approximately functions of temperature only. In the diagram for $s$, no simple vertical or horizontal segments appear. However, in the gaseous region, the isocontours of specific entropy appear to behave in a strikingly uniform manner. This behaviour can be explained by studying the differential {numref}`eq-ds` along the specific entropy iscontours for which $ds=0$. In such case, the specific volume and temperature satisty the differential equation
 :::{math}
 \frac{d\ln v}{dT}\underset{ds=0}{=}-\frac{c_v}{vT}\left(\frac{\partial T}{\partial p}\right)_v\underset{\text{Ideal gas}}{=}-\frac{c_v}{R_sT}.
@@ -498,11 +505,7 @@ The isocontours of $h$ in a $v$-$T$ diagram for water.
 The isocontours of $s$ in a $v$-$T$ diagram for water.
 :::
 
-::::{proof:example}
-Add here an example demonstrating that the heat added in {numref}`example-heat-from-cp-cv` is equal to the internal energy of enthalpy change.
-::::
-
-In engineering applications, one often likes to use slightly different diagrams. These are the $p$-$h$ and $v$-$T$ diagrams, illustrated for water in {numref}`fig-ph-T-x-H2O` and {numref}`fig-Ts-p-H2O`.
+In engineering applications, the values of specific enthalpy and entropy for states close to the saturation curve are often of particular interest, especially so in analysis of power plants and refrigeration systems. In the analysis of turbines and compressors, the values close to the saturated vapor curve are essential. Unfortunately, the isocontours of $h$ and $s$ in the $v$-$T$ diagrams {numref}`fig-vT-h-H2O` and {numref}`fig-vT-s-H2O` are quite packed and difficult to read close to the saturation curve. To circumvent this visualization issue, the specific enthalpy and entropy are often used as axis for the diagrams, and isocontours of temperature or pressure are drawn instead. Such $p$-$h$ and $T$-$s$ diagrams for water are shown in {numref}`fig-ph-T-x-H2O` and {numref}`fig-Ts-p-H2O`, respectively.
 
 :::{figure} ./figs/fig-ph-T-x-H2O.svg
 :label: fig-ph-T-x-H2O
