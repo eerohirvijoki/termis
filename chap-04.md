@@ -526,30 +526,30 @@ The $T$-$s$ diagram for water.
 
 (sec-f-g)=
 ## <span class="elementary"></span> Thermodynamic potentials and calculation of properties
-Of specific interest are the functions $f$ and $g$. Their determination enables calculation of the rest of thermodynamic data by differentiation. The thermodynamic data libraries coolprop and pyromat rely exactly on this approach. 
 
-The Helmholtz and Gibbs specific free energies $f$ and $g$ encountered in {numref}`sec-what-is-missing` can be computed
+The Helmholtz and Gibbs specific free energies $f$ and $g$ encountered in {numref}`sec-what-is-missing` are defined
 :::{math}
+:label: eq-f-g
 \begin{aligned}
-f&=u-Ts\\
-g&=h-Ts
+f&=u-Ts,\\
+g&=h-Ts,
 \end{aligned}
 :::
-and have the total differentials
+and were observed to have the total differentials
 :::{math}
+:label: eq-df-dg
 \begin{aligned}
-df&=-sdT-pdv\\
-dg&=-sdT+vdp
+df&=-sdT-pdv,\\
+dg&=-sdT+vdp.
 \end{aligned}
 :::
-After computing $u$ and $s$, and choosing a reference state and values for $u_0$ and $s_0$, one may tabulate the values of $f(T,v)$ or $g(T,p)$ and fit them with suitable functions. Once such a representation is available, other thermodynamic quantities can be computed from either free energy and its derivatives. Thermodynamic data libraries such as pyromat and coolprop are based on this idea: a fitted thermodynamic representation is used to compute other properties through differentiation and algebraic relations.
-::::{proof:example}
-Assume the function $f(T,v)$ is known. Since
+Once $u$, $h$, and $s$ are available, construction of $f$ and $g$ requires only little additional work. Despite this, the functions provide the basis for modern thermodynamic data libraries such as pyromat and coolprop. The reason is that all other thermodynamic quantities can be computed from $f$ or $g$ via differentiation. 
+
+To see how different quantities emerge from $f$, assume it to be known and a function of $T$ and $v$, as the differential {numref}`eq-df-dg` implies. Since
 :::{math}
-:enumerated: false
-df=\left(\frac{\partial f}{\partial T}\right)_vdT+\left(\frac{\partial f}{\partial v}\right)_Tdv=-sdT-pdv,
+df=\left(\frac{\partial f}{\partial T}\right)_vdT+\left(\frac{\partial f}{\partial v}\right)_Tdv,
 :::
-the specific entropy and pressure as functions of $(T,v)$ are provided as derivatives of Helmholtz function
+comparison with the differential {numref}`eq-df-dg` implies that the specific entropy and pressure as functions of $T$ and $v$ correspond to the derivatives of Helmholtz function
 :::{math}
 :enumerated: false
 \begin{aligned}
@@ -557,7 +557,7 @@ s&=-\left(\frac{\partial f}{\partial T}\right)_v, &
 p&=-\left(\frac{\partial f}{\partial v}\right)_T.
 \end{aligned}
 :::
-From the definition $f=u-Ts$, the specific internal energy is obtained by substituting the expression for the specific entropy
+From the definition {numref}`eq-f-g`, the specific internal energy is obtained by substituting the expression for the specific entropy
 :::{math}
 :enumerated: false
 u=f+Ts=f-T\left(\frac{\partial f}{\partial T}\right)_v,
@@ -572,7 +572,10 @@ The isochoric specific heat is the temperature derivative of specific internal e
 :enumerated: false
 c_v=\left(\frac{\partial u}{\partial T}\right)_v=-T\left(\frac{\partial^2f}{\partial T^2}\right)_v.
 :::
-Calculation of the isobaric specific heat $c_p$ is more involved, since its definition involves a temperature derivative at constant pressure. To circumvent this difficult, one interprets specific volume as a function of temperature and pressure so that $u(T,v)=u(T,v(p,T))$ which leads to
+
+The pressure $p$, the state functions $u$, $h$, and $s$, and the isochoric specific heat $c_v$ follow quite directly from the Helmholtz function $f$. Calculation of the remaining coefficients, the isobaric specific heat $c_p$, the isobaric thermal expansion coefficient $\beta_p$, and the isothermal compressibility coefficient $\kappa_T$, is more involved. 
+
+since its definition involves a temperature derivative at constant pressure. To circumvent this difficult, one interprets specific volume as a function of temperature and pressure so that $u(T,v)=u(T,v(p,T))$ which leads to
 :::{math}
 :enumerated: false
 \begin{aligned}
@@ -606,7 +609,8 @@ For the isothermal compressibility $\kappa_T$ one may again use the permutation 
 :::{math}
 :enumerated: false
 \kappa_T=-\frac{1}{v}\left(\frac{\partial v}{\partial p}\right)_T=-\frac{1}{v\left(\frac{\partial p}{\partial v}\right)_T}=\frac{1}{v\left(\frac{\partial^2f}{\partial v^2}\right)_T}.
-::::
+:::
+
 ::::{proof:example}
 Assume the function $g(T,p)$ is known. Since
 :::{math}
