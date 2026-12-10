@@ -12,24 +12,32 @@
 (package-initialize)
 
 (unless (and (package-installed-p 'doom-themes)
-             (package-installed-p 'markdown-mode))
+             (package-installed-p 'markdown-mode)
+	     (package-installed-p 'timu-macos-theme)
+	     (package-installed-p 'cyberpunk-theme)
+	     )
   (package-refresh-contents))
 
-(dolist (pkg '(doom-themes markdown-mode))
+(dolist (pkg '(doom-themes
+	       markdown-mode
+	       timu-macos-theme
+	       cyberpunk-theme))
   (unless (package-installed-p pkg)
     (package-install pkg)))
 
 
 ;; ============================================================
-;; Doom themes
+;; themes
 ;; ============================================================
 
-(require 'doom-themes)
+;; (require 'doom-themes)
+;; (setq doom-themes-enable-bold t
+;;       doom-themes-enable-italic t)
+;; ;;(load-theme 'doom-material-dark t)
+;; (load-theme 'doom-one t)
 
-(setq doom-themes-enable-bold t
-      doom-themes-enable-italic t)
-
-(load-theme 'doom-material-dark t)
+;;(load-theme 'timu-macos t)
+(load-theme 'cyberpunk t)
 
 
 ;; ============================================================

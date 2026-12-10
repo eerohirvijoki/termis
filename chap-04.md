@@ -525,9 +525,9 @@ The $T$-$s$ diagram for water.
 ## <span class="intermediate"></span> Clapeyron equation for the saturation curve
 
 (sec-f-g)=
-## <span class="elementary"></span> Thermodynamic potentials and calculation of properties
+## <span class="intermediate"></span> Thermodynamic potentials and calculation of properties
 
-The Helmholtz and Gibbs specific free energies $f$ and $g$ encountered in {numref}`sec-what-is-missing` are defined
+The specific Helmholtz and Gibbs free energies $f$ and $g$ encountered in {numref}`sec-what-is-missing` are defined
 :::{math}
 :label: eq-f-g
 \begin{aligned}
@@ -545,124 +545,213 @@ dg&=-sdT+vdp.
 :::
 Once $u$, $h$, and $s$ are available, construction of $f$ and $g$ requires only little additional work. Despite this, the functions provide the basis for modern thermodynamic data libraries such as pyromat and coolprop. The reason is that all other thermodynamic quantities can be computed from $f$ or $g$ via differentiation. 
 
-To see how different quantities emerge from $f$, assume it to be known and a function of $T$ and $v$, as the differential {numref}`eq-df-dg` implies. Since
+To see how different quantities are computed from $f$, assume it to be known and a function of $T$ and $v$ as the differential {numref}`eq-df-dg` implies. Since
 :::{math}
 df=\left(\frac{\partial f}{\partial T}\right)_vdT+\left(\frac{\partial f}{\partial v}\right)_Tdv,
 :::
-comparison with the differential {numref}`eq-df-dg` implies that the specific entropy and pressure as functions of $T$ and $v$ correspond to the derivatives of Helmholtz function
+comparison with the differential {numref}`eq-df-dg` implies that the specific entropy and pressure as functions of $T$ and $v$ correspond to the negatives of the temperature and volume derivatives of the Helmholtz function, respectively
 :::{math}
-:enumerated: false
+:label: eq-s-p-from-f
 \begin{aligned}
 s&=-\left(\frac{\partial f}{\partial T}\right)_v, &
 p&=-\left(\frac{\partial f}{\partial v}\right)_T.
 \end{aligned}
 :::
-From the definition {numref}`eq-f-g`, the specific internal energy is obtained by substituting the expression for the specific entropy
+The specific internal energy is then obtained by substituting the expression for the specific entropy
 :::{math}
-:enumerated: false
+:label: eq-u-from-f
 u=f+Ts=f-T\left(\frac{\partial f}{\partial T}\right)_v,
 :::
-and the specific enthalpy is obtained by using the expression for specific internal energy above and the substituing the expression for pressure
+and the specific enthalpy is obtained by using the expression for specific internal energy above and substituing the expression for pressure
 :::{math}
-:enumerated: false
+:label: eq-h-from-f
 h=u+pv=f-T\left(\frac{\partial f}{\partial T}\right)_v-v\left(\frac{\partial f}{\partial v}\right)_T.
 :::
-The isochoric specific heat is the temperature derivative of specific internal energy at constant volume and is straightforward to compute
+The isochoric specific heat is the temperature derivative of specific internal energy at constant volume and is straightforward to compute by differentiating {numref}`eq-u-from-f`. The result is
 :::{math}
-:enumerated: false
+:label: eq-cv-from-f
 c_v=\left(\frac{\partial u}{\partial T}\right)_v=-T\left(\frac{\partial^2f}{\partial T^2}\right)_v.
 :::
-
-The pressure $p$, the state functions $u$, $h$, and $s$, and the isochoric specific heat $c_v$ follow quite directly from the Helmholtz function $f$. Calculation of the remaining coefficients, the isobaric specific heat $c_p$, the isobaric thermal expansion coefficient $\beta_p$, and the isothermal compressibility coefficient $\kappa_T$, is more involved. 
-
-since its definition involves a temperature derivative at constant pressure. To circumvent this difficult, one interprets specific volume as a function of temperature and pressure so that $u(T,v)=u(T,v(p,T))$ which leads to
+As observed above, the isothermal compressibility coefficient $\kappa_T$ is related to the pressure-derivative of volume at constant pressure which is the inverse of the volume-derivative of pressure at constant temperature. Considering that pressure is the negative volume derivative of $f$, the expression for the isothermal compressibility coefficient becomes
 :::{math}
-:enumerated: false
+:label: eq-kappa_T-from-f
+\kappa_T=-\frac{1}{v}\left(\frac{\partial v}{\partial p}\right)_T=-\frac{1}{v\left(\frac{\partial p}{\partial v}\right)_T}=\frac{1}{v\left(\frac{\partial^2f}{\partial v^2}\right)}.
+:::
+
+The pressure $p$, the state functions $u$, $h$, and $s$, the isochoric specific heat $c_v$, and the isothermal compressibility coefficient $\kappa_T$ follow from the Helmholtz function $f$ in a straightforward manner. Calculation of the remaining coefficients, the isobaric specific heat $c_p$ and the isobaric thermal expansion coefficient $\beta_p$, is somewhat more involved. It is beneficial to start by expressing the temperature derivative of specific volume at constant pressure in terms of derivatives of pressure by using the permutation rule {numref}`eq-derivative-permutation` from {numref}`sec-differential-relations`. Assigning $x=v$, $y=T$, and $z=p$, one obtains
+:::{math}
+:label: eq-dv_dT_p-from-f
+\left(\frac{\partial v}{\partial T}\right)_p=-\frac{\left(\frac{\partial p}{\partial T}\right)_v}{\left(\frac{\partial p}{\partial v}\right)_T}.
+:::
+Substituting the expression for pressure then provide the expression for the isobaric thermal expansion coefficient
+:::{math}
+:label: eq-beta_p-from-f
+\beta_p=\frac{1}{v}\left(\frac{\partial v}{\partial T}\right)_p=-\frac{\frac{\partial^2f}{\partial T\partial v}}{v\left(\frac{\partial^2f}{\partial v^2}\right)_T}.
+:::
+The calculation of the isobaric specific heat involves a temperature derivative of the specific enthalpy at constant pressure. However, the variables of specific enthalpy $h$ computed from $f$ with {numref}`eq-h-from-f` are $T$ and $v$ and differentiation at constant $p$ cannot be performed directly. To circumvent this difficult, one temporarily interprets the specific volume as a function of temperature and pressure so that $u(T,v)=u(T,v(p,T))$ which, together with the partial derivatives of specific internal energy, leads to the Mayer relation that binds the specific heats and the state variables together
+:::{math}
 \begin{aligned}
 c_p&=\left(\frac{\partial h}{\partial T}\right)_p=\left(\frac{\partial u}{\partial T}\right)_p+p\left(\frac{\partial v}{\partial T}\right)_p\\
-&=\left(\frac{\partial u}{\partial T}\right)_v+\left[\left(\frac{\partial u}{\partial v}\right)_T+p\right]\left(\frac{\partial v}{\partial T}\right)_p
+&=\left(\frac{\partial u}{\partial T}\right)_v+\left[\left(\frac{\partial u}{\partial v}\right)_T+p\right]\left(\frac{\partial v}{\partial T}\right)_p\\
+&=c_v+T\left(\frac{\partial p}{\partial T}\right)_v\left(\frac{\partial v}{\partial T}\right)_p.
 \end{aligned}
 :::
-The temperature derivative of specific volume at constant pressure can be converted to derivatives of pressure by using the permutation rule {numref}`eq-derivative-permutation` rule from {numref}`sec-differential-relations` with $x=v$, $y=T$, and $z=p$
+Substituting the isochoric specific heat given by {numref}`eq-cv-from-f`, the temperature derivative of specific volume at constant pressure given by {numref}`eq-dv_dT_p-from-f`, and pressure given by {numref}`eq-s-p-from-f`, the isobaric specific heat finally becomes
 :::{math}
-:enumerated: false
-\left(\frac{\partial v}{\partial T}\right)_p=-\frac{\left(\frac{\partial p}{\partial T}\right)_v}{\left(\frac{\partial p}{\partial v}\right)_T}=-\frac{\frac{\partial^2f}{\partial T\partial v}}{\left(\frac{\partial^2f}{\partial v^2}\right)_T}
+:label: eq-cp-from-f
+c_p=-T\left(\frac{\partial^2f}{\partial T^2}\right)_v+T\frac{\left(\frac{\partial^2f}{\partial T\partial v}\right)^2}{\left(\frac{\partial^2f}{\partial v^2}\right)_T}.
 :::
-Substituting the expression for pressure and the derivatives of specific internal energy
+The Mayer relation is often written explicitly in terms of the differential response coeffients. Recalling the differential relations between the state variables from {numref}`sec-differential-relations`, the Mayer takes the form commonly found in literature
 :::{math}
-:enumerated: false
-\begin{aligned}
-\left(\frac{\partial u}{\partial T}\right)_v&=-T\left(\frac{\partial^2f}{\partial T^2}\right)_v\\
-\left(\frac{\partial u}{\partial v}\right)_T&=\left(\frac{\partial f}{\partial v}\right)_T-T\frac{\partial^2f}{\partial T\partial v}
-\end{aligned}
-:::
-the isobaric specific heat becomes
-:::{math}
-:enumerated: false
-c_p=-T\left(\frac{\partial^2f}{\partial T^2}\right)_v+T\frac{\left(\frac{\partial^2f}{\partial T\partial v}\right)^2}{\left(\frac{\partial^2f}{\partial v^2}\right)_T}
-:::
-The temperature derivative of specific volume at constant pressure then immediately provides also the isobaric thermal expansion coefficient
-:::{math}
-\beta_p=\frac{1}{v}\left(\frac{\partial v}{\partial T}\right)_p=-\frac{\frac{\partial^2f}{\partial T\partial v}}{v\left(\frac{\partial^2f}{\partial v^2}\right)_T}
-:::
-For the isothermal compressibility $\kappa_T$ one may again use the permutation rule {numref}`eq-derivative-permutation` and substitute the derivative of pressure to get
-:::{math}
-:enumerated: false
-\kappa_T=-\frac{1}{v}\left(\frac{\partial v}{\partial p}\right)_T=-\frac{1}{v\left(\frac{\partial p}{\partial v}\right)_T}=\frac{1}{v\left(\frac{\partial^2f}{\partial v^2}\right)_T}.
+:label: eq-mayer-relation
+c_p-c_v=vT\frac{\beta_p^2}{\kappa_T}
 :::
 
+(example-quantities-from-f)=
 ::::{proof:example}
-Assume the function $g(T,p)$ is known. Since
+For a certain substance at a specific volume of $v=0.005\,\text{m}^3/\text{kg}$ and temperature of $T=49^\circ\text{c}$, the specific Helmholtz free energy and its derivatives are listed in the table below:
+
+:::{table} 
+:align: center
+:class: booktabs
+| | $f$ | $\frac{\partial f}{\partial T}$ | $\frac{\partial f}{\partial v}$ | $\frac{\partial^2f}{\partial T^2}$ | $\frac{\partial^2f}{\partial T\partial v}$ | $\frac{\partial^2f}{\partial v^2}$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Unit  | $\frac{\text{kJ}}{\text{kg}}$ | $\frac{\text{kJ}}{\text{kg}\,\text{K}}$ | $\frac{\text{MJ}}{\text{m}^3}$ | $\frac{\text{J}}{\text{kg}\,\text{K}^2}$ | $\frac{\text{kJ}}{\text{m}^3\,\text{K}}$ | $\frac{\text{MJ}\,\text{kg}}{\text{m}^6}$ |
+| Value | 204.0 | 0.9513 | -7.568 | -2.779 | -58.80 | 808.1 |
+:::
+From the values, one may compute pressure with {numref}`eq-s-p-from-f` to obtain
 :::{math}
 :enumerated: false
-dg=\left(\frac{\partial g}{\partial T}\right)_pdT+\left(\frac{\partial g}{\partial p}\right)_Tdp=-sdT+vdp,
+p=-\left(\frac{\partial f}{\partial v}\right)_T=75.68\,\text{bar},
 :::
-the specific entropy and specific volume as functions of $(T,p)$ are provided as derivatives of the Gibbs function
+the specific internal energy, enthalpy, and entropy with {numref}`eq-u-from-f`, {numref}`eq-h-from-f`, {numref}`eq-s-p-from-f`, respectively, to obtain
 :::{math}
 :enumerated: false
 \begin{aligned}
-s&=-\left(\frac{\partial g}{\partial T}\right)_p, &
-v&=\left(\frac{\partial g}{\partial p}\right)_T.
+u&=f-T\left(\frac{\partial f}{\partial T}\right)_v=-102.5\,\text{kJ}/\text{kg},\\
+h&=f-T\left(\frac{\partial f}{\partial T}\right)_v-v\left(\frac{\partial f}{\partial v}\right)_T=-64.62\,\text{kJ}/\text{kg},\\
+s&=-\left(\frac{\partial f}{\partial T}\right)_v=-0.9513\,\text{kJ}/\text{kg}/\text{K}.
 \end{aligned}
 :::
-From the definition $g=h-Ts$, the specific enthalpy is obtained by substituting the expression for the specific entropy
+With {numref}`eq-cv-from-f` and {numref}`eq-cp-from-f`, the specific heats become
 :::{math}
 :enumerated: false
-h=g+Ts=g-T\left(\frac{\partial g}{\partial T}\right)_p,
+\begin{aligned}
+c_v&=-T\left(\frac{\partial^2f}{\partial T^2}\right)_v=0.8953\,\text{kJ}/\text{kg}/\text{K},\\
+c_p&=-T\left(\frac{\partial^2f}{\partial T^2}\right)_v+T\frac{\left(\frac{\partial^2f}{\partial T\partial v}\right)^2}{\left(\frac{\partial^2f}{\partial v^2}\right)_T}=2.274\,\text{kJ}/\text{kg}/\text{K},
+\end{aligned}
 :::
-and the specific internal energy is obtained by using the expression for the specific enthalpy and substituting the expression for the specific volume
+and with {numref}`eq-beta_p-from-f` and {numref}`eq-kappa_T-from-f`, the isobaric thermal expansion coefficient and the isothermal compressibility coefficients become
 :::{math}
 :enumerated: false
-u=h-pv=g-T\left(\frac{\partial g}{\partial T}\right)_p-p\left(\frac{\partial g}{\partial p}\right)_T
+\begin{aligned}
+\beta_p&=-\frac{\frac{\partial^2f}{\partial T\partial v}}{v\left(\frac{\partial^2f}{\partial\
+ v^2}\right)_T}=0.01455\,\text{K}^{-1},\\
+ \kappa_T&=\frac{1}{v\left(\frac{\partial^2f}{\partial v^2}\right)_T}=0.02475\,\text{bar}^{-1}.
+\end{aligned}
 :::
-The isobaric specific heat is the temperature derivative of specific enthalpy and straightforward to compute
-:::{math}
-:enumerated: false
-c_p=\left(\frac{\partial h}{\partial T}\right)_p=-T\left(\frac{\partial^2 g}{\partial T^2}\right)_p.
-:::
-Calculation of the isochoric specific heat $c_v$ from 
 ::::
 
-In terms of the variables $(T,v)$, one may use the definition $f=u-Ts$, the differential $df=-sdT-pdv$, and the differential equation of state $d\ln v=\beta_pdT-\kappa_Tdp$ to find the equation of state for pressure
-\begin{align}
-    p=-\left(\frac{\partial f}{\partial v}\right)_T,
-\end{align}
-and the expressions for the state functions specific internal energy, specific enthalpy, and the specific entropy
-\begin{align}
-    u&=f-T\left(\frac{\partial f}{\partial T}\right)_v,\\
-    h&=f-T\left(\frac{\partial f}{\partial T}\right)_v-v\left(\frac{\partial f}{\partial v}\right)_T,\\
-    s&=-\left(\frac{\partial f}{\partial T}\right)_v.
-\end{align}
-Further, the expressions for isobaric thermal expansion coefficient and the isothermal compressibility coefficient can be computed from
-\begin{align}
-    \beta_p&=-\frac{1}{v}\frac{\frac{\partial^2f}{\partial T\partial v}}{\left(\frac{\partial^2f}{\partial v^2}\right)_T}, &
-    \kappa_T&=\frac{1}{v\left(\frac{\partial^2f}{\partial v^2}\right)_T},
-\end{align}
-and the expressions for isochoric and isobaric specific heats from
-\begin{align}
-    c_v&=-T\left(\frac{\partial^2f}{\partial T^2}\right)_v, &
-    c_p&=-T\left(\frac{\partial^2f}{\partial T^2}\right)_v+T\frac{\left(\frac{\partial^2f}{\partial T\partial v}\right)^2}{\left(\frac{\partial^2f}{\partial v^2}\right)_T}.
-\end{align}
+To see how the thermodynamic quantities can be computed equivalently from $g$, assume it to be known and a function of $T$ and $p$ as the differential {numref}`eq-df-dg` implies. Since
+:::{math}
+dg=\left(\frac{\partial g}{\partial T}\right)_pdT+\left(\frac{\partial g}{\partial p}\right)_Tdp,
+:::
+comparison with the differential {numref}`eq-df-dg` implies that the specific entropy and specific volume as functions of $T$ and $p$ relate to the derivatives of the Gibbs function
+:::{math}
+:label: eq-s-v-from-g
+s=-\left(\frac{\partial g}{\partial T}\right)_p, \qquad v=\left(\frac{\partial g}{\partial p}\right)_T.
+:::
+The specific enthalpy is then obtained by substituting the expression for specific entropy
+:::{math}
+:label: eq-h-from-g
+h=g+Ts=g-T\left(\frac{\partial g}{\partial T}\right)_p,
+:::
+and the specific internal energy is obtained by using the expression for the specific enthalpy above and substituting the expression for specific volume
+:::{math}
+:label: eq-u-from-g
+u=h-pv=g-T\left(\frac{\partial g}{\partial T}\right)_p-p\left(\frac{\partial g}{\partial p}\right)_T
+:::
+The isobaric specific heat is the temperature derivative of specific enthalpy at constant pressure and is now straightforward to compute by differentiating {numref}`eq-h-from-g`. The result is
+:::{math}
+:label: eq-cp-from-g
+c_p=\left(\frac{\partial h}{\partial T}\right)_p=-T\left(\frac{\partial^2g}{\partial T^2}\right)_p.
+:::
+Since $v$ is now a function of $T$ and $p$, both the isobaric thermal expansion coefficient and the isothermal compressibility coefficient are straightforward to compute by substituting the expression for specific volume
+:::{math}
+:label: eq-beta_p-kappa_T-from-g
+\begin{aligned}
+\beta_p&=\frac{1}{v}\left(\frac{\partial v}{\partial T}\right)_p=\frac{\frac{\partial^2g}{\partial T\partial p}}{\left(\frac{\partial g}{\partial p}\right)_T}\\
+\kappa_T&=-\frac{1}{v}\left(\frac{\partial v}{\partial p}\right)_T=-\frac{\left(\frac{\partial^2g}{\partial p^2}\right)_T}{\left(\frac{\partial g}{\partial p}\right)_T}
+\end{aligned}
+:::
+Finally, the isochoric specific heat is found by substituting the expressions {numref}`eq-s-v-from-g` for the specific volume, {numref}`eq-cp-from-g` for the isobaric specific heat, and {numref}`eq-beta_p-kappa_T-from-g` for the differential response coeffients into the Mayer relation {numref}`eq-mayer-relation`, leading to
+:::{math}
+:label: eq-cv-from-g
+c_v=-T\left(\frac{\partial^2g}{\partial T^2}\right)_p+T\frac{\left(\frac{\partial^2g}{\partial T\partial p}\right)^2}{\left(\frac{\partial^2g}{\partial p^2}\right)_T}
+:::
+The summary of computing of the thermodynamic quantities from either $f$ or $g$ is provided in {numref}`tab-quantities-from-f-g`.
+
+(example-quantities-from-g)=
+::::{proof:example}
+For a certain substance at a pressure of $p=66\,\text{bar}$ and temperature of $T=47^\circ\text{C}$, the specific Gibbs free energy and its derivatives are listed in the table below:
+
+:::{table} 
+:align: center
+:class: booktabs
+| | $g$ | $\frac{\partial g}{\partial T}$ | $\frac{\partial g}{\partial p}$ | $\frac{\partial^2g}{\partial T^2}$ | $\frac{\partial^2g}{\partial T\partial p}$ | $\frac{\partial^2g}{\partial p^2}$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Unit  | $\frac{\text{kJ}}{\text{kg}}$ | $\frac{\text{kJ}}{\text{kg}\,\text{K}}$ | $\frac{\text{kJ}}{\text{kg}\,\text{bar}}$ | $\frac{\text{J}}{\text{kg}\,\text{K}^2}$ | $\frac{\text{J}}{\text{kg}\,\text{bar}\,\text{K}}$ | $\frac{\text{J}}{\text{kg}\,\text{bar}^2}$ |
+| Value | 234.6 | 0.8956 | 0.6195 | -5.779 | 6.923 | -15.44 |
+:::
+From the values, one may compute the specific volume {numref}`eq-s-v-from-g` to obtain
+:::{math}
+:enumerated: false
+v=\left(\frac{\partial g}{\partial p}\right)_T=0.006195\,\text{m}^3/\text{kg},
+:::
+the specific internal energy, enthalpy, and entropy with {numref}`eq-u-from-g`, {numref}`eq-h-from-g`, {numref}`eq-s-v-from-g`, respectively, to obtain
+:::{math}
+:enumerated: false
+\begin{aligned}
+u&=g-T\left(\frac{\partial g}{\partial T}\right)_p-p\left(\frac{\partial g}{\partial p}\right)_T=-93.01\,\text{kJ}/\text{kg},\\
+h&=g-T\left(\frac{\partial g}{\partial T}\right)_p=-52.13\,\text{kJ}/\text{kg},\\
+s&=-\left(\frac{\partial g}{\partial T}\right)_p=-0.8956\,\text{kJ}/\text{kg}/\text{K}.
+\end{aligned}
+:::
+With {numref}`eq-cv-from-g` and {numref}`eq-cp-from-g`, the specific heats become
+:::{math}
+:enumerated: false
+\begin{aligned}
+c_v&=-T\left(\frac{\partial^2g}{\partial T^2}\right)_p+T\frac{\left(\frac{\partial^2g}{\partial T\partial p}\right)^2}{\left(\frac{\partial^2g}{\partial p^2}\right)_T}=0.8564\,\text{kJ}/\text{kg}/\text{K},\\
+c_p&=-T\left(\frac{\partial^2g}{\partial T^2}\right)_p=1.850\,\text{kJ}/\text{kg}/\text{K},
+\end{aligned}
+:::
+and with {numref}`eq-beta_p-kappa_T-from-g`, the isobaric thermal expansion coefficient and the isothermal compressibility coefficients become
+:::{math}
+:enumerated: false
+\begin{aligned}
+\beta_p&=\frac{\frac{\partial^2g}{\partial T\partial p}}{\left(\frac{\partial g}{\partial p}\right)_T}=0.01118\,\text{K}^{-1},\\
+ \kappa_T&=-\frac{\left(\frac{\partial^2g}{\partial p^2}\right)_T}{\left(\frac{\partial g}{\partial p}\right)_T}=0.02492\,\text{bar}^{-1}.
+\end{aligned}
+:::
+::::
+
+:::{table} Expressions for thermodynamic quantities as computed from the specific Helmholtz and Gibbs specific free energies $f$ and $g$ as functions of $T$ and $v$ or $T$ and $p$, respectively.
+:label: tab-quantities-from-f-g
+:align: center
+:class: booktabs
+
+| Quantity | Expression from $f$| Expression from $g$ |
+|:---:|:---:|:---:|
+| $v$ | - | $\left(\frac{\partial g}{\partial p}\right)_T$ | 
+| $p$ | $-\left(\frac{\partial f}{\partial v}\right)_T$ | - |
+| $u$ | $f-T\left(\frac{\partial f}{\partial T}\right)_v$ | $g-T\left(\frac{\partial g}{\partial T}\right)_p-p\left(\frac{\partial g}{\partial p}\right)_T$ | 
+| $h$ | $f-T\left(\frac{\partial f}{\partial T}\right)_v-v\left(\frac{\partial f}{\partial v}\right)_T$ | $g-T\left(\frac{\partial g}{\partial T}\right)_p$ | 
+| $s$ | $-\left(\frac{\partial f}{\partial T}\right)_v$ | $-\left(\frac{\partial g}{\partial T}\right)_p$ | 
+| $c_v$ | $-T\left(\frac{\partial^2f}{\partial T^2}\right)_v$ | $-T\left(\frac{\partial^2g}{\partial T^2}\right)_p+T\frac{\left(\frac{\partial^2g}{\partial T\partial p}\right)^2}{\left(\frac{\partial^2g}{\partial p^2}\right)_T}$ | 
+| $c_p$ | $-T\left(\frac{\partial^2f}{\partial T^2}\right)_v+T\frac{\left(\frac{\partial^2f}{\partial T\partial v}\right)^2}{\left(\frac{\partial^2f}{\partial v^2}\right)_T}$ | $-T\left(\frac{\partial^2g}{\partial T^2}\right)_p$ |
+| $\beta_p$ | $-\frac{\frac{\partial^2f}{\partial T\partial v}}{v\left(\frac{\partial^2f}{\partial v^2}\right)_T}$ | $\frac{\frac{\partial^2g}{\partial T\partial p}}{\left(\frac{\partial g}{\partial p}\right)_T}$ |
+| $\kappa_T$ | $\frac{1}{v\left(\frac{\partial^2f}{\partial v^2}\right)_T}$ | $-\frac{\left(\frac{\partial^2g}{\partial p^2}\right)_T}{\left(\frac{\partial g}{\partial p}\right)_T}$ |
+:::
 
 ## <span class="intermediate"></span> Construction of an ideal gas model from NASA polynomials
 
