@@ -477,7 +477,7 @@ To use pyromat, one imports the library and reverts to SI-units, if desired. By 
 ```{literalinclude} python/example-pyromat-pvTx.py
 :language: python
 :start-line: 0
-:end-line: 21
+:end-line: 25
 :linenos:
 ```
 
@@ -485,8 +485,8 @@ The library has separate methods for critical point and triple line information,
 
 ```{literalinclude} python/example-pyromat-pvTx.py
 :language: python
-:start-line: 23
-:end-line: 33
+:start-line: 27
+:end-line: 45
 :linenos:
 :lineno-match:
 ```
@@ -515,7 +515,7 @@ To use coolprop, one imports both the library and a specific AbstractState class
 ```{literalinclude} python/example-coolprop-pvTx.py
 :language: python
 :start-line: 0
-:end-line: 13
+:end-line: 15
 :linenos:
 :lineno-match:
 ```
@@ -524,8 +524,8 @@ Like pyromat, also coolprop has methods for critical point and triple line infor
 
 ```{literalinclude} python/example-coolprop-pvTx.py
 :language: python
-:start-line: 15
-:end-line: 31
+:start-line: 17
+:end-line: 41
 :linenos:
 :lineno-match:
 ```

@@ -365,16 +365,17 @@ du&=c_vdT+\left[T\left(\frac{\partial p}{\partial T}\right)_v-p\right]dv,\\
 dh&=c_pdT+\left[v-T\left(\frac{\partial v}{\partial T}\right)_p\right]dp.
 \end{aligned}
 :::
-The differential for $u$ is defined everywhere except exactly at the saturation curve. In the two-phase region the derivative $(\partial p/\partial T)_v=dp_\text{sat}(T)/dT$ is independent of the specific volume, though, and only function of temperature. The differential for $h$ is only defined outside the two-phase region for both $c_p$ and $(\partial v/\partial T)_p$ are undefined within the two-phase region.
+The differential for $u$ is defined everywhere except exactly at the saturation curve. In the two-phase region the pressure $p=p_\text{sat}(T)$ and consequently also the derivative $(\partial p/\partial T)_v=dp_\text{sat}(T)/dT$ are independent of the specific volume, though, and only functions of temperature. The differential for $h$, on the other, is only defined outside the two-phase region for both $c_p$ and $(\partial v/\partial T)_p$ are undefined within the two-phase region.
 
-Since $u$ and $h=u+pv$ are related, the fundamental relation {numref}`eq-fundamental-relation-du` can be expressed also in terms of enthalpy $h$. The two forms are given by
+Since the specific internal energy and enthalpy are related through $h=u+pv$, the fundamental relation {numref}`eq-fundamental-relation-du` can be expressed also in terms of the specific enthalpy $h$ by differentiating $dh=du+d(pv)$ and simplifying the result. Together, the two forms for the fundamental relation are given by
 :::{math}
+:label: eq-fundamental-relation-u-h
 \begin{aligned}
 du&=Tds-pdv,\\
 dh&=Tds+vdp.
 \end{aligned}
 :::
-The differential for specific entropy can now be written as $ds=(1/T)du+(p/T)dv$ or $ds=(1/T)dh-(v/T)dp$. Substituing the differentials {numref}`eq-du-and-dh` for specific internal energy and enthalpy, two expressions for the specific entropy differentials are found with respect to different state variable pairs
+From the fundamental-relations, the differential for specific entropy can now be written as $ds=(1/T)du+(p/T)dv$ or as $ds=(1/T)dh-(v/T)dp$. Substituing the differentials {numref}`eq-du-and-dh` for specific internal energy and enthalpy, two differential expressions for the specific entropy are found with respect to different state variable pairs
 :::{math}
 :label: eq-ds
 ds=\left\{\begin{aligned}
@@ -382,14 +383,14 @@ ds=\left\{\begin{aligned}
 &\frac{c_p}{T}dT-\left(\frac{\partial v}{\partial T}\right)_p dp.
 \end{aligned}\right.
 :::
-The first one, expressed in the state variables $T$ and $v$, is valid everywhere the same way $du$ is. The second one, expressed in terms of $T$ and $p$, is valid only outside the two-phase region, similarly to as $dh$ is. From the total differentials $du$ and $ds$, the changes of the state functions $u$ and $s$ from state $(T_0,v_0)$ to state $(T_1,v_1)$ can be calculated from the line integrals
+The first one, expressed in the state variables $T$ and $v$, is valid everywhere the same way $du$ is. The second one, expressed in terms of $T$ and $p$, is valid only outside the two-phase region, similarly to as $dh$ is. From the total differentials $du$ and $ds$, the changes of the state functions $u$ and $s$ from state $(T_0,v_0)$ to state $(T_1,v_1)$ can be calculated with the line integrals
 :::{math}
 \begin{aligned}
 u(T_1,v_1)=u(T_0,v_0)+\int_Cdu,\\
 s(T_1,v_1)=s(T_0,v_0)+\int_Cds,
 \end{aligned}
 :::
-where the curve $C=(T,v) $ is any set of connected points in a $v$-$T$ diagram from the state $(T_0,v_0)$ to the state $(T_1,v_1)$. Once the change in $u$ is computed, the change in specific enthalpy is obtained using $h=u+pv$. An example calculation is provided in {numref}`example-delta-u`. 
+where the curve $C=(T,v) $ is any set of connected points in a $v$-$T$ diagram from the state $(T_0,v_0)$ to the state $(T_1,v_1)$. Once the change in $u$ is computed, the change in specific enthalpy is obtained using $h=u+pv$. Calculation of such integral is illustrated in {numref}`example-delta-u`. 
 
 (example-delta-u)=
 ::::{proof:example}
@@ -398,12 +399,12 @@ Parametrize the curve as $C(\ell)=(T(\ell),v(\ell))$ with respect to $\ell\in[0,
 :enumerated: false
 \left(\frac{\partial p}{\partial T}\right)_v=\frac{\beta_p}{\kappa_T},
 :::
-the line integral for the change in specific internal energy transforms into an ordinary integral over the parameter $\ell$ and the change in the specific internal energy between the states $(T_0,v_0)$ and $(T_1,v_1)$ becomes
+the line integral for the change in specific internal energy transforms into an ordinary integral over the parameter $\ell$, and the change in the specific internal energy between the states $(T_0,v_0)$ and $(T_1,v_1)$ becomes
 :::{math}
 :enumerated: false
 u(T_1,v_1)=u(T_0,v_0)+\int_0^1\left[c_v\frac{dT}{d\ell}+\left(T\frac{\beta_p}{\kappa_T}-p\right)\frac{dv}{d\ell}\right]d\ell
 :::
-Pressure $p$, the isochoric specific heat $c_v$, the isobaric thermal expansion coefficient $\beta_p$ and the isothermal compressibility coefficient $\kappa_T$ can all be evaluated as functions of $T(\ell)$ and $v(\ell)$ using the coolprop library. The integral can then be computed using the function quad from scipy.integrate library. The script below showcases the calculation along two different curves $C_a$ and $C_b$ that both start at the state $T_0=500^\circ\text{C}$ and $v_0=0.01\,\text{m}^3/\text{kg}$ and end at the state $T_1=200^\circ\text{C}$ and $v_1=1\,\text{m}^3/\text{kg}$.
+Pressure $p$, the isochoric specific heat $c_v$, the isobaric thermal expansion coefficient $\beta_p$ and the isothermal compressibility coefficient $\kappa_T$ can all be evaluated as functions of $T(\ell)$ and $v(\ell)$ using the coolprop library. The integral can then be computed using the function quad from scipy.integrate library. The script below showcases the calculation along two different curves $C_a$ and $C_b$ that both start at the state $T_0=500^\circ\text{C}$ and $v_0=0.01\,\text{m}^3/\text{kg}$ and end at the state $T_1=200^\circ\text{C}$ and $v_1=1\,\text{m}^3/\text{kg}$ but otherwise differ.
 ```{literalinclude} python/example-delta-u.py
 :language: python
 :start-line: 0
@@ -419,23 +420,87 @@ Running the script returns $u(T_1,v_1)-u(T_0,v_0)=-207.245\,\text{kJ}/\text{kg}$
 
 ::::
 
-By fixing a reference state $(T_0,v_0)$, the state functions can be evalated at any other state (T,v)$ with respect to the reference state by calculating the associated line integral. To avoid repetitive manual calculations of the line integrals every time a value of the functions is of interest, both pyromat and coolprop offer methods to evaluate the state functions from the specified state variables. In pyromat one calls the methods e(), h(), and s() as below: 
+By fixing a reference state $(T_0,v_0)$ and reference values $u_0=u(T_0,v_0)$, $h_0=h(T_0,v_0)$, and $s_0=s(T_0,v_0)$ , the state functions $u$, $h$, and $s$ can be evalated at any other state $(T,v)$ by calculating the associated line integrals. To avoid repetitive manual calculations of the line integrals every time a value of the functions is of interest, both pyromat and coolprop offer methods to evaluate the functions from the specified state variables. With pyromat, one calls the methods e(), h(), and s() as below for carbon dioxide: 
 ```{literalinclude} python/example-uhs-evaluation.py
 :language: python
 :start-line: 0
-:end-line: 21
+:end-line: 29
 :linenos:
 ```
-All of the state function methods can be called with the acceptable input state variable pairs listed in {numref}`tab-pyromat-state-variable-pairs`.
-In Coolprop, one first updates the AbstractState instance and then calls the methods umass(), hmass(), and smass() as below 
+With Coolprop, one first updates the AbstractState instance and then calls the methods umass(), hmass(), and smass() as below 
 ```{literalinclude} python/example-uhs-evaluation.py
 :language: python
-:start-line: 23
-:end-line: 43
+:start-line: 31
+:end-line: 49
 :linenos:
 :lineno-match:
 ```
-The acceptable state variable input pairs to update the substance state with coolprop are listed in {numref}`tab-coolprop-state-variable-pairs`. Additionally, the state functions $u$, $h$, and $s$ can be used as input variables to evaluate state variables as in {numref}`example-state-variables-from-state-functions`. The acceptable input pairs are listed in {numref}`tab-pyromat-state-function-input-pairs` and {numref}`tab-coolprop-state-function-input-pairs`.
+Running the code snippets above reveals that pyromat and coolprop return differing values of $u$, $h$, and $s$ for carbon dioxide. This is a consequence of using different reference states. Nevertheless, the snippets reveals that both libraries return the same differences $u_1-u_0$, $h_1-h_0$, and $s_1-s_0$ in the state function values between two states. This is important to keep in mind when using the libraries. Finally, in pyromat, all of the state function methods can be called with input state variable pairs listed in {numref}`tab-pyromat-state-variable-pairs`. The acceptable state variable input pairs to update the substance state with coolprop are listed in {numref}`tab-coolprop-state-variable-pairs`. 
+
+
+For water, the functions $u$, $h$, and $s$ are illustrated in the $v$-$T$ diagrams in {numref}`fig-vT-u-H2O`, {numref}`fig-vT-h-H2O`, and {numref}`fig-vT-s-H2O`. In the diagrams for $u$ and $h$, one may observe the isocontours of $u$ and $h$ both to be almost vertical and horizontally equidistant at sufficiently large $v$. In such domains, both functions approximately depend on the temperature only, reflecting the behaviour of the specific heats in the same region illustrated in {numref}`fig-cv-H2O` and {numref}`fig-cp-H2O`. This is a common feature in the gaseous phase, that internal energy and enthalpy are approximately functions of temperature only. In the diagram for $s$, no simple vertical or horizontal segments appear. However, in the gaseous region, the isocontours of specific entropy appear to behave in a strikingly uniform manner. This behaviour can be explained by studying the differential {numref}`eq-ds` along the specific entropy iscontours for which $ds=0$. In such case, the specific volume and temperature satisty the differential equation
+:::{math}
+\frac{d\ln v}{dT}\underset{ds=0}{=}-\frac{c_v}{vT}\left(\frac{\partial T}{\partial p}\right)_v\underset{\text{Ideal gas}}{=}-\frac{c_v}{R_sT}.
+:::
+As the isochoric specific heat for a gas is approximately a function of temperature only and a rather constant as well, the slope of the specific entropy isocontours in the log-linear scale should be negative and depend approximately only on temperature. And exactly this behaviour is seen in {numref}`fig-vT-s-H2O` in the gas region. 
+
+:::{figure} ./figs/fig-vT-u-H2O.svg
+:label: fig-vT-u-H2O
+:align: center
+:width: 100%
+The isocontours of $u$ in a $v$-$T$ diagram for water.
+:::
+
+:::{figure} ./figs/fig-vT-h-H2O.svg
+:label: fig-vT-h-H2O
+:align: center
+:width: 100%
+The isocontours of $h$ in a $v$-$T$ diagram for water.
+:::
+
+:::{figure} ./figs/fig-vT-s-H2O.svg
+:label: fig-vT-s-H2O
+:align: center
+:width: 100%
+The isocontours of $s$ in a $v$-$T$ diagram for water.
+:::
+
+In engineering applications, the values of the state functions for states close to the saturation curve are often of particular interest, especially so in the analysis of power plants and refrigeration systems. Within the two-phase region, the values of the state functions obey a similar linear relation with respect to the vapor quality $x$ as the specific volume
+:::{math}
+:label: eq-u-h-s-two-phase
+\begin{aligned}
+u&=(1-x)u_\text{liq}+x\,u_\text{vap},\\
+h&=(1-x)h_\text{liq}+x\,h_\text{vap},\\
+s&=(1-x)s_\text{liq}+x\,s_\text{vap}.
+\end{aligned}
+:::
+Here $u_\text{liq}$, $h_\text{liq}$, and $s_\text{liq}$ are the values on the saturated liquid curve at given saturation temperature $T_\text{sat}$ while $u_\text{vap}$, $h_\text{vap}$, and $s_\text{vap}$ are the values on the saturated vapor curve at the same temperature. In {numref}`sec-energy-balance-between-equilibrium-states`, the heat added per unit mass to change the fluid state from one equilibrium state to another against constant external pressure was seen to equal the change in the specific enthalpy between the equilibrium states, namely $(q)_p=(\Delta h)_p$. In {numref}`sec-cp-cv` the flat region representing phase change in the corresponding experimental data shown in {numref}`fig-heat-delta-T-isobaric` was referred to as latent heat. The latent heat therefore corresponds to the enthalpy change from the saturated liquid to saturated vapor state
+:::{math}
+:label: eq-latent-heat
+l=h_\text{vap}-h_\text{liq}.
+:::
+In the analysis of turbines and compressors, the values of specific enthalpy and entropy close to the saturated vapor curve are essential. In the analysis of heat exchangers, the latent heat that requires values of specific enthalpy on both the saturated liquid and vapor curves is often needed. For visual analysis, the isocontours of $h$ and $s$ in the $v$-$T$ diagrams {numref}`fig-vT-h-H2O` and {numref}`fig-vT-s-H2O` are unfortunately quite packed and difficult to read close to the saturation curve, making also the visual estimation of the latent heat impractical. To circumvent this issue, the specific enthalpy and entropy are often used as axis for the diagrams, and isocontours of temperature or pressure are drawn instead. Such $p$-$h$ and $T$-$s$ diagrams for water are shown in {numref}`fig-ph-T-x-H2O` and {numref}`fig-Ts-p-H2O`, respectively. Using the $p$-$h$ diagram, estimation of the latent heat for phase change is illstrated in {numref}`example-latent-heat`.
+
+:::{figure} ./figs/fig-ph-T-x-H2O.svg
+:label: fig-ph-T-x-H2O
+:align: center
+:width: 100%
+The $p$-$h$ diagram for water.
+:::
+
+:::{figure} ./figs/fig-Ts-p-H2O.svg
+:label: fig-Ts-p-H2O
+:align: center
+:width: 100%
+The $T$-$s$ diagram for water.
+:::
+
+(example-latent-heat)=
+::::{proof:example}
+Add here an example of how to calculate the latent heat using both the $p$-$h$ diagram and data libraries.
+::::
+
+In the applications one occasionally also needs to capability to use the state functions $u$, $h$, or $s$ as input variables to evaluate state variables. For example, in the analysis of turbines and compressors, one typically has to evaluate temperature enthalpy from pressure and entropy and temperature from pressure and enthalpy. Both pyromat and coolprop support such evaluations to a degree. The acceptable input pairs are listed in {numref}`tab-pyromat-state-function-input-pairs` and {numref}`tab-coolprop-state-function-input-pairs` and their use is illustrated in {numref}`example-state-variables-from-state-functions`.
 
 :::{table} Acceptable pyromat input parameter pairs that include the state functions $u$, $h$, and $s$.
 :label: tab-pyromat-state-function-input-pairs
@@ -475,54 +540,8 @@ The acceptable state variable input pairs to update the substance state with coo
 
 (example-state-variables-from-state-functions)=
 ::::{proof:example}
-Add here an example of how does one use enthalpy and pressure to calculate temperature.
+Add here an example of how one calculates enthalpy from pressure and entropy and temperature from pressure and enthalpy.
 ::::
-
-For water, the functions $u$, $h$, and $s$ are illustrated in the $v$-$T$ diagrams in {numref}`fig-vT-u-H2O`, {numref}`fig-vT-h-H2O`, and {numref}`fig-vT-s-H2O`. In the diagrams for $u$ and $h$, one may observe the isocontours of $u$ and $h$ both to be almost vertical and horizontally equidistant at sufficiently large $v$. In such domains, both functions approximately depend on the temperature only, reflecting the behaviour of the specific heats in the same region illustrated in {numref}`fig-cv-H2O` and {numref}`fig-cp-H2O`. This is a common feature in the gaseous phase, that internal energy and enthalpy are approximately functions of temperature only. In the diagram for $s$, no simple vertical or horizontal segments appear. However, in the gaseous region, the isocontours of specific entropy appear to behave in a strikingly uniform manner. This behaviour can be explained by studying the differential {numref}`eq-ds` along the specific entropy iscontours for which $ds=0$. In such case, the specific volume and temperature satisty the differential equation
-:::{math}
-\frac{d\ln v}{dT}\underset{ds=0}{=}-\frac{c_v}{vT}\left(\frac{\partial T}{\partial p}\right)_v\underset{\text{Ideal gas}}{=}-\frac{c_v}{R_sT}.
-:::
-As the isochoric specific heat for a gas is approximately a function of temperature only and a rather constant as well, the slope of the specific entropy isocontours in the log-linear scale should be negative and depend approximately only on temperature. And exactly this behaviour is seen in {numref}`fig-vT-s-H2O` in the gas region. 
-
-:::{figure} ./figs/fig-vT-u-H2O.svg
-:label: fig-vT-u-H2O
-:align: center
-:width: 100%
-The isocontours of $u$ in a $v$-$T$ diagram for water.
-:::
-
-:::{figure} ./figs/fig-vT-h-H2O.svg
-:label: fig-vT-h-H2O
-:align: center
-:width: 100%
-The isocontours of $h$ in a $v$-$T$ diagram for water.
-:::
-
-:::{figure} ./figs/fig-vT-s-H2O.svg
-:label: fig-vT-s-H2O
-:align: center
-:width: 100%
-The isocontours of $s$ in a $v$-$T$ diagram for water.
-:::
-
-In engineering applications, the values of specific enthalpy and entropy for states close to the saturation curve are often of particular interest, especially so in analysis of power plants and refrigeration systems. In the analysis of turbines and compressors, the values close to the saturated vapor curve are essential. Unfortunately, the isocontours of $h$ and $s$ in the $v$-$T$ diagrams {numref}`fig-vT-h-H2O` and {numref}`fig-vT-s-H2O` are quite packed and difficult to read close to the saturation curve. To circumvent this visualization issue, the specific enthalpy and entropy are often used as axis for the diagrams, and isocontours of temperature or pressure are drawn instead. Such $p$-$h$ and $T$-$s$ diagrams for water are shown in {numref}`fig-ph-T-x-H2O` and {numref}`fig-Ts-p-H2O`, respectively.
-
-:::{figure} ./figs/fig-ph-T-x-H2O.svg
-:label: fig-ph-T-x-H2O
-:align: center
-:width: 100%
-The $p$-$h$ diagram for water.
-:::
-
-:::{figure} ./figs/fig-Ts-p-H2O.svg
-:label: fig-Ts-p-H2O
-:align: center
-:width: 100%
-The $T$-$s$ diagram for water.
-:::
-
-(sec-clapeyron-equation)=
-## <span class="intermediate"></span> Clapeyron equation for the saturation curve
 
 (sec-f-g)=
 ## <span class="intermediate"></span> Thermodynamic potentials and calculation of properties
@@ -752,6 +771,59 @@ and with {numref}`eq-beta_p-kappa_T-from-g`, the isobaric thermal expansion coef
 | $\beta_p$ | $-\frac{\frac{\partial^2f}{\partial T\partial v}}{v\left(\frac{\partial^2f}{\partial v^2}\right)_T}$ | $\frac{\frac{\partial^2g}{\partial T\partial p}}{\left(\frac{\partial g}{\partial p}\right)_T}$ |
 | $\kappa_T$ | $\frac{1}{v\left(\frac{\partial^2f}{\partial v^2}\right)_T}$ | $-\frac{\left(\frac{\partial^2g}{\partial p^2}\right)_T}{\left(\frac{\partial g}{\partial p}\right)_T}$ |
 :::
+
+(sec-clapeyron-equation)=
+## <span class="intermediate"></span> Clapeyron equation and the saturation curve
+The data libraries based on the specific Helmholtz or Gibbs free energy functions $f$ and $g$ are typically fitted to experimental data with a large but finite number of parameters. This naturally sets limitations to how accurate the representations can be. Furthermore, the type of the fits used matters. For example, a two-dimensional piece-wise cubic spline representation can provide continuous first and second derivatives but thermodynamic data accross the fluid region contains also abrupt changes. If a fit is made to construct the Helmholtz function $f$, the derivative of it with respect to specific volume correspond to the negative of pressure and has to capture the change of behaviour at the saturation curve. Most importantly, the predicted saturation curve has to lie at the correct position in the $v$-$T$ diagram. Fortunately, it is possible to connect the saturation curve behaviour to the heating experiments from which the values of the specific heats and the latent heat are determined.
+
+To find an equation for the saturation curve in terms of experimentally measurable quantities, define first the parametrized curve
+:::{math}
+C(x)=(T,v(x;T)),\qquad x\in[0,1],
+:::
+where the specific volume parametrization is defined
+:::{math}
+v(x;T)=(1-x)v_\text{liq}(T)+x\,v_\text{vap}(T),
+:::
+and represts a phase change from the saturated liquid to saturated vapor at a specified constant temperature. Along this curve, the state functions satisty
+:::{math}
+\begin{aligned}
+u(x;T)&=(1-x)u_\text{liq}(T)+x\,u_\text{vap}(T),\\
+h(x;T)&=(1-x)h_\text{liq}(T)+x\,h_\text{vap}(T),\\
+s(x;T)&=(1-x)s_\text{liq}(T)+x\,s_\text{vap}(T),
+\end{aligned}
+:::
+while pressure is independent of the vapor quality and only function of the temperature
+:::{math}
+p(x;T)=p_\text{sat}(T).
+:::
+Integrating the fundamental relation $dh=Tds+vdp$ along the curve $C$ results in
+:::{math}
+\begin{aligned}
+&\int_{C}dh=\int_{C}(Tds+vdp)\\
+&\implies \int_0^1 \frac{dh}{dx}dx=\int_0^1\left(T\frac{ds}{dx}+v\underbrace{\frac{dp}{dx}}_{=0}\right)dx\\
+&\implies h_\text{vap}-h_\text{liq}=T(s_\text{vap}-s_\text{liq})
+\end{aligned}
+:::
+Integrating the differential {numref}`eq-ds` of specific entropy along the same curve $C$ results in
+:::{math}
+\begin{aligned}
+&\int_Cds=\int_C\left(\frac{c_v}{T}dT+\left(\frac{\partial p}{\partial T}\right)_cdv\right)\\
+&\implies \int_0^1\frac{ds}{dx}dx=\int_0^1\left(\frac{c_v}{T}\underbrace{\frac{dT}{dx}}_{=0}+\frac{dp_\text{sat}}{dT}\frac{dv}{dx}\right)dx\\
+&\implies s_\text{vap}-s_\text{liq}=\frac{dp_\text{sat}}{dT}(v_\text{vap}-v_\text{liq})
+\end{aligned}
+:::
+Combining the two expressions results in the famous Clapeyron equation
+:::{math}
+:label: eq-clapeyron
+\frac{dp_\text{sat}(T)}{dT}=\frac{s_\text{vap}(T)-s_\text{liq}(T)}{v_\text{vap}(T)-v_\text{liq}(T)}=\frac{h_\text{vap}(T)-h_\text{liq}(T)}{T(v_\text{vap}(T)-v_\text{liq}(T))},
+:::
+where the experimentally measurable latent heat $l=h_\text{vap}-h_\text{liq}$ and volume change $v_\text{vap}-v_\text{liq}$ during vaporization determine the slope of the saturation curve. Whatever the method used to construct the Helmholtz of the Gibbs function, the values calculated from the model need to respect this empirically verifiable equation.
+
+::::{proof:example}
+Add here an example that investigates how well pyromat and coolprop satisfy the Clapeyron equation
+::::
+
+
 
 ## <span class="intermediate"></span> Construction of an ideal gas model from NASA polynomials
 
