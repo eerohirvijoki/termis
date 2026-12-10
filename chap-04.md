@@ -774,27 +774,43 @@ and with {numref}`eq-beta_p-kappa_T-from-g`, the isobaric thermal expansion coef
 
 (sec-clapeyron-equation)=
 ## <span class="intermediate"></span> Clapeyron equation and the saturation curve
-The data libraries based on the specific Helmholtz or Gibbs free energy functions $f$ and $g$ are typically fitted to experimental data with a large but finite number of parameters. This naturally sets limitations to how accurate the representations can be. Furthermore, the type of the fits used matters. For example, a two-dimensional piece-wise cubic spline representation can provide continuous first and second derivatives but thermodynamic data accross the fluid region contains also abrupt changes. If a fit is made to construct the Helmholtz function $f$, the derivative of it with respect to specific volume correspond to the negative of pressure and has to capture the change of behaviour at the saturation curve. Most importantly, the predicted saturation curve has to lie at the correct position in the $v$-$T$ diagram. Fortunately, it is possible to connect the saturation curve behaviour to the heating experiments from which the values of the specific heats and the latent heat are determined.
+The data libraries that evaluate thermodynamic properties by differentiating the thermodynamic potentials use mathematical models that are fitted to experimental data with a large but a finite number of parameters. If constructed carelessly, such models can have limitations in their accuracy, particularly in regions where thermodynamic properties exhibit abrupt changes, such as along the saturation curve.
 
-To find an equation for the saturation curve in terms of experimentally measurable quantities, define first the parametrized curve
+For a fixed temperature $T$ below the critical temperature $T_\text{crit}$ but above that of the triple line temperature $T_\text{trp}$, the specific volume and the state functions within the two-phase region are expressible in terms of the vapor quality
+:::{math}
+\begin{aligned}
+v(x;T)&=(1-x)\,v_\text{liq}(T)+x\,v_\text{vap}(T),\\
+u(x;T)&=(1-x)\,u_\text{liq}(T)+x\,u_\text{vap}(T),\\
+h(x;T)&=(1-x)\,h_\text{liq}(T)+x\,h_\text{vap}(T),\\
+s(x;T)&=(1-x)\,s_\text{liq}(T)+x\,s_\text{vap}(T),
+\end{aligned}
+:::
+Consequently, also the 
+
+Helmholtz free energy is linear in specific volume throughout the two-phase region, resulting ina pressure independent of the specific volume and equal to the saturation pressure. 
+
+
+Consequently, at the saturation curve, the second derivative of the Helmhotz function has to be discontinuous to accommodate the pressure to become volume dependent again. A globally smooth representation for the Helmholtz function therefore have difficulty reproducing the saturation boundary accurately.
+
+The location and behaviour of the saturation curve can, however, be related to experimentally measurable quantities. To see this, define first the parametrized curve
 :::{math}
 C(x)=(T,v(x;T)),\qquad x\in[0,1],
 :::
 where the specific volume parametrization is defined
 :::{math}
-v(x;T)=(1-x)v_\text{liq}(T)+x\,v_\text{vap}(T),
 :::
-and represts a phase change from the saturated liquid to saturated vapor at a specified constant temperature. Along this curve, the state functions satisty
+and maps the vapor quality to specific volume between the saturated liquid and saturate vapor states at constant temperature $T$. Along this curve, the state functions satisty
+This implies that the Helmholtz function along the curve is given by
+:::{math}
+f(x;T)=(1-x)(u_\text{liq}-Ts_\text{liq})+x\,(u_\text{vap}-Ts_\text{vap})
+:::
+and the pressure is a function of temperature only and corresponds to the saturation temperature
 :::{math}
 \begin{aligned}
-u(x;T)&=(1-x)u_\text{liq}(T)+x\,u_\text{vap}(T),\\
-h(x;T)&=(1-x)h_\text{liq}(T)+x\,h_\text{vap}(T),\\
-s(x;T)&=(1-x)s_\text{liq}(T)+x\,s_\text{vap}(T),
+p(x;T)&=-\left(\frac{\partial f}{\partial v}\right)_T=-\left(\frac{\partial f}{\partial x}\right)_T\frac{dx}{dv}\\
+&=-\frac{u_\text{vap}-u_\text{liq}-T(s_\text{vap}-s_\text{liq})}{v_\text{vap}-v_\text{liq}}\\
+&=p_\text{sat}(T)
 \end{aligned}
-:::
-while pressure is independent of the vapor quality and only function of the temperature
-:::{math}
-p(x;T)=p_\text{sat}(T).
 :::
 Integrating the fundamental relation $dh=Tds+vdp$ along the curve $C$ results in
 :::{math}
@@ -807,7 +823,7 @@ Integrating the fundamental relation $dh=Tds+vdp$ along the curve $C$ results in
 Integrating the differential {numref}`eq-ds` of specific entropy along the same curve $C$ results in
 :::{math}
 \begin{aligned}
-&\int_Cds=\int_C\left(\frac{c_v}{T}dT+\left(\frac{\partial p}{\partial T}\right)_cdv\right)\\
+&\int_Cds=\int_C\left(\frac{c_v}{T}dT+\left(\frac{\partial p}{\partial T}\right)_vdv\right)\\
 &\implies \int_0^1\frac{ds}{dx}dx=\int_0^1\left(\frac{c_v}{T}\underbrace{\frac{dT}{dx}}_{=0}+\frac{dp_\text{sat}}{dT}\frac{dv}{dx}\right)dx\\
 &\implies s_\text{vap}-s_\text{liq}=\frac{dp_\text{sat}}{dT}(v_\text{vap}-v_\text{liq})
 \end{aligned}
@@ -817,10 +833,20 @@ Combining the two expressions results in the famous Clapeyron equation
 :label: eq-clapeyron
 \frac{dp_\text{sat}(T)}{dT}=\frac{s_\text{vap}(T)-s_\text{liq}(T)}{v_\text{vap}(T)-v_\text{liq}(T)}=\frac{h_\text{vap}(T)-h_\text{liq}(T)}{T(v_\text{vap}(T)-v_\text{liq}(T))},
 :::
-where the experimentally measurable latent heat $l=h_\text{vap}-h_\text{liq}$ and volume change $v_\text{vap}-v_\text{liq}$ during vaporization determine the slope of the saturation curve. Whatever the method used to construct the Helmholtz of the Gibbs function, the values calculated from the model need to respect this empirically verifiable equation.
+where the experimentally measurable latent heat $l=h_\text{vap}-h_\text{liq}$ and volume change $v_\text{vap}-v_\text{liq}$ during vaporization determine the slope of the saturation curve. The method used in the data libraries to construct the Helmholtz of the Gibbs function has to respect this empirically grounded equation.
 
 ::::{proof:example}
-Add here an example that investigates how well pyromat and coolprop satisfy the Clapeyron equation
+The following script evaluates the slope of the saturation curve from pyromat and compares it with the slope implied by the Clapeyron equation:
+```{literalinclude} python/example-clapeyron.py
+:language: python
+:start-line: 0
+:end-line: 43 
+:linenos:
+```
+The resulting figure confirms the pyromat library to agree well with the theoretical result, and the fit used by the library therefore captures the two-phase region well.
+:::{image} ./figs/example-fig-clapeyron.svg
+:width: 90%
+:::
 ::::
 
 
