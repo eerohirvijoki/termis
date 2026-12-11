@@ -772,9 +772,9 @@ and with {numref}`eq-beta_p-kappa_T-from-g`, the isobaric thermal expansion coef
 | $\kappa_T$ | $\frac{1}{v\left(\frac{\partial^2f}{\partial v^2}\right)_T}$ | $-\frac{\left(\frac{\partial^2g}{\partial p^2}\right)_T}{\left(\frac{\partial g}{\partial p}\right)_T}$ |
 :::
 
-(sec-additional-f-g-details)=
-## <span class="intermediate"></span> Additional details regarding the liquid-vapor mixture region
-The data libraries that evaluate thermodynamic properties by differentiating the thermodynamic potentials use mathematical models that are fitted to experimental data with a large but a finite number of parameters. Construction of such fits must be performed with care, particularly in regions where the thermodynamic properties exhibit abrupt changes. 
+(sec-f-g-in-two-phase-region)=
+## <span class="intermediate"></span> Thermodynamic potentials in the liquid-vapor mixture region
+The data libraries that evaluate thermodynamic properties by differentiating the thermodynamic potentials use mathematical models that are fitted to experimental data with a large but finite number of parameters. Construction of such fits must be performed with care, particularly in regions where the thermodynamic properties exhibit abrupt changes. 
 
 At a temperature $T$ below the critical temperature $T_\text{crit}$ but above the triple line temperature $T_\text{trp}$, the specific volume within the two-phase region is a linear function of the vapor quality
 :::{math}
@@ -811,7 +811,7 @@ In the two phase region, together with {numref}`eq-f_vap-f_liq`, this implies
 :::{math}
 g_\text{vap}-g_\text{liq}=f_\text{vap}-f_\text{liq}+p_\text{sat}(v_\text{vap}-v_\text{liq})=0
 :::
-Thus, at a given temperature, the specific Gibbs free energy has the same value for the saturated liquid, the saturated vapor, and every equilibrium mixture of the two phases. The two saturated states therefore correspond to the same point $(T,p_\text{sat}(T))$ in the $p$-$T$ plane. This condition is referred to as the Gibbs phase equilibrium. Since the derivative $(\partial g/\partial p)_T$ equals the specific volume $v$, and the volume experiences a finite change across the two-phase region, the derivative $(\partial g/\partial p)_T$ at the saturation curve $(p,T)=(p_\text{sat}(T),T)$ must be discontinous. Moreover, the jump in the derivative has to exactly match the difference in specific volume between the saturated liquid and vapor states
+Thus, at a given temperature, the specific Gibbs free energy has the same value for the saturated liquid, the saturated vapor, and every equilibrium mixture of the two phases. The two saturated states therefore correspond to the same point $(T,p_\text{sat}(T))$ in the $p$-$T$ plane. This condition is referred to as the Gibbs phase equilibrium. Since the derivative $(\partial g/\partial p)_T$ equals the specific volume $v$, and the volume experiences a finite change across the two-phase region, the derivative $(\partial g/\partial p)_T$ at the saturation curve $(p,T)=(p_\text{sat}(T),T)$ must be discontinuous. Moreover, the jump in the derivative has to exactly match the difference in specific volume between the saturated liquid and vapor states
 :::{math}
 \lim_{p\to p\text{sat}(T)^-}\left(\frac{\partial g}{\partial p}\right)_T-\lim_{p\to p_\text{sat}(T)^+}\left(\frac{\partial g}{\partial p}\right)_T=v_\text{vap}(T)-v_\text{liq}(T).
 :::
