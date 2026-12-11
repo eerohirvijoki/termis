@@ -474,7 +474,7 @@ h&=(1-x)h_\text{liq}+x\,h_\text{vap},\\
 s&=(1-x)s_\text{liq}+x\,s_\text{vap}.
 \end{aligned}
 :::
-Here $u_\text{liq}$, $h_\text{liq}$, and $s_\text{liq}$ are the values on the saturated liquid curve at given saturation temperature $T_\text{sat}$ while $u_\text{vap}$, $h_\text{vap}$, and $s_\text{vap}$ are the values on the saturated vapor curve at the same temperature. In {numref}`sec-energy-balance-between-equilibrium-states`, the heat added per unit mass to change the fluid state from one equilibrium state to another against constant external pressure was seen to equal the change in the specific enthalpy between the equilibrium states, namely $(q)_p=(\Delta h)_p$. In {numref}`sec-cp-cv` the flat region representing phase change in the corresponding experimental data shown in {numref}`fig-heat-delta-T-isobaric` was referred to as latent heat. The latent heat therefore corresponds to the enthalpy change from the saturated liquid to saturated vapor state
+Here $u_\text{liq}$, $h_\text{liq}$, and $s_\text{liq}$ are the values on the saturated liquid curve at given temperature $T$ while $u_\text{vap}$, $h_\text{vap}$, and $s_\text{vap}$ are the values on the saturated vapor curve at the same temperature. In {numref}`sec-energy-balance-between-equilibrium-states`, the heat added per unit mass to change the fluid state from one equilibrium state to another against constant external pressure was seen to equal the change in the specific enthalpy between the equilibrium states, namely $(q)_p=(\Delta h)_p$. In {numref}`sec-cp-cv` the flat region representing phase change in the corresponding experimental data shown in {numref}`fig-heat-delta-T-isobaric` was referred to as latent heat. The latent heat therefore corresponds to the enthalpy change from the saturated liquid to saturated vapor state
 :::{math}
 :label: eq-latent-heat
 l=h_\text{vap}-h_\text{liq}.
@@ -772,82 +772,69 @@ and with {numref}`eq-beta_p-kappa_T-from-g`, the isobaric thermal expansion coef
 | $\kappa_T$ | $\frac{1}{v\left(\frac{\partial^2f}{\partial v^2}\right)_T}$ | $-\frac{\left(\frac{\partial^2g}{\partial p^2}\right)_T}{\left(\frac{\partial g}{\partial p}\right)_T}$ |
 :::
 
-(sec-clapeyron-equation)=
-## <span class="intermediate"></span> Clapeyron equation and the saturation curve
-The data libraries that evaluate thermodynamic properties by differentiating the thermodynamic potentials use mathematical models that are fitted to experimental data with a large but a finite number of parameters. If constructed carelessly, such models can have limitations in their accuracy, particularly in regions where thermodynamic properties exhibit abrupt changes, such as along the saturation curve.
+(sec-additional-f-g-details)=
+## <span class="intermediate"></span> Additional details regarding the liquid-vapor mixture region
+The data libraries that evaluate thermodynamic properties by differentiating the thermodynamic potentials use mathematical models that are fitted to experimental data with a large but a finite number of parameters. Construction of such fits must be performed with care, particularly in regions where the thermodynamic properties exhibit abrupt changes. 
 
-For a fixed temperature $T$ below the critical temperature $T_\text{crit}$ but above that of the triple line temperature $T_\text{trp}$, the specific volume and the state functions within the two-phase region are expressible in terms of the vapor quality
+At a temperature $T$ below the critical temperature $T_\text{crit}$ but above the triple line temperature $T_\text{trp}$, the specific volume within the two-phase region is a linear function of the vapor quality
 :::{math}
-\begin{aligned}
-v(x;T)&=(1-x)\,v_\text{liq}(T)+x\,v_\text{vap}(T),\\
-u(x;T)&=(1-x)\,u_\text{liq}(T)+x\,u_\text{vap}(T),\\
-h(x;T)&=(1-x)\,h_\text{liq}(T)+x\,h_\text{vap}(T),\\
-s(x;T)&=(1-x)\,s_\text{liq}(T)+x\,s_\text{vap}(T),
-\end{aligned}
+v(x,T)=(1-x)\,v_\text{liq}(T)+x\,v_\text{vap}(T), \qquad x\in[0,1].
 :::
-Consequently, also the 
+In the same region, pressure is independent of the volume (and of the vapor quality) and a function of temperature alone, corresponding to the saturation pressure
+:::{math}
+p(x,T)=p_\text{sat}(T), \qquad x\in[0,1].
+:::
+Along an isothermal curve parametrized by vapor quality
+:::{math}
+C(x)=(T,v(x,T)),\qquad x\in[0,1],
+:::
+that passes through the two-phase region from a saturated liquid state to a saturated vapor state at constant temperature $T$, the Helmholtz free energy differential {numref}`eq-df-dg` reduces to
+:::{math}
+df|_C=(-sdT-pdv)|_C=-p_\text{sat}\left(\frac{\partial v}{\partial x}\right)_Tdx=-p_\text{sat}(v_\text{vap}-v_\text{liq})dx.
+:::
+This implies that, in the two-phase domain, the Helmholtz function $f$ is linear in the vapor quality and satisfies
+:::{math}
+f(x,T)=(1-x)\,f_\text{liq}(T)+x\,f_\text{vap}(T), \qquad x\in[0,1],
+:::
+where the difference in $f$ from saturated liquid $f_\text{liq}$ to the saturated vapor state $f_\text{vap}$ is related to the saturation pressure and the change in the specific volume
+:::{math}
+:label: eq-f_vap-f_liq
+f_\text{vap}-f_\text{liq}=-p_\text{sat}(v_\text{vap}-v_\text{liq}).
+:::
+Any numerical construction for the function $f$ must strictly obey this observation. 
 
-Helmholtz free energy is linear in specific volume throughout the two-phase region, resulting ina pressure independent of the specific volume and equal to the saturation pressure. 
+Furthermore according to the definitions {numref}`eq-f-g`, the difference between $g$ and $f$ satisfies
+:::{math}
+g-f=h-Ts-(u-Ts)=h-u=pv
+:::
+In the two phase region, together with {numref}`eq-f_vap-f_liq`, this implies
+:::{math}
+g_\text{vap}-g_\text{liq}=f_\text{vap}-f_\text{liq}+p_\text{sat}(v_\text{vap}-v_\text{liq})=0
+:::
+Thus, at a given temperature, the specific Gibbs free energy has the same value for the saturated liquid, the saturated vapor, and every equilibrium mixture of the two phases. The two saturated states therefore correspond to the same point $(T,p_\text{sat}(T))$ in the $p$-$T$ plane. This condition is referred to as the Gibbs phase equilibrium. Since the derivative $(\partial g/\partial p)_T$ equals the specific volume $v$, and the volume experiences a finite change across the two-phase region, the derivative $(\partial g/\partial p)_T$ at the saturation curve $(p,T)=(p_\text{sat}(T),T)$ must be discontinous. Moreover, the jump in the derivative has to exactly match the difference in specific volume between the saturated liquid and vapor states
+:::{math}
+\lim_{p\to p\text{sat}(T)^-}\left(\frac{\partial g}{\partial p}\right)_T-\lim_{p\to p_\text{sat}(T)^+}\left(\frac{\partial g}{\partial p}\right)_T=v_\text{vap}(T)-v_\text{liq}(T).
+:::
+Any numerical construction for the function $g$ must strictly obey this observation.
 
-
-Consequently, at the saturation curve, the second derivative of the Helmhotz function has to be discontinuous to accommodate the pressure to become volume dependent again. A globally smooth representation for the Helmholtz function therefore have difficulty reproducing the saturation boundary accurately.
-
-The location and behaviour of the saturation curve can, however, be related to experimentally measurable quantities. To see this, define first the parametrized curve
+Finally, assume that a substance is modeled with a given equation of state $p=p_\text{eos}(T,v)$ such as the Van der Waals, the Dieterici, or the Redlich-Kwong equations encountered in {numref}`sec-simple-equations-of-state`.  Along a general isothermal curve
 :::{math}
-C(x)=(T,v(x;T)),\qquad x\in[0,1],
+C(v)=(v,T), \qquad v\in[v_0,v_1], 
 :::
-where the specific volume parametrization is defined
+the change in the corresponding $f_\text{eos}$ becomes
 :::{math}
+f_\text{eos}(v_1,T)-f_\text{eos}(v_0,T)=\int_Cdf=-\int_{v_0}^{v_1}p_\text{eos}(T,v)dv
 :::
-and maps the vapor quality to specific volume between the saturated liquid and saturate vapor states at constant temperature $T$. Along this curve, the state functions satisty
-This implies that the Helmholtz function along the curve is given by
+If the states $(v_0,T)=(v_\text{liq}(T),T)$ and $(v_1,T)=(v_\text{vap}(T),T)$ are to represent saturated liquid and saturated vapor respectively, then
 :::{math}
-f(x;T)=(1-x)(u_\text{liq}-Ts_\text{liq})+x\,(u_\text{vap}-Ts_\text{vap})
+\int_{v_\text{liq}(T)}^{v_\text{vap}(T)}p_\text{eos}(T,v)dv=f_\text{liq}(T)-f_\text{vap}(T)=p_\text{sat}(T)(v_\text{vap}(T)-v_\text{liq}(T)).
 :::
-and the pressure is a function of temperature only and corresponds to the saturation temperature
-:::{math}
-\begin{aligned}
-p(x;T)&=-\left(\frac{\partial f}{\partial v}\right)_T=-\left(\frac{\partial f}{\partial x}\right)_T\frac{dx}{dv}\\
-&=-\frac{u_\text{vap}-u_\text{liq}-T(s_\text{vap}-s_\text{liq})}{v_\text{vap}-v_\text{liq}}\\
-&=p_\text{sat}(T)
-\end{aligned}
-:::
-Integrating the fundamental relation $dh=Tds+vdp$ along the curve $C$ results in
-:::{math}
-\begin{aligned}
-&\int_{C}dh=\int_{C}(Tds+vdp)\\
-&\implies \int_0^1 \frac{dh}{dx}dx=\int_0^1\left(T\frac{ds}{dx}+v\underbrace{\frac{dp}{dx}}_{=0}\right)dx\\
-&\implies h_\text{vap}-h_\text{liq}=T(s_\text{vap}-s_\text{liq})
-\end{aligned}
-:::
-Integrating the differential {numref}`eq-ds` of specific entropy along the same curve $C$ results in
-:::{math}
-\begin{aligned}
-&\int_Cds=\int_C\left(\frac{c_v}{T}dT+\left(\frac{\partial p}{\partial T}\right)_vdv\right)\\
-&\implies \int_0^1\frac{ds}{dx}dx=\int_0^1\left(\frac{c_v}{T}\underbrace{\frac{dT}{dx}}_{=0}+\frac{dp_\text{sat}}{dT}\frac{dv}{dx}\right)dx\\
-&\implies s_\text{vap}-s_\text{liq}=\frac{dp_\text{sat}}{dT}(v_\text{vap}-v_\text{liq})
-\end{aligned}
-:::
-Combining the two expressions results in the famous Clapeyron equation
-:::{math}
-:label: eq-clapeyron
-\frac{dp_\text{sat}(T)}{dT}=\frac{s_\text{vap}(T)-s_\text{liq}(T)}{v_\text{vap}(T)-v_\text{liq}(T)}=\frac{h_\text{vap}(T)-h_\text{liq}(T)}{T(v_\text{vap}(T)-v_\text{liq}(T))},
-:::
-where the experimentally measurable latent heat $l=h_\text{vap}-h_\text{liq}$ and volume change $v_\text{vap}-v_\text{liq}$ during vaporization determine the slope of the saturation curve. The method used in the data libraries to construct the Helmholtz of the Gibbs function has to respect this empirically grounded equation.
+This is precisely the Maxwell equal-area construction {numref}`eq-maxwell-construction` encountered in {numref}`sec-maxwell-construction`: the areas between the pressure curve predicted by the equation of state and the horizontal saturation-pressure line must cancel. 
 
 ::::{proof:example}
-The following script evaluates the slope of the saturation curve from pyromat and compares it with the slope implied by the Clapeyron equation:
-```{literalinclude} python/example-clapeyron.py
-:language: python
-:start-line: 0
-:end-line: 43 
-:linenos:
-```
-The resulting figure confirms the pyromat library to agree well with the theoretical result, and the fit used by the library therefore captures the two-phase region well.
-:::{image} ./figs/example-fig-clapeyron.svg
-:width: 90%
-:::
+Illustrate here $f$ in a $v$-$T$ plane and $g$ in a $p$-$T$ plane, to show the slanted area and the change in direction of the isocontours of $g$ on the saturation curve.
 ::::
+
 
 
 
