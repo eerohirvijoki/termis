@@ -832,7 +832,16 @@ If the states $(v_0,T)=(v_\text{liq}(T),T)$ and $(v_1,T)=(v_\text{vap}(T),T)$ ar
 This is precisely the Maxwell equal-area construction {numref}`eq-maxwell-construction` encountered in {numref}`sec-maxwell-construction`: the areas between the pressure curve predicted by the equation of state and the horizontal saturation-pressure line must cancel. 
 
 ::::{proof:example}
-Illustrate here $f$ in a $v$-$T$ plane and $g$ in a $p$-$T$ plane, to show the slanted area and the change in direction of the isocontours of $g$ on the saturation curve.
+The diagram below represents a portion of the $f$-$v$ diagram for water. 
+:::{image} ./figs/example-fig-fv-T-H2O.svg
+:align: center
+:width: 90%
+:::
+Since $f$ is linear in vapor quality and hence in specific volume within the two-phase region, the saturation pressure correponds to the negative of the slope of the temperature isocontours. According to the figure, at $T=300^\circ\text{C}$, the change in $v$ from red saturated liquid curve to the green saturated vapor curve is $\Delta v=20.26\,\ell/\text{kg}$ while the change in $f$ is $\Delta f=-174.0\,\text{kJ}/\text{kg}$. The saturation pressure at the corresponding temperature should then be
+:::{math}
+:enumerated: false
+p_\text{sat}(300^\circ\text{C})=-\frac{\Delta f}{\Delta v}=\frac{174.0\,\text{kJ}/\text{kg}}{20.26\,\ell/\text{kg}}=85.88\,\text{bar}
+:::
 ::::
 
 
