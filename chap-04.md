@@ -871,7 +871,7 @@ Both values are correct for water at $T=350^\circ\text{C}$.
 
 (sec-temperature-equation)=
 ## <span class="elementary"></span> Fluid temperature equation
-Given that the function for the specific internal energy $u(T,\rho)$ is single valued, it can be inverted. Consequently, both temperature $T(u,\rho)$ and pressure $p=p(\rho,T(u,\rho))$, that are needed to evaluate the stress $\bm{\sigma}$ and heat flux $\bm{q}$ in the fluid equations, can now be computed as functions of density and specific internal energy. This implies that the fluid equations {numref}`eq-fluid-equations` describing the evolution of the fields $(\rho, \bm{v}, u)$ now form a well-defined, closed set of partial differential equations, and no longer contain more fields than there are equations for. Inverting the relation $u(T,\rho)$, however, is not the only way to achieve a closure of the fluid equations. The partial differential equation for the specific internal energy can be directly substituted with a partial differential equation for temperature, avoiding the use of internal energy alltogether.
+Given that the function for the specific internal energy $u(T,\rho)$ and it's temperature derivative $(\partial u/\partial T)_\rho=c_v>0$ is everywhere positive, it can be inverted for temperature. Consequently, both temperature $T(u,\rho)$ and pressure $p=p(\rho,T(u,\rho))$, that are needed to evaluate the stress $\bm{\sigma}$ and heat flux $\bm{q}$ in the fluid equations, can now be computed as functions of density and specific internal energy. This implies that the fluid equations {numref}`eq-fluid-equations` describing the evolution of the fields $(\rho, \bm{v}, u)$ now form a well-defined, closed set of partial differential equations, and no longer contain more fields than there are equations for. Inverting the relation $u(T,\rho)$, however, is not the only way to achieve a closure of the fluid equations. The partial differential equation for the specific internal energy can be directly substituted with a partial differential equation for temperature, avoiding the use of internal energy alltogether.
 
 To see this, use $v=1/\rho$ and consequently $dv=-\rho^{-2}d\rho$ to express the differential {numref}`eq-du-and-dh` for the specific internal energy in the form
 :::{math}
@@ -888,10 +888,10 @@ Using the chain rule of differentiation, the material derivative of the specific
 &=c_v\frac{DT}{Dt}+\left[p-T\left(\frac{\partial p}{\partial T}\right)_\rho\right]\frac{1}{\rho^2}\frac{D\rho}{Dt}
 \end{aligned}
 :::
-Multiplying with $\rho$, substituting the fluid equations for specific internal energy and density {numref}`eq-fluid-equations`, and rearranging for $DT/Dt$, a local partial differential equation equation for temperature is obtained
+Multiplying with $\rho$, substituting the fluid equations for specific internal energy and density {numref}`eq-fluid-equations`, and rearranging for $DT/Dt$, a local partial differential equation for temperature is obtained
 :::{math}
 :label: eq-fluid-T
-\rho c_v\frac{DT}{Dt}=-\nabla\cdot\bm{q}+q_V+\bm{\sigma}:\nabla\bm{v}-T\left[\left(\frac{\partial p}{\partial T}\right)_\rho-p\right]\nabla\cdot\bm{v}.
+\rho c_v\frac{DT}{Dt}=-\nabla\cdot\bm{q}+q_V+\bm{\sigma}:\nabla\bm{v}-\left[T\left(\frac{\partial p}{\partial T}\right)_\rho-p\right]\nabla\cdot\bm{v}.
 :::
 According to the constitutive relation {numref}`eq-constitutive-relations` and the tensor calculus rules, the double contraction of the stress tensor with the velocity gradient tensor becomes
 :::{math}
@@ -953,7 +953,7 @@ Using the identity {numref}`eq-rho-identity` with $\bm{f}=s$, integrating the ab
 &\quad + \underbrace{\int_{V(t)}\left(\frac{\lambda|\nabla T|^2}{T^2}+\frac{\bm{\tau}:\nabla\bm{v}}{T}\right)dV}_{\substack{\text{Contributions from temperature}\\\text{and velocity field non-uniformities.}\\\text{Both terms always non-negative}\,\geq 0}}
 \end{aligned}
 :::
-From the expression above, one observes that the entropy contained within a material volume may increase or decrease due to heat transfer either from caused by heat flux ($\bm{q}$) into or out from the volume or by local volumetric absorption or yield ($q_V$). However, spatially varying temperature and velocity fields ($\nabla T\neq \bm{0}$ and $\nabla\bm{v}\neq \bm{0}$) within the volume can only contribute by increasing the entropy, never decreasing it. Finally, if there is no heat transfer at all ($\bm{q}=\bm{0}$ and $q_V=0$), the entropy of a material volume keeps increasing until the temperature and velocity fields potentially become spatially homogenous and the volume achieves an equilibrium state. 
+From the expression above, one observes that the entropy contained within a material volume may increase or decrease due to heat transfer either from caused by heat flux ($\bm{q}\cdot\bm{\hat{n}}|_{\partial V}$) into or out from the volume or by local volumetric absorption or yield ($q_V$). However, spatially varying temperature $(\nabla T\neq\bm{0}$) and deformation inducing velocity fields ($\bm{D}\neq \bm{0}$ and $\nabla\bm{v}\neq \bm{0}$) within the volume can only contribute by increasing the entropy, never decreasing it. Finally, if there is no heat transfer into the volume at all ($\bm{q}\cdot\bm{\hat{n}}|_{\partial V}=0$ and $q_V=0$), the entropy of a material volume keeps increasing until the temperature and velocity fields potentially become spatially homogenous and the volume achieves an equilibrium state. 
 
 This observation is known as the second law of thermodynamics. In engineering devices such as turbines, compressors and pumps, heat transfer through the device casing can often be assumed small. In such cases, the entropy of a material volume passing through the device can in practice never decrease. This condition restricts the state change of the fluid through the device and sets an upper limit for the achievable power from turbines and a minimum required power for a compressor or a pump to operate under hypthetical ideal conditions. This information is critical for power plant and refrigeration design and its implications will be discussed further when addressing the applications.
 
