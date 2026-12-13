@@ -835,7 +835,7 @@ This is precisely the Maxwell equal-area construction {numref}`eq-maxwell-constr
 The diagram below represents a portion of the $f$-$v$ diagram for water. 
 :::{image} ./figs/example-fig-fv-T-H2O.svg
 :align: center
-:width: 90%
+:width: 100%
 :::
 Since $f$ is linear in vapor quality and hence in specific volume within the two-phase region, the saturation pressure correponds to the negative of the slope of the temperature isocontours. According to the figure, at $T=300^\circ\text{C}$, the change in $v$ from red saturated liquid curve to the green saturated vapor curve is $\Delta v=20.26\,\ell/\text{kg}$ while the change in $f$ is $\Delta f=-174.0\,\text{kJ}/\text{kg}$. The saturation pressure at the corresponding temperature should then be
 :::{math}
@@ -843,6 +843,26 @@ Since $f$ is linear in vapor quality and hence in specific volume within the two
 p_\text{sat}(300^\circ\text{C})=-\frac{\Delta f}{\Delta v}=\frac{174.0\,\text{kJ}/\text{kg}}{20.26\,\ell/\text{kg}}=85.88\,\text{bar}
 :::
 ::::
+
+::::{proof:example}
+The diagram below represents a portion of the $g$-$p$ diagram for water. 
+:::{image} ./figs/example-fig-gp-T-H2O.svg
+:align: center
+:width: 100%
+:::
+Since $(\partial g/\partial p)_T$ is discontinuous on the saturation curve $(p_\text{sat}(T),T)$ the left- and right-side slopes of a temperature isocontour in a $g$-$p$ diagram correspond to the vapor and liquid specific volumes. According to the figure, at $T=350^\circ\text{C}$, the left-side slope suggests a specific vapor volume of
+:::{math}
+:enumerated: false
+v_\text{vap}=\lim_{p\to p_\text{sat}^-}\left(\frac{\partial g}{\partial p}\right)_T=\frac{\Delta g}{\Delta p}=\frac{66\,\text{kJ}/\text{kg}}{75\,\text{bar}}=0.0088\,\text{m}^3/\text{kg}.
+:::
+The right-side slope suggests a specific liquid volume of 
+:::{math}
+:enumerated: false
+v_\text{liq}=\lim_{p\to p_\text{sat}^+}\left(\frac{\partial g}{\partial p}\right)_T=\frac{\Delta g}{\Delta p}=\frac{21.8\,\text{kJ}/\text{kg}}{125\,\text{bar}}=0.00174\,\text{m}^3/\text{kg}.
+:::
+Both values are correct for water at $T=350^\circ\text{C}$.
+::::
+
 
 
 
