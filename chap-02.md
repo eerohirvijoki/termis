@@ -206,7 +206,8 @@ Across the boundaries between single- and two-phase regions, the derivatives of 
 
 The arguably simplest equation of state, found experimentally and applicable for dilute gases, is referred to as the ideal gas equation 
 :::{math}
-    pv=R_sT.
+:label: eq-ideal-gas-eos
+pv=R_sT.
 :::
 The constant $R_s=R/M$ is gas specific, with $R=8.3145\,\text{J}\,\text{mol}^{-1}\,\text{K}^{-1}$ the universal gas constant and $M$ the molar mass of the gas. The mathematical form of the equation implies that the ideal gas isotherms in a $p$-$v$ diagram look like hyperbolas on a linear-linear scale. Taking logarithms from both sides of the equation and rearranging leads to 
 :::{math}
@@ -216,24 +217,27 @@ In a $p$-$v$ diagram using a log-log scale, the ideal gas isotherms would theref
 
 Close to the saturated vapor curve or near the critical point, the real isotherms deviate significantly from the hyperbolas of the ideal gas model (the straight downward sloping lines in log-log scale). Such deviations become important in engineering applications operating at high pressures or near phase transitions, where the ideal gas model may produce large errors. Therefore more accurate models for the gaseous phase have been developed. Historically, the most influential has been the Van der Waals equation of state
 :::{math}
-    p=\frac{R_sT}{v-b_s}-\frac{a_s}{v^2}, \qquad \left\{\begin{aligned}
-    a_s&=\frac{27}{64}\frac{R_s^2T_\text{crit}^2}{p_\text{crit}},\\
-    b_s&=\frac{R_sT_\text{crit}}{8p_\text{crit}}.
+:label: eq-van-der-waals-eos
+p=\frac{R_sT}{v-b_s}-\frac{a_s}{v^2}, \qquad \left\{\begin{aligned}
+a_s&=\frac{27}{64}\frac{R_s^2T_\text{crit}^2}{p_\text{crit}},\\
+b_s&=\frac{R_sT_\text{crit}}{8p_\text{crit}}.
 \end{aligned}\right.
 :::
 Further improvements include for example the Dieterici equation of state
 :::{math}
-    p=\frac{R_sT}{v-b_s}\exp\left(-\frac{a_s}{vR_sT}\right), \qquad \left\{\begin{aligned}
-    a_s&=4e^{-2}\frac{R_s^2T_\text{crit}^2}{p_\text{crit}},\\
-    b_s&=e^{-2}\frac{R_sT_\text{crit}}{p_\text{crit}},
-    \end{aligned}\right.
+:label: eq-dietericci-eos
+p=\frac{R_sT}{v-b_s}\exp\left(-\frac{a_s}{vR_sT}\right), \qquad \left\{\begin{aligned}
+a_s&=4e^{-2}\frac{R_s^2T_\text{crit}^2}{p_\text{crit}},\\
+b_s&=e^{-2}\frac{R_sT_\text{crit}}{p_\text{crit}},
+\end{aligned}\right.
 :::
 and the Redlich-Kwong equation of state
 :::{math}
-    p=\frac{R_sT}{v-b_s}-\frac{a_s}{\sqrt{T} v(v+b_s)}, \qquad \left\{\begin{aligned}
-    a_s&=\frac{1}{9(2^{1/3}-1)}\frac{R_s^2 T^{5/2}_\text{crit}}{p_\text{crit}},\\
-    b_s&=\frac{2^{1/3}-1}{3}\frac{R_sT_\text{crit}}{p_\text{crit}},
-    \end{aligned}\right.
+:label: eq-redlich-kwong-eos
+p=\frac{R_sT}{v-b_s}-\frac{a_s}{\sqrt{T} v(v+b_s)}, \qquad \left\{\begin{aligned}
+a_s&=\frac{1}{9(2^{1/3}-1)}\frac{R_s^2 T^{5/2}_\text{crit}}{p_\text{crit}},\\
+b_s&=\frac{2^{1/3}-1}{3}\frac{R_sT_\text{crit}}{p_\text{crit}},
+\end{aligned}\right.
 :::
 Of these the Van der Waals and Redlich–Kwong models belong to the class of cubic equations of state while all three belong to the family of two-parameter models. The equations are modifications of the ideal gas equation to account for molecular interaction effects and finite molecular size, and reduce to the ideal gas model at appropriate limits. 
 

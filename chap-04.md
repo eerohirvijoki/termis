@@ -865,9 +865,209 @@ Both values are correct for water at $T=350^\circ\text{C}$.
 
 
 
+## <span class="advanced"></span> Construction of state functions for gas models
 
+This section illustrates the practical use of the thermodynamic theory framework by constructing the state functions and potentials for the simple gas models encountered in {numref}`sec-simple-equations-of-state`, specifically for the ideal gas and the Redlich-Kwong models. As the pressure for such models is a given function of temperature and specific volume, the isochoric specific heat becomes the only missing ingredient. Once it is determined, the state functions and potentials follow.
 
-## <span class="intermediate"></span> Construction of an ideal gas model from NASA polynomials
+As the first step, recall that the specific internal energy $u$ away from the saturation curve is a smooth function and its second derivatives satisfy $\partial^2u/\partial T\partial v=\partial^2u/\partial v\partial T$. From the differential {numref}`eq-du-and-dh` for $u$, one then finds that the isochoric specific heat must satisfy the thermodynamic compatibility condition
+
+:::{math}
+\left(\frac{\partial c_v}{\partial v}\right)_T=T\left(\frac{\partial^2p}{\partial T^2}\right)_v.
+:::
+
+For an ideal gas (ig) model, the pressure is given by {numref}`eq-ideal-gas-eos`. Applying the compatibility condition gives
+
+:::{math}
+\left(\frac{\partial c_v^\text{ig}}{\partial v}\right)_T=0.
+:::
+
+The isochoric specific heat $c_v^\text{ig}$ for an ideal gas is consequently a function of temperature only. A typical fit to experimental data at low densities that characterize ideal gases involves a polynomial construction of the form
+
+:::{math}
+\frac{c_v^\text{ig}(T)}{R_s}=\sum_{i=0}^N a_i T^i,
+:::
+
+with $\{a_i\}_{i=0}^N$ suitable constants that have the appropriate units when temperature is expressed dimensionally. This fit provides the missing information needed to construct the ideal-gas state functions.
+
+For an ideal gas, the differential {numref}`eq-du-and-dh` for internal energy reduces to
+
+:::{math}
+du^\text{ig}=c_v^\text{ig}(T)dT.
+:::
+
+Choosing an arbitrary reference state $(T_0,v_0)$, integration gives
+
+:::{math}
+u^\text{ig}(T)=u_0^\text{ig}
++\int_{T_0}^{T}c_v^\text{ig}(T')\,dT',
+:::
+
+where $u_0^\text{ig}$ is the specific internal energy at the reference temperature $T_0$. The entropy follows from the differential {numref}`eq-ds`:
+
+:::{math}
+ds^\text{ig}=\frac{c_v^\text{ig}(T)}{T}dT+R_s\frac{dv}{v}.
+:::
+
+Integrating from the reference state then gives
+
+:::{math}
+s^\text{ig}(T,v)=s_0^\text{ig}
++\int_{T_0}^{T}\frac{c_v^\text{ig}(T')}{T'}\,dT'
++R_s\ln\frac{v}{v_0},
+:::
+
+where $s_0^\text{ig}$ is the specific entropy at the reference state $(T_0,v_0)$.
+
+With the internal energy and entropy determined, the specific Helmholtz free energy follows from its definition $f=u-Ts$. Thus,
+
+:::{math}
+f^\text{ig}(T,v)=u^\text{ig}(T)-Ts^\text{ig}(T,v).
+:::
+
+This completes the construction of the ideal-gas thermodynamic state functions. In particular, differentiating the Helmholtz free energy with respect to specific volume recovers the ideal-gas equation of state:
+
+:::{math}
+\left(\frac{\partial f^\text{ig}}{\partial v}\right)_T
+=-T\left(\frac{\partial s^\text{ig}}{\partial v}\right)_T
+=-\frac{R_sT}{v}
+=-p^\text{ig}.
+:::
+
+The remaining properties can be computed using the formulae given in {numref}`tab-quantities-from-f-g`.
+
+For a Redlich-Kwong (rk) model, the pressure is given by {numref}`eq-redlich-kwong-eos`, and the compatibility condition gives
+
+:::{math}
+\left(\frac{\partial c_v^\text{rk}}{\partial v}\right)_T=-\frac{3}{4}\frac{a_s}{T^{3/2}v(v+b_s)}.
+:::
+
+Integrating with respect to specific volume, and requiring the result to approach the ideal-gas expression in the limit $v\to\infty$, gives
+
+:::{math}
+c_v^\text{rk}(T,v)=c_v^\text{ig}(T)
++\frac{3}{4}\frac{a_s}{b_sT^{3/2}}
+\ln\left(1+\frac{b_s}{v}\right).
+:::
+
+Rather than integrating the $u$ and $s$ differentials independently from a finite reference state, it is convenient to construct the model relative to the ideal-gas functions. To this end, introduce the dimensionless Helmholtz free energy $\alpha=f/(R_sT)$ and decompose it into an ideal-gas contribution and a residual (r) contribution:
+
+:::{math}
+\begin{aligned}
+\alpha^\text{ig}(T,v)&=\frac{f^\text{ig}(T,v)}{R_sT},\\
+\alpha^\text{rk}(T,v)&=\alpha^\text{ig}(T,v)+\alpha^\text{r}(T,v).
+\end{aligned}
+:::
+
+The residual contribution $\alpha^\text{r}$ therefore describes the deviation of the dimensionless Helmholtz free energy from its ideal-gas behaviour. To construct it, consider the residual pressure of the Redlich-Kwong model with respect to the ideal-gas model:
+
+:::{math}
+\begin{aligned}
+p^\text{r}(T,v)
+&=p^\text{rk}(T,v)-p^\text{ig}(T,v)\\
+&=\frac{R_sTb_s}{v(v-b_s)}
+-\frac{a_s}{T^{1/2}v(v+b_s)}.
+\end{aligned}
+:::
+
+Since the Helmholtz free energy satisfies $(\partial f/\partial v)_T=-p$, the dimensionless Helmholtz free energy satisfies
+
+:::{math}
+p=-R_sT\left(\frac{\partial\alpha}{\partial v}\right)_T.
+:::
+
+Consequently, the residual contribution must satisfy
+
+:::{math}
+\left(\frac{\partial\alpha^\text{r}}{\partial v}\right)_T
+=-\frac{p^\text{r}}{R_sT}.
+:::
+
+The ideal-gas limit provides a natural normalization for this residual function: as $v\to\infty$, the Redlich-Kwong model approaches the ideal-gas model, and their dimensionless Helmholtz free energies must therefore approach one another. Hence, the residual contribution is required to satisfy
+
+:::{math}
+\lim_{v\to\infty}\alpha^\text{r}(T,v)=0.
+:::
+
+Integrating the residual pressure with respect to specific volume, using this asymptotic condition, gives
+
+:::{math}
+\alpha^\text{r}(T,v)=\int_v^\infty
+\frac{p^\text{r}(T,v')}{R_sT}\,dv'.
+:::
+
+For the Redlich-Kwong model, the integral can be evaluated analytically to provide
+
+:::{math}
+\alpha^\text{r}(T,v)=
+\ln\left(\frac{v}{v-b_s}\right)
+-\frac{a_s}{R_sb_sT^{3/2}}
+\ln\left(1+\frac{b_s}{v}\right).
+:::
+
+The complete dimensionless Helmholtz free energy for the Redlich-Kwong model is consequently obtained by adding the residual contribution to the ideal-gas function:
+
+:::{math}
+\alpha^\text{rk}(T,v)=\alpha^\text{ig}(T,v)+\alpha^\text{r}(T,v).
+:::
+
+The dimensional Helmholtz free energy then follows from $f^\text{rk}=R_sT\alpha^\text{rk}$.
+
+To obtain the remaining state functions, recall that substituting $f=R_sT\alpha$ into the fundamental differential $df=-s\,dT-p\,dv$ gives
+
+:::{math}
+\begin{aligned}
+p&=-R_sT\left(\frac{\partial\alpha}{\partial v}\right)_T,\\
+s&=-R_s\left[\alpha+T\left(\frac{\partial\alpha}{\partial T}\right)_v\right],\\
+u&=-R_sT^2\left(\frac{\partial\alpha}{\partial T}\right)_v.
+\end{aligned}
+:::
+
+Since these relations are linear in $\alpha$, they can also be applied separately to its ideal-gas and residual contributions. In particular, the residual entropy becomes
+
+:::{math}
+\begin{aligned}
+s^\text{r}(T,v)
+&=-R_s\left[\alpha^\text{r}
++T\left(\frac{\partial\alpha^\text{r}}{\partial T}\right)_v\right]\\
+&=R_s\ln\left(1-\frac{b_s}{v}\right)
+-\frac{a_s}{2b_sT^{3/2}}
+\ln\left(1+\frac{b_s}{v}\right),
+\end{aligned}
+:::
+
+and the residual internal energy becomes
+
+:::{math}
+\begin{aligned}
+u^\text{r}(T,v)
+&=-R_sT^2\left(\frac{\partial\alpha^\text{r}}{\partial T}\right)_v\\
+&=-\frac{3}{2}\frac{a_s}{b_s\sqrt{T}}
+\ln\left(1+\frac{b_s}{v}\right).
+\end{aligned}
+:::
+
+The corresponding Redlich-Kwong state functions can therefore be expressed as
+
+:::{math}
+\begin{aligned}
+u^\text{rk}(T,v)&=u^\text{ig}(T)+u^\text{r}(T,v),\\
+s^\text{rk}(T,v)&=s^\text{ig}(T,v)+s^\text{r}(T,v),\\
+f^\text{rk}(T,v)&=f^\text{ig}(T,v)+R_sT\alpha^\text{r}(T,v).
+\end{aligned}
+:::
+
+As a consistency check, differentiating the residual internal energy with respect to temperature recovers the volume-dependent correction to the isochoric specific heat:
+
+:::{math}
+c_v^\text{r}(T,v)
+=\left(\frac{\partial u^\text{r}}{\partial T}\right)_v
+=\frac{3}{4}\frac{a_s}{b_sT^{3/2}}
+\ln\left(1+\frac{b_s}{v}\right).
+:::
+
+Thus, $c_v^\text{rk}=c_v^\text{ig}+c_v^\text{r}$ agrees with the result obtained from the compatibility condition.
+
+The residual contributions vanish in the ideal-gas limit, so the Redlich-Kwong state functions recover their ideal-gas counterparts as $v\to\infty$. Importantly, this normalization applies to the residual functions and does not require the ideal-gas entropy or Helmholtz free energy themselves to approach finite values at infinite specific volume.
 
 (sec-temperature-equation)=
 ## <span class="elementary"></span> Fluid temperature equation
