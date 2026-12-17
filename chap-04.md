@@ -1032,7 +1032,7 @@ where the isobaric thermal expansion coefficient $\beta_p^\text{rk}$ and the iso
 \end{aligned}
 :::
 
-The Redlich-Kwong model described above is implemented as python class and downloadable from [github.com/eerohirvijoki/termis/python/redlichkwong.py](github.com/eerohirvijoki/termis/python/redlichkwong.py). The implementation includes also the handling of the two-phase region as estimated by the Maxwell construction that is described {numref}`sec-maxwell-construction`, enabling calculation of the saturation properties.
+The Redlich-Kwong model described above is implemented as downloadable python class [redlichkwong.py](https://github.com/eerohirvijoki/termis/blob/main/python/redlichkwong.py). The implementation includes also the handling of the two-phase region as estimated by the Maxwell construction that is described {numref}`sec-maxwell-construction`, enabling calculation of the saturation properties. Using the class, it is straightforward to estimate substance properties by specifying only the specific gas constant, the critical point pressure and temperature, and the coefficients for the ideal gasisochoric specific heat fit. 
 
 
 (sec-temperature-equation)=
