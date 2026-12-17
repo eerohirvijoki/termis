@@ -252,20 +252,65 @@ class RedlichKwong:
     # ------------------------------------------------------------------
     # Maxwell construction and saturation states
     # ------------------------------------------------------------------
+    def _outer_volume_roots(self, pr, Tr, spinodal_volumes=None):
+        """Return the liquid-like and vapor-like volume roots in reduced units.
+
+        The outer roots are bracketed on their monotonic branches instead of
+        being extracted from a cubic polynomial with ``numpy.roots``. Near a
+        spinodal, the cubic has a nearly repeated root and its numerical
+        imaginary part can cause a physical root to be discarded. Bracketing
+        the two outer branches avoids that failure mode.
+        """
+        if spinodal_volumes is None:
+            spinodal_volumes = self._dpr_dvr_zeros(Tr)
+        if len(spinodal_volumes) != 2:
+            raise RuntimeError("Could not resolve the two spinodal volumes")
+
+        beta = self._BETA
+        vr_min, vr_max = spinodal_volumes
+        pr_min = self._pr_from_vr_Tr(vr_min, Tr)
+        pr_max = self._pr_from_vr_Tr(vr_max, Tr)
+
+        if pr < pr_min or pr > pr_max:
+            raise ValueError("Pressure lies outside the spinodal pressure interval")
+
+        def residual(vr):
+            return self._pr_from_vr_Tr(vr, Tr) - pr
+
+        # On the liquid branch p(v_r) decreases from +infinity at beta
+        # to the lower spinodal pressure.
+        if pr == pr_min:
+            vr_liq = vr_min
+        else:
+            vr_left = np.nextafter(beta, np.inf)
+            vr_liq = brentq(
+                residual, vr_left, vr_min,
+                xtol=5.0e-324, rtol=1.0e-14, maxiter=300
+            )
+
+        # On the vapor branch p(v_r) decreases from the upper spinodal
+        # pressure to zero as v_r tends to infinity. The initial upper bound
+        # follows the ideal-gas asymptote and is enlarged if necessary.
+        if pr == pr_max:
+            vr_vap = vr_max
+        else:
+            vr_right = max(2.0 * vr_max, 6.0 * Tr / pr)
+            while residual(vr_right) > 0.0:
+                vr_right *= 2.0
+                if not np.isfinite(vr_right):
+                    raise RuntimeError("Could not bracket the vapor volume root")
+            vr_vap = brentq(
+                residual, vr_max, vr_right,
+                xtol=5.0e-324, rtol=1.0e-14, maxiter=300
+            )
+
+        return vr_liq, vr_vap
+
     def _maxwell_condition(self, pr, Tr):
         """Residual of the equal-area Maxwell condition in reduced units."""
         beta = self._BETA
-        roots = self._vr_from_pr_Tr(pr, Tr)
-        # At either end of the pressure bracket two roots coincide at a
-        # spinodal. Floating-point root finding may therefore return only two
-        # distinct real roots there; the smallest and largest remain the
-        # liquid-like and vapor-like roots needed by the equal-area integral.
-        if roots.size < 2:
-            raise RuntimeError(
-                "The Maxwell construction did not produce the two outer "
-                "physical volume roots; try a higher Tr_min or a less extreme state"
-            )
-        vr_liq, vr_vap = roots[0], roots[-1]
+        spinodals = self._dpr_dvr_zeros(Tr)
+        vr_liq, vr_vap = self._outer_volume_roots(pr, Tr, spinodals)
 
         integral = (
             3.0 * Tr * np.log((vr_vap - beta) / (vr_liq - beta))
@@ -295,12 +340,14 @@ class RedlichKwong:
         vr_min, vr_max = spinodal_volumes
         pr_min = self._pr_from_vr_Tr(vr_min, Tr)
         pr_max = self._pr_from_vr_Tr(vr_max, Tr)
-        # Scale the offset with the positive (upper-spinodal) pressure.
-        # Including |pr_min| here can make the lower bound exceed the true
-        # saturation pressure at low Tr, where pr_min is large and negative.
+        # Use the exact spinodal pressures as bracket endpoints when the
+        # lower spinodal pressure is positive. _maxwell_condition handles the
+        # coalescing outer root analytically at each endpoint. When the lower
+        # spinodal pressure is negative, start at a small positive pressure,
+        # since the vapor branch has no finite root at p=0.
         delta_pr = self.eps * max(abs(pr_max), np.finfo(float).tiny)
-        pr_lower = max(delta_pr, pr_min + delta_pr)
-        pr_upper = pr_max - delta_pr
+        pr_lower = pr_min if pr_min > 0.0 else delta_pr
+        pr_upper = pr_max
         if not pr_lower < pr_upper:
             raise RuntimeError("Could not bracket the Maxwell saturation pressure")
 
@@ -313,10 +360,10 @@ class RedlichKwong:
             rtol=1.0e-12,
             maxiter=300,
         )
-        roots = self._vr_from_pr_Tr(pr_sat, Tr)
-        if roots.size != 3:
-            raise RuntimeError("Could not resolve the saturated liquid/vapor roots")
-        return pr_sat, roots[0], roots[-1]
+        vr_liq, vr_vap = self._outer_volume_roots(
+            pr_sat, Tr, spinodal_volumes
+        )
+        return pr_sat, vr_liq, vr_vap
 
     def _Trsat_vrliq_vrvap(self, pr):
         """Saturation temperature and volumes in reduced coordinates at p_r."""

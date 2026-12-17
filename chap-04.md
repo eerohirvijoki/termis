@@ -957,11 +957,11 @@ Decompose it into an ideal-gas (ig) contribution
 :::
 and a residual (res) contribution
 :::{math}
-:label: eq-alpha-res-asymptotic
 \alpha^\text{res}(T,v)=\alpha(T,v)-\alpha^\text{ig}(T,v),
 :::
 which describes the deviation of the dimensionless Helmholtz free energy from its ideal-gas behaviour. At the limit $v\to\infty$, substance behaviour approaches that of an ideal gas, and its dimensionless Helmholtz free energy can be expected to approach the respective ideal gas expression. Hence, the residual contribution is generally required to satisfy
 :::{math}
+:label: eq-alpha-res-asymptotic
 \lim_{v\to\infty}\alpha^\text{res}(T,v)=0.
 :::
 In {numref}`sec-f-g` all thermodynamic properties were shown to be computable from $f$. Analogously, all residual properties can be computed from $\alpha^\text{res}$. For example, the residual pressure $p^\text{res}=p-p^\text{ig}$ and the residual isochoric specific heat $c_v^\text{res}=c_v-c_v^\text{ig}$, with respect to the their correspoding ideal-gas values $p^\text{ig}$ and $c_v^\text{ig}$, become
@@ -1033,7 +1033,19 @@ where the isobaric thermal expansion coefficient $\beta_p^\text{rk}$ and the iso
 :::
 
 The Redlich-Kwong model described above is implemented as downloadable python class [redlichkwong.py](https://github.com/eerohirvijoki/termis/blob/main/python/redlichkwong.py). The implementation includes also the handling of the two-phase region as estimated by the Maxwell construction that is described {numref}`sec-maxwell-construction`, enabling calculation of the saturation properties. Using the class, it is straightforward to estimate substance properties by specifying only the specific gas constant, the critical point pressure and temperature, and the coefficients for the ideal gasisochoric specific heat fit. 
+::::{proof:example}
+The following script illustrates the use of the Redlich-Kwong python class by estimating the saturation curve  in a $v$-$T$ diagram for carbon dioxide and compares the result to pyromat data
+```{literalinclude} python/example-redlich-kwong-saturation-curve.py
+:language: python
+:start-line: 0
+:end-line: 71
+:linenos:
+```
+:::{image} ./figs/example-fig-redlich-kwong-saturation-curve.svg
+:width: 90%
+:::
 
+::::
 
 (sec-temperature-equation)=
 ## <span class="elementary"></span> Fluid temperature equation
