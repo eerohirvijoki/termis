@@ -159,6 +159,39 @@ Here the fundamental relation {numref}`eq-fundamental-relation-du` necessary for
 (sec-hard-disks)=
 ## <span class="intermediate"></span> Hard disks in a 2D-box and the distribution of states in thermodynamic equilibrium
 
+At ordinary thermodynamic conditions, the motion of the atoms and molecules in many fluids can be approximated using classical Newtonian mechanics. The interactions between particles are represented by effective potential functions, from which the corresponding forces are obtained. These potentials implicitly account for the underlying electronic structure of matter. For many engineering applications, an explicit quantum-mechanical description of particle motion is unnecessary.
+
+Monoatomic particles are often modelled as point particles, whose positions and velocities completely describe their mechanical state. Their evolution is governed by
+:::{math}
+\begin{aligned}
+\frac{d\bm{x}_i}{dt}&=\bm{v}_i,\\
+m_i\frac{d\bm{v}_i}{dt}&=\bm{F}_i,
+\end{aligned}
+:::
+where $\bm{F}_i$ is the resultant force exerted on particle $i$, of mass $m_i$, by the other particles.
+
+More complicated particles, such as polyatomic molecules, can be modelled as rigid bodies with multiple interaction sites. In addition to their centre-of-mass positions and velocities, their orientations and angular momenta must then be described. Let $\mathbf{Q}_i$ denote the rotation matrix mapping molecule-fixed coordinates into the spatial frame, $\mathbf{I}_i^{\mathrm{body}}$ the moment-of-inertia tensor in the molecule-fixed frame, and $\bm{L}_i$ the angular momentum in the spatial frame. The position of interaction site $a$ is denoted by $\bm{x}_{i,a}$, and the force acting on it by $\bm{F}_{i,a}$. The translational and rotational equations of motion can then be expressed as
+:::{math}
+\begin{aligned}
+\dot{\bm{x}}_i&=\bm{v}_i,\\
+m_i\dot{\bm{v}}_i&=\sum_a\bm{F}_{i,a},\\
+\dot{\mathbf{Q}}_i&=[\mathbf{I}_i^{-1}\mathbf{L}_i]_\times\mathbf{Q}_i,\\
+\dot{\mathbf{L}}_i&=\sum_a(\bm{x}_{i,a}-\bm{x}_i)\times\bm{F}_{i,a},
+\end{aligned}
+:::
+where
+:::{math}
+\mathbf{I}_i=\mathbf{Q}_i\mathbf{I}_i^{\mathrm{body}}\mathbf{Q}_i^T
+:::
+is the moment-of-inertia tensor in the spatial frame, and the notation $[\bm{a}]_\times\bm{b}=\bm{a}\times\bm{b}$ represents the cross product. These equations are standard material in mechanics courses discussing rigid-body dynamics.
+
+If one simulates a large group of such particles in a closed volume, the distribution of all of the particle energies relaxes eventually relaxes towards a very specific function.
+
+- The discussion should lead to the simulation of the hard disks in a 2-D box, and visualization of the energy distribution relaxation with a gif.
+- For the animation a python code is needed that is based on the collision event simulation, not integrating the ODE numerically.
+- The gif would then be used as an explanation to justify the equilibrium distrubtion of particles in phase space.
+
+
 (sec-partition-function)=
 ## <span class="advanced"></span> Derivation of the fundamental relation from statistical mechanics
 
@@ -1032,7 +1065,20 @@ where the isobaric thermal expansion coefficient $\beta_p^\text{rk}$ and the iso
 \end{aligned}
 :::
 
-The Redlich-Kwong model described above is implemented as downloadable python class [redlichkwong.py](https://github.com/eerohirvijoki/termis/blob/main/python/redlichkwong.py). The implementation includes also the handling of the two-phase region as estimated by the Maxwell construction that is described {numref}`sec-maxwell-construction`, enabling calculation of the saturation properties. Using the class, it is straightforward to estimate substance properties by specifying only the specific gas constant, the critical point pressure and temperature, and the coefficients for the ideal gasisochoric specific heat fit. 
+The Redlich-Kwong model described above is implemented as downloadable python class [redlichkwong.py](https://github.com/eerohirvijoki/termis/blob/main/python/redlichkwong.py). The implementation includes also the handling of the two-phase region as estimated by the Maxwell construction that is described {numref}`sec-maxwell-construction`, enabling calculation of the saturation properties. Using the class, it is straightforward to estimate substance properties by specifying only the specific gas constant, the critical point pressure and temperature, and the coefficients for the ideal gas isochoric specific heat fit. The calculation of properties with the class is illustrated in {numref}`example-redlich-kwong-properties` while the visualization of the saturation curve is illustrated in {numref}`example-redlich-kwong-saturation-curve`. 
+(example-redlich-kwong-properties)=
+::::{proof:example}
+The following script illustrates the use of the Redlich-Kwong python class to estimate specific entropy and enthalpy values and changes in them for Carbon dioxide and compares the results with pyromat. The NASA-9 coefficients are used for the Redlich-Kwong model to construct the ideal gas isochoric specific heat.
+```{literalinclude} python/example-redlich-kwong-properties.py
+:language: python
+:start-line: 0
+:end-line: 67
+:linenos:
+```
+Running the script reveals that the values for specific entropy and enthalpy differ between the redlich-kwong and pyromat models, but the changes in the quantities are relatively close to each other, indicating completely different choices for the reference poitns. The further the two state points are chosen from the two-phase region, the smaller the differences in the entropy and enthalpy changes between the models become.
+::::
+
+(example-redlich-kwong-saturation-curve)=
 ::::{proof:example}
 The following script illustrates the use of the Redlich-Kwong python class by estimating the saturation curve  in a $v$-$T$ diagram for carbon dioxide and compares the result to pyromat data
 ```{literalinclude} python/example-redlich-kwong-saturation-curve.py
@@ -1047,9 +1093,10 @@ The following script illustrates the use of the Redlich-Kwong python class by es
 
 ::::
 
+
 (sec-temperature-equation)=
 ## <span class="elementary"></span> Fluid temperature equation
-Given that the function for the specific internal energy $u(T,\rho)$ and it's temperature derivative $(\partial u/\partial T)_\rho=c_v>0$ is everywhere positive, it can be inverted for temperature. Consequently, both temperature $T(u,\rho)$ and pressure $p=p(\rho,T(u,\rho))$, that are needed to evaluate the stress $\bm{\sigma}$ and heat flux $\bm{q}$ in the fluid equations, can now be computed as functions of density and specific internal energy. This implies that the fluid equations {numref}`eq-fluid-equations` describing the evolution of the fields $(\rho, \bm{v}, u)$ now form a well-defined, closed set of partial differential equations, and no longer contain more fields than there are equations for. Inverting the relation $u(T,\rho)$, however, is not the only way to achieve a closure of the fluid equations. The partial differential equation for the specific internal energy can be directly substituted with a partial differential equation for temperature, avoiding the use of internal energy alltogether.
+Provided that $(\partial u/\partial T)_\rho=c_v>0$ throughout the fluid region, apart from the saturation curve, the internal energy is monotonically increasing with temperature at fixed density and can be inverted to obtain temperature. At the saturation curve, the inversion is understood across the corresponding equilibrium branches. Consequently, both temperature $T(u,\rho)$ and pressure $p=p(\rho,T(u,\rho))$, that are needed to evaluate the stress $\bm{\sigma}$ and heat flux $\bm{q}$ in the fluid equations, can now be computed as functions of density and specific internal energy. This implies that the fluid equations {numref}`eq-fluid-equations` describing the evolution of the fields $(\rho, \bm{v}, u)$ now form a well-defined, closed set of partial differential equations, and no longer contain more fields than there are equations for. Inverting the relation $u(T,\rho)$, however, is not the only way to achieve a closure of the fluid equations. The partial differential equation for the specific internal energy can be directly substituted with a partial differential equation for temperature, avoiding the use of internal energy alltogether.
 
 To see this, use $v=1/\rho$ and consequently $dv=-\rho^{-2}d\rho$ to express the differential {numref}`eq-du-and-dh` for the specific internal energy in the form
 :::{math}
@@ -1080,10 +1127,10 @@ With the viscous contribution to the stress $\bm{\tau}=2\mu\bm{D}+\zeta(\nabla\c
 :label: eq-viscous-heating-term
 \bm{\tau}:\nabla\bm{v}=2\mu\bm{D}:\bm{D}+\zeta(\nabla\cdot\bm{v})^2 \geq 0,
 :::
-which is always non-negative for both the shear and bulk viscosity coefficients $\mu\geq 0$ and $\zeta\geq 0$ are non-negative, and the double contraction of any rank-2 tensor with itself is always non-negative $\bm{D}:\bm{D}=\sum_{i,j=1}^3D_{ij}^2\geq 0$. Considering also the constitutive relation for heat flux $\bm{q}=-\lambda\nabla T$ and that $(\partial p/\partial T)_v=\beta_p/\kappa_T$, the fluid temperature equation finally takes the form
+which is always non-negative for both the shear and bulk viscosity coefficients $\mu\geq 0$ and $\zeta\geq 0$ are non-negative, and the double contraction of any rank-2 tensor with itself is always non-negative $\bm{D}:\bm{D}=\sum_{i,j=1}^3D_{ij}^2\geq 0$. Considering also the constitutive relation for heat flux $\bm{q}=-\lambda\nabla T$ and that outside the two-phase region $(\partial p/\partial T)_v=\beta_p/\kappa_T$ is related to thermal expansion and compression, the fluid temperature equation finally takes the form
 :::{math}
 :label: eq-fluid-T-equation
-\underbrace{\rho c_v\frac{DT}{Dt}}_{\substack{\text{Change in}\\\text{temperature}\\\text{along the}\\\text{fluid flow}}}=\underbrace{\nabla\cdot(\lambda\nabla T)}_{\substack{\text{Temperature}\\\text{diffusion due}\\\text{to thermal}\\\text{conduction}}}+\underbrace{q_V}_{\substack{\text{Local}\\\text{heat}\\\text{source}}}+\underbrace{\bm{\tau}:\nabla\bm{v}}_{\substack{\text{Viscous}\\\text{heating,}\\\text{always}\,\geq 0}}-\underbrace{T\frac{\beta_p}{\kappa_T}\nabla\cdot\bm{v}}_{\substack{\text{Thermal}\\\text{expansion and}\\\text{compressibility}\\\text{driven change}}}
+\underbrace{\rho c_v\frac{DT}{Dt}}_{\substack{\text{Change in}\\\text{temperature}\\\text{along the}\\\text{fluid flow}}}=\underbrace{\nabla\cdot(\lambda\nabla T)}_{\substack{\text{Temperature}\\\text{diffusion due}\\\text{to thermal}\\\text{conduction}}}+\underbrace{q_V}_{\substack{\text{Local}\\\text{heat}\\\text{source}}}+\underbrace{\bm{\tau}:\nabla\bm{v}}_{\substack{\text{Viscous}\\\text{heating,}\\\text{always}\,\geq 0}}-\underbrace{T\left(\frac{\partial p}{\partial T}\right)_\rho\nabla\cdot\bm{v}}_{\substack{\text{Thermal}\\\text{expansion and}\\\text{compressibility}\\\text{driven change}}}
 :::
 
 In literature, one typically sees various versions of the temperature equation. Often the divergence of the velocity field is assumed negligible, and viscous heating effects are ignored. Under right circumstances, these approximations are defensible modeling choices that enable analytic calculations and solutions. More often than not one finds a temperature equation where the isochoric specific heat is replaced with the isobaric specific heat. Strictly speaking, this is defensible only if the two coeffients are very close to each other in numerical value but a mistake otherwise that appears to carry a historic burden. 
@@ -1127,11 +1174,11 @@ Consequently, the local partial differential equation for specific entropy is re
 Using the identity {numref}`eq-rho-identity` with $\bm{f}=s$, integrating the above equation for specific entropy over a material volume $V(t)$, and converting the volume integral of the divergence term into a surface integral, one finds that the time derivative of entropy contained within a material volume becomes
 :::{math}
 \begin{aligned}
-\underbrace{\frac{d}{dt}\int_{V(t)}\rho sdV}_{\substack{\text{Time rate of change}\\\text{of total entropy within}\\\text{the material volume}\,V(t)}}&=\underbrace{\int_{\partial V(t)}\frac{-\bm{q}\cdot\bm{\hat{n}}}{T}dA}_{\substack{\text{Contribution from heat}\\\text{received through the}\\\text{volume boundary at the}\\\text{local boundary temperature}}}+\underbrace{\int_{V(t)}\frac{q_V}{T}dV}_{\substack{\text{Contribution from}\\\text{heat received}\\\text{volumetrically}\\\text{at the local}\\\text{temperature}}}\\
+\underbrace{\frac{d}{dt}\int_{V(t)}\rho sdV}_{\substack{\text{Time rate of change}\\\text{of total entropy within}\\\text{the material volume}\,V(t)}}&=\underbrace{\int_{\partial V(t)}\frac{-\bm{q}\cdot\bm{\hat{n}}}{T}dA}_{\substack{\text{Contribution from heat}\\\text{received or yielded through}\\\text{the volume boundary at the}\\\text{local boundary temperature}}}+\underbrace{\int_{V(t)}\frac{q_V}{T}dV}_{\substack{\text{Contribution from}\\\text{heat received}\\\text{or yielded}\\\text{volumetrically}\\\text{at the local}\\\text{temperature}}}\\
 &\quad + \underbrace{\int_{V(t)}\left(\frac{\lambda|\nabla T|^2}{T^2}+\frac{\bm{\tau}:\nabla\bm{v}}{T}\right)dV}_{\substack{\text{Contributions from temperature}\\\text{and velocity field non-uniformities.}\\\text{Both terms always non-negative}\,\geq 0}}
 \end{aligned}
 :::
-From the expression above, one observes that the entropy contained within a material volume may increase or decrease due to heat transfer either from caused by heat flux ($\bm{q}\cdot\bm{\hat{n}}|_{\partial V}$) into or out from the volume or by local volumetric absorption or yield ($q_V$). However, spatially varying temperature $(\nabla T\neq\bm{0}$) and deformation inducing velocity fields ($\bm{D}\neq \bm{0}$ and $\nabla\bm{v}\neq \bm{0}$) within the volume can only contribute by increasing the entropy, never decreasing it. Finally, if there is no heat transfer into the volume at all ($\bm{q}\cdot\bm{\hat{n}}|_{\partial V}=0$ and $q_V=0$), the entropy of a material volume keeps increasing until the temperature and velocity fields potentially become spatially homogenous and the volume achieves an equilibrium state. 
+From the expression above, one observes that the entropy contained within a material volume may increase or decrease due to heat transfer either caused by heat flux ($\bm{q}\cdot\bm{\hat{n}}|_{\partial V}$) into or out from the volume or by local volumetric absorption or yielding of heat ($q_V$). However, with the heat conducticity and the viscous coefficients non-negative, spatially varying temperature $(\nabla T\neq\bm{0}$) and deformation inducing velocity fields ($\bm{D}\neq \bm{0}$ and $\nabla\bm{v}\neq \bm{0}$) within the material volume can never contribute to decreasing the entropy. If there is no heat transfer into the volume at all ($\bm{q}\cdot\bm{\hat{n}}|_{\partial V}=0$ and $q_V=0$), the entropy of a material volume keeps increasing until the temperature and velocity fields potentially become spatially homogenous and the volume achieves an equilibrium state. 
 
 This observation is known as the second law of thermodynamics. In engineering devices such as turbines, compressors and pumps, heat transfer through the device casing can often be assumed small. In such cases, the entropy of a material volume passing through the device can in practice never decrease. This condition restricts the state change of the fluid through the device and sets an upper limit for the achievable power from turbines and a minimum required power for a compressor or a pump to operate under hypthetical ideal conditions. This information is critical for power plant and refrigeration design and its implications will be discussed further when addressing the applications.
 
