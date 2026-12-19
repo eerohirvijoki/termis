@@ -35,7 +35,6 @@ The goals to support the intermediate and advanced paths are:
 - <span class="advanced"></span> This is an advanced learning goal.
 
 
-(sec-what-is-missing)=
 ## <span class="elementary"></span> Differential forms and line integrals
 The issue with the fluid equations identified in {numref}`sec-fluid-summary` is that they require a relation of the form $u=u(T,\rho)$ for the specific internal energy before a closed set of partial differential equations is obtained. Without one, there are fewer equations than fields needed to evaluate them. Energy is not a directly observable or measurable quantity, though. Fortunately, the changes of it usually are. A change in a function $u(T,\rho$) from state $(T_0,\rho_0)$ to state $(T_1,\rho_1)$ can be computed as the line integral
 :::{math}
@@ -96,7 +95,7 @@ ds&=\left(\frac{\partial s}{\partial T}\right)_vdT+\left(\frac{\partial s}{\part
 The existence of the fundamental relation and the specific entropy therefore lead to an expression for the $v$-derivative of $u$ that is expressible in terms of state variables only
 :::{math}
 :label: eq-du-dv-T
-\left(\frac{\partial u}{\partial v}\right)_T&=T\left(\frac{\partial p}{\partial T}\right)_v-p.
+\left(\frac{\partial u}{\partial v}\right)_T=T\left(\frac{\partial p}{\partial T}\right)_v-p.
 :::
 This observation solves one half of the original puzzle. The second half, an expression for $(\partial u/\partial T)_v$ is found by considering how a material volume reacts to heating. Before that, an additional revelation can be made concerning the fundamental relation.
 
@@ -142,7 +141,7 @@ ds&=\left(\frac{\partial s}{\partial T}\right)_pdT+\left(\frac{\partial s}{\part
 and the equation {numref}`eq-ds-dp-T` then implies 
 :::{math}
 :label: eq-dh-dp-T
-\left(\frac{\partial h}{\partial p}\right)_T&=v-T\left(\frac{\partial v}{\partial T}\right)_p.
+\left(\frac{\partial h}{\partial p}\right)_T=v-T\left(\frac{\partial v}{\partial T}\right)_p.
 :::
 Since the specific internal energy can be written $u=h-pv$, its differential in the $T$ and $p$ variables becomes
 :::{math}
@@ -159,38 +158,23 @@ Here the fundamental relation {numref}`eq-fundamental-relation-du` necessary for
 (sec-hard-disks)=
 ## <span class="intermediate"></span> Hard disks in a 2D-box and the distribution of states in thermodynamic equilibrium
 
-At ordinary thermodynamic conditions, the motion of the atoms and molecules in many fluids can be approximated using classical Newtonian mechanics. The interactions between particles are represented by effective potential functions, from which the corresponding forces are obtained. These potentials implicitly account for the underlying electronic structure of matter. For many engineering applications, an explicit quantum-mechanical description of particle motion is unnecessary.
-
-Monoatomic particles are often modelled as point particles, whose positions and velocities completely describe their mechanical state. Their evolution is governed by
+The motion of atoms, and consequently of molecules, in ordinary fluids can typically be approximated using classical Newtonian mechanics. In such case, the position $\bm{x}_i$ and velocity $\bm{v}_i$ of atom $i$ are assumed to evolve according to the ordinary differential equations
 :::{math}
 \begin{aligned}
 \frac{d\bm{x}_i}{dt}&=\bm{v}_i,\\
 m_i\frac{d\bm{v}_i}{dt}&=\bm{F}_i,
 \end{aligned}
 :::
-where $\bm{F}_i$ is the resultant force exerted on particle $i$, of mass $m_i$, by the other particles.
+where $\bm{F}_i=-\nabla_{\bm{x}_i}\Phi$ is the force exerted on the atom $i$, of mass $m_i$, by the other atoms. Although the mechanical treatment is classical, the potential $\Phi$, that generally depends on the positions of all of the atoms, and the forces $\bm{F}_i$ implicitly account for the underlying electronic structure of matter. When a large enough collection of atoms or molecules is studied over time, their energy is observed to distribute in a particular way. 
 
-More complicated particles, such as polyatomic molecules, can be modelled as rigid bodies with multiple interaction sites. In addition to their centre-of-mass positions and velocities, their orientations and angular momenta must then be described. Let $\mathbf{Q}_i$ denote the rotation matrix mapping molecule-fixed coordinates into the spatial frame, $\mathbf{I}_i^{\mathrm{body}}$ the moment-of-inertia tensor in the molecule-fixed frame, and $\bm{L}_i$ the angular momentum in the spatial frame. The position of interaction site $a$ is denoted by $\bm{x}_{i,a}$, and the force acting on it by $\bm{F}_{i,a}$. The translational and rotational equations of motion can then be expressed as
+The emerging distribution of energy can be demonstrated with a toy model of identical two-dimensional hard disks in a box. Let $a$ be the radius of the disks. The potential for the hard disk interaction is
 :::{math}
-\begin{aligned}
-\dot{\bm{x}}_i&=\bm{v}_i,\\
-m_i\dot{\bm{v}}_i&=\sum_a\bm{F}_{i,a},\\
-\dot{\mathbf{Q}}_i&=[\mathbf{I}_i^{-1}\mathbf{L}_i]_\times\mathbf{Q}_i,\\
-\dot{\mathbf{L}}_i&=\sum_a(\bm{x}_{i,a}-\bm{x}_i)\times\bm{F}_{i,a},
-\end{aligned}
+\Phi=\left\{\begin{aligned}&\infty\, & &\text{if}\, |\bm{x}_i-\bm{x}_j|<a\\
+&0 & &\text{otherwise}\end{aligned}\right.
 :::
-where
-:::{math}
-\mathbf{I}_i=\mathbf{Q}_i\mathbf{I}_i^{\mathrm{body}}\mathbf{Q}_i^T
-:::
-is the moment-of-inertia tensor in the spatial frame, and the notation $[\bm{a}]_\times\bm{b}=\bm{a}\times\bm{b}$ represents the cross product. These equations are standard material in mechanics courses discussing rigid-body dynamics.
+and does not produce any 
 
-If one simulates a large group of such particles in a closed volume, the distribution of all of the particle energies relaxes eventually relaxes towards a very specific function.
-
-- The discussion should lead to the simulation of the hard disks in a 2-D box, and visualization of the energy distribution relaxation with a gif.
-- For the animation a python code is needed that is based on the collision event simulation, not integrating the ODE numerically.
-- The gif would then be used as an explanation to justify the equilibrium distrubtion of particles in phase space.
-
+Let the disk radius be $a$. The interaction of hard disks 
 
 (sec-partition-function)=
 ## <span class="advanced"></span> Derivation of the fundamental relation from statistical mechanics
@@ -369,7 +353,7 @@ At the requested state point both pyromat and coolprop return $c_v=2.23\,\text{k
 ::::{proof:example}
 The heat required to increase the substance temperature at constant volume or at constant pressure in single phase can be computed with the integrals
 :::{math}
-:enumerate: false
+:enumerated: false
 \begin{aligned}
 (q)_v&=\int_{T_0}^{T_1}c_vdT,\\
 (q)_p&=\int_{T_0}^{T_1}c_pdT.
