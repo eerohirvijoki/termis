@@ -153,28 +153,93 @@ du&=dh-pdv-vdp\\
 :::
 Since $(\partial h/\partial p)_T$ is known in terms of state variables, the only unknown left is $(\partial h/\partial T)_p$. This one, too, can be determined by considering how a material volume reacts to heating.
 
-Here the fundamental relation {numref}`eq-fundamental-relation-du` necessary for the mathematical manipulations was assumed given and stated to originate from statistical mechanics. For those interested in how the fundamental relation is arrived at, the intermediate {numref}`sec-hard-disks` first provides a motivation for the statistical study of equilibrium properties, after which the advanced {numref}`sec-partition-function` illustrates the derivation of the fundamental relation. Those interested in following only the core path may jump over these two sections and continue with {numref}`sec-energy-balance-between-equilibrium-states`.
+Here the fundamental relation {numref}`eq-fundamental-relation-du` necessary for the mathematical manipulations was assumed given and stated to originate from statistical mechanics. For those interested in how the fundamental relation is arrived at, the intermediate {numref}`sec-statistical-distribution` first provides a motivation for the statistical study of equilibrium properties, after which the advanced {numref}`sec-partition-function` illustrates the derivation of the fundamental relation. Those interested in following only the core path may jump over these two sections and continue with {numref}`sec-energy-balance-between-equilibrium-states`.
 
-(sec-hard-disks)=
-## <span class="intermediate"></span> Hard disks in a 2D-box and the distribution of states in thermodynamic equilibrium
+(sec-statistical-distribution)=
+## <span class="intermediate"></span> Distribution of states in thermodynamic equilibrium
 
-The motion of atoms, and consequently of molecules, in ordinary fluids can typically be approximated using classical Newtonian mechanics. In such case, the position $\bm{x}_i$ and velocity $\bm{v}_i$ of atom $i$ are assumed to evolve according to the ordinary differential equations
+The motion of atoms and molecules in ordinary fluids can often be approximated using classical Newtonian mechanics. In such case, the position $\bm{x}_i$ and the velocity $\bm{v}_i$ of an atom $i$, an individual one or part of a molecule, are assumed to evolve according to the ordinary differential equations
 :::{math}
 \begin{aligned}
 \frac{d\bm{x}_i}{dt}&=\bm{v}_i,\\
 m_i\frac{d\bm{v}_i}{dt}&=\bm{F}_i,
 \end{aligned}
 :::
-where $\bm{F}_i=-\nabla_{\bm{x}_i}\Phi$ is the force exerted on the atom $i$, of mass $m_i$, by the other atoms. Although the mechanical treatment is classical, the potential $\Phi$, that generally depends on the positions of all of the atoms, and the forces $\bm{F}_i$ implicitly account for the underlying electronic structure of matter. When a large enough collection of atoms or molecules is studied over time, their energy is observed to distribute in a particular way. 
+where $\bm{F}_i=-\nabla_{\bm{x}_i}\Phi$ is the force exerted on the atom $i$, of mass $m_i$, by the other atoms. Although the mechanical treatment is classical, the potential $\Phi(\bm{x}_i,\ldots,\bm{x}_N)$ that depends on the positions of all of the atoms and the force $\bm{F}_i$ resulting from it implicitly account for the underlying electronic structure of matter. 
 
-The emerging distribution of energy can be demonstrated with a toy model of identical two-dimensional hard disks in a box. Let $a$ be the radius of the disks. The potential for the hard disk interaction is
-:::{math}
-\Phi=\left\{\begin{aligned}&\infty\, & &\text{if}\, |\bm{x}_i-\bm{x}_j|<a\\
-&0 & &\text{otherwise}\end{aligned}\right.
+When a large enough collection of atoms or molecules is studied for a long enough time without external perturbations in this manner, their energy is observed to distribute in a particular way. This is illustrated in {numref}`gif-maxwell-boltzmann-3d` with a simulation of identical hard spheres in box, that are allowed to move on straight paths apart from the occasional collisions with each other and the walls of the box. Even if each sphere at the beginning of the simulation has equal velocity into one direction, the collisions ultimately scatter the spheres and the distribution of sphere speeds equilibriate to a particular shape.
+
+:::{figure} ./gifs/maxwell_boltzmann_3d.gif
+:label: gif-maxwell-boltzmann-3d
+:width: 100%
+Simulation of hard speheres in a box. The colors indicate the instantinous speeds of the spheres. The spheres mimic the behaviour of monoatomic noble gases. Over time, the distribution sphere speeds relaxes towards a theoretical equilibrium distribution.
 :::
-and does not produce any 
 
-Let the disk radius be $a$. The interaction of hard disks 
+The same behaviour is found for all collections of classical particles that behaves as hard spheres. The equilibrium distribution that describes the probability of finding a sphere of mass $m$ within a speed interval $[v,v+dv]$ can be derived analytically and obeys the Maxwell-Boltzmann speed distribution 
+:::{math}
+:label: eq-maxwell-boltzmann-speed
+P(v)dv=\left(\frac{m}{2\pi k_BT}\right)^{3/2}4\pi v^2\exp\left(-\frac{mv^2}{2k_BT}\right)dv,
+:::
+where $T$ is the temperature of the collection of spheres. Statistically, the temperature is related to the expectation value of the sphere energy
+:::{math}
+\frac{3}{2}k_bT=\int_0^\infty \frac{1}{2}mv^2P(v)dv.
+:::
+
+The distribution above describes the probability of finding a particle with a speed between $v$ and $v+dv$. However, the speed alone does not specify the velocity of a particle, since its direction must also be considered. In an equilibrium system without a preferred direction, the velocity distribution is isotropic. The probability of finding a particle with a velocity vector in a volume element $d^3\bm{v}$ of velocity space is therefore described by a probability density $f(\bm{v})$, such that
+
+:::{math}
+P(v)dv=\int_{|\bm{v}|\in[v,v+dv]} f(\bm{v})\,d\bm{v}=4\pi v^2 f(\bm v)\,dv.
+:::
+
+Consequently, the Maxwell–Boltzmann distribution of velocity vectors becomes
+
+:::{math}
+f(\bm{v})=
+\left(\frac{m}{2\pi k_BT}\right)^{3/2}
+\exp\left(-\frac{m|\bm{v}|^2}{2k_BT}\right).
+:::
+
+The factor $4\pi v^2$ in the speed distribution accounts for the number of possible velocity directions corresponding to a given speed. It is therefore absent from the probability density defined directly in velocity space.
+
+The description can be extended from an individual particle to the complete collection of $N$ particles. A microscopic state of the collection is specified by the positions and momenta of every particle,
+
+:::{math}
+\bm\Gamma =(\bm{x}_1,\ldots,\bm{x}_N,\bm{p}_1,\ldots,\bm{p}_N),
+:::
+which together define a point in a $6N$-dimensional phase space. The equilibrium state of the collection can then be described by a probability distribution over this phase space.
+
+In the simulation above, the collection of particles is isolated, and its total energy remains constant. Such a system is described by the microcanonical ensemble. For a sufficiently large collection of particles, however, the statistical distribution observed for an individual particle approaches the Maxwell–Boltzmann distribution. This allows the equilibrium behaviour of a particle, or a smaller subsystem, to be described using the canonical ensemble, in which the subsystem is assumed to be in thermal contact with a much larger environment.
+
+In the canonical ensemble, the probability of finding the system in a particular microscopic state is proportional to the number of accessible states of the surrounding environment compatible with that state. Since the energy available to the environment depends on the energy of the system, states with higher energy become progressively less probable. The resulting equilibrium probability density takes the form
+
+:::{math}
+\rho(\bm\Gamma)=\frac{1}{Z_N}
+\exp\left[-\frac{H_N(\bm{\Gamma})}{k_BT}\right],
+:::
+
+where $H_N$ is the Hamiltonian, representing the total energy of the collection, and $Z_N$ is a normalisation factor. The parameter $T$ is the temperature of the environment.
+
+For particles interacting through position-dependent forces, the Hamiltonian consists of the kinetic and potential energies,
+
+:::{math}
+H_N(\bm\Gamma)=\sum_{i=1}^{N}\frac{|\bm{p}_i|^2}{2m_i}+\Phi(\bm{x}_1,\ldots,\bm{x}_N).
+:::
+
+The potential energy $\Phi$ accounts for the interactions between particles and determines how probable different configurations of their positions are. For example, in the hard-sphere model, configurations in which two spheres overlap are inaccessible and have infinite potential energy, whereas configurations without overlaps have zero potential energy. For more general interactions, the potential energy varies continuously with the particle positions and contributes directly to the probability of each microscopic state.
+
+Since the Hamiltonian contains both kinetic and potential energy, the equilibrium distribution must account for both. In particular, considering only the kinetic energy would fail to describe the probability of different particle configurations and therefore the spatial structure arising from intermolecular interactions.
+
+The normalisation factor $Z_N$, known as the canonical partition function, is obtained by integrating the probability density over the entire accessible phase space. For $N$ identical classical particles, it is conventionally defined as
+
+:::{math}
+:label: eq-canonical-partition-function
+Z_N(T,V)=\frac{1}{N!h^{3N}}\int_{\mathcal V^N}\int_{\mathbb R^{3N}}\exp\left[-\frac{H_N(\bm{\Gamma})}{k_BT}\right]\,d^{3N}\bm{p}\,d^{3N}\bm{x}.
+:::
+
+Here, $h$ is Planck's constant. The factor $N!$ accounts for the indistinguishability of identical particles, while $h^{3N}$ provides the conventional phase-space normalisation, making the partition function dimensionless. These factors do not alter the classical equations of motion or the resulting probability distribution of particle velocities.
+
+The partition function contains the statistical description of the equilibrium system. Its dependence on temperature, volume and the number of particles provides the starting point for constructing the macroscopic thermodynamic properties.
+
 
 (sec-partition-function)=
 ## <span class="advanced"></span> Derivation of the fundamental relation from statistical mechanics

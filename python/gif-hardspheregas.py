@@ -16,7 +16,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import Normalize
+from matplotlib.colors import FuncNorm
 from matplotlib.ticker import AutoMinorLocator, MultipleLocator
 from PIL import Image
 
@@ -39,10 +39,10 @@ plt.rcParams.update({
 N_PARTICLES = 10_000
 PARTICLE_RADIUS = 0.01
 TIME_STEP = 0.001
-INITIAL_VELOCITY_MODE = "random"   # "random" or "uniform"
+INITIAL_VELOCITY_MODE = "uniform"   # "random" or "uniform"
 INITIAL_VELOCITY_VALUE = 1.0       # speed in random mode; common +x speed in uniform mode
 BOX_SIZE = 1.0
-N_STEPS = 1_000
+N_STEPS = 5_000
 SAVE_EVERY = 20
 MAX_RENDER_PARTICLES = 5_000       # physics uses every particle; only this many are drawn
 HISTOGRAM_BINS = 45
@@ -55,8 +55,9 @@ CAMERA_AZIMUTH = -55
 # A perceptually uniform sequential map, used for both particles and histogram bars.
 COLORMAP = "hot"
 
-OUTPUT = Path("simulation_output")
-FRAME_DIR = OUTPUT / "frames"
+DPI=60
+OUTPUT = Path("../gifs")
+FRAME_DIR = OUTPUT / "maxwell-boltzmann-frames"
 GIF_NAME = OUTPUT / "maxwell_boltzmann_3d.gif"
 GIF_FRAME_DURATION_MS = 100
 # -----------------------------------------------------------------------------
@@ -101,13 +102,38 @@ def create_figure(gas, render_indices):
 
     # The 3D Maxwell speed distribution has its maximum at v_mp = sqrt(2 T).
     peak_speed = np.sqrt(2.0 * temperature_final)
-    #vmax = 5.0 * peak_speed
-    vmax = 4.0
+
     analytical_peak_height = float(maxwell_speed_pdf(peak_speed, temperature_final))
-    histogram_ymax = 1.5 * analytical_peak_height
+    histogram_ymax = 1.6 * analytical_peak_height
 
     cmap = plt.get_cmap(COLORMAP)
-    norm = Normalize(vmin=0.0, vmax=vmax/2, clip=True)
+
+    vmax = 4.0 * peak_speed
+
+    # Construct a lookup table for the Maxwell CDF.
+    speed_lut = np.linspace(0.0, vmax, 16385)
+    pdf_lut = maxwell_speed_pdf(speed_lut, temperature_final)
+
+    cdf_lut = np.zeros_like(speed_lut)
+    cdf_lut[1:] = np.cumsum(
+        0.5 * (pdf_lut[1:] + pdf_lut[:-1]) * np.diff(speed_lut)
+    )
+    cdf_lut /= cdf_lut[-1]
+
+    # Forward and inverse transformations.
+    def cdf_forward(v):
+        return np.interp(v, speed_lut, cdf_lut)
+    
+    def cdf_inverse(p):
+        return np.interp(p, cdf_lut, speed_lut)
+    
+    norm = FuncNorm(
+        (cdf_forward, cdf_inverse),
+        vmin=0.0,
+        vmax=vmax,
+        clip=True
+    )
+
     bins = np.linspace(0.0, vmax, HISTOGRAM_BINS + 1)
     bin_centres = 0.5 * (bins[:-1] + bins[1:])
     bar_colours = cmap(norm(bin_centres))
@@ -166,26 +192,39 @@ def create_figure(gas, render_indices):
         maxwell_speed_pdf(speed_grid, temperature_final),
         color="black",
         linewidth=1.7,
-        label=r"Maxwell distribution (final equilibrium)",
+        label=r"Theoretical equilibrium distribution",
         zorder=4,
     )
+    #axh.set_xlim(0.0, vmax)
+    #axh.set_ylim(0.0, 1.5)
     axh.set_xlim(0.0, vmax)
     axh.set_ylim(0.0, histogram_ymax)
     axh.set_autoscale_on(False)
-    axh.set_xlabel(r"Speed, $v$")
-    axh.set_ylabel(r"Probability density, $f(v)$")
+    axh.set_xlabel(r"Speed")
+    axh.set_ylabel(r"Probability density")
     axh.set_title("Speed distribution")
     axh.legend(loc="upper right", frameon=False)
     axh.set_axisbelow(True)
+    # add_grid_and_ticks(
+    #     axh,
+    #     x_major=peak_speed,
+    #     x_minor=peak_speed / 2.0,
+    #     y_major=analytical_peak_height / 4.0,
+    # )
     add_grid_and_ticks(
         axh,
-        x_major=peak_speed,
-        x_minor=peak_speed / 2.0,
-        y_major=analytical_peak_height / 4.0,
+        x_major=0.5,
+        x_minor=0.1,
+        y_major=0.25,
+        y_minor=0.05,
     )
 
+    # time_title = fig.suptitle(
+    #     rf"3D hard-sphere gas: $N={gas.n:,}$, $t={gas.time:.3f}$",
+    #     y=0.97,
+    # )
     time_title = fig.suptitle(
-        rf"3D hard-sphere gas: $N={gas.n:,}$, $t={gas.time:.3f}$",
+        rf"3D hard-sphere gas: $N={gas.n:g}$ particles",
         y=0.97,
     )
     return {
@@ -224,25 +263,60 @@ def update_figure(gas, artists):
     for rectangle, height in zip(artists["bars"], histogram):
         rectangle.set_height(float(height))
 
-    artists["time_title"].set_text(
-        rf"3D hard-sphere gas: $N={gas.n:,}$, $t={gas.time:.3f}$"
-    )
-
+    # artists["time_title"].set_text(
+    #     rf"3D hard-sphere gas: $N={gas.n:,}$, $t={gas.time:.3f}$"
+    # )
 
 def save_gif(frame_paths, gif_path):
-    """Assemble frames using one shared palette to reduce GIF colour flicker."""
+    """Create a GIF using a palette representative of all frames."""
     if not frame_paths:
-        raise RuntimeError("No PNG frames were generated; cannot create GIF.")
+        raise RuntimeError("No PNG frames were generated.")
 
-    rgb_frames = [Image.open(path).convert("RGB") for path in frame_paths]
+    rgb_frames = [Image.open(p).convert("RGB") for p in frame_paths]
+
     try:
-        shared_palette = rgb_frames[0].quantize(
-            colors=256, method=Image.Quantize.MEDIANCUT
+        # Construct a contact sheet from representative frames.
+        sample_indices = np.linspace(
+            0, len(rgb_frames) - 1,
+            min(len(rgb_frames), 100),
+            dtype=int
         )
+
+        thumb_size = (360, 162)
+        ncols = 8
+        nrows = int(np.ceil(len(sample_indices) / ncols))
+
+        sheet = Image.new(
+            "RGB",
+            (ncols * thumb_size[0], nrows * thumb_size[1]),
+            "white"
+        )
+
+        for k, idx in enumerate(sample_indices):
+            thumb = rgb_frames[idx].copy()
+            thumb.thumbnail(thumb_size, Image.Resampling.LANCZOS)
+
+            x = (k % ncols) * thumb_size[0]
+            y = (k // ncols) * thumb_size[1]
+
+            sheet.paste(thumb, (x, y))
+            thumb.close()
+
+        # Derive one palette from the complete animation.
+        palette = sheet.quantize(
+            colors=256,
+            method=Image.Quantize.MEDIANCUT
+        )
+        sheet.close()
+
         gif_frames = [
-            frame.quantize(palette=shared_palette, dither=Image.Dither.NONE)
+            frame.quantize(
+                palette=palette,
+                dither=Image.Dither.FLOYDSTEINBERG
+            )
             for frame in rgb_frames
         ]
+
         gif_frames[0].save(
             gif_path,
             save_all=True,
@@ -250,15 +324,17 @@ def save_gif(frame_paths, gif_path):
             duration=GIF_FRAME_DURATION_MS,
             loop=0,
             optimize=False,
-            disposal=2,
+            disposal=2
         )
+
         for frame in gif_frames:
             frame.close()
-        shared_palette.close()
+        palette.close()
+
     finally:
         for frame in rgb_frames:
             frame.close()
-
+    
 
 def main():
     OUTPUT.mkdir(exist_ok=True)
@@ -290,7 +366,7 @@ def main():
     for step, time, _, _ in gas.run(N_STEPS, sample_every=SAVE_EVERY):
         update_figure(gas, artists)
         frame_path = FRAME_DIR / f"frame_{frame_number:05d}.png"
-        artists["fig"].savefig(frame_path, dpi=120)
+        artists["fig"].savefig(frame_path, dpi=DPI)
         frame_number += 1
         last_saved_step = step
         if frame_number % 10 == 0:
@@ -301,7 +377,7 @@ def main():
     if last_saved_step != gas.steps or frame_number == 0:
         update_figure(gas, artists)
         frame_path = FRAME_DIR / f"frame_{frame_number:05d}.png"
-        artists["fig"].savefig(frame_path, dpi=120)
+        artists["fig"].savefig(frame_path, dpi=DPI)
         frame_number += 1
 
     # Save the last side-by-side state as a static figure as well.
