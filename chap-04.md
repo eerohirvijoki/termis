@@ -155,90 +155,90 @@ Since $(\partial h/\partial p)_T$ is known in terms of state variables, the only
 
 Here the fundamental relation {numref}`eq-fundamental-relation-du` necessary for the mathematical manipulations was assumed given and stated to originate from statistical mechanics. For those interested in how the fundamental relation is arrived at, the intermediate {numref}`sec-statistical-distribution` first provides a motivation for the statistical study of equilibrium properties, after which the advanced {numref}`sec-partition-function` illustrates the derivation of the fundamental relation. Those interested in following only the core path may jump over these two sections and continue with {numref}`sec-energy-balance-between-equilibrium-states`.
 
-(sec-statistical-distribution)=
-## <span class="intermediate"></span> Distribution of states in thermodynamic equilibrium
 
-The motion of atoms and molecules in ordinary fluids can often be approximated using classical Newtonian mechanics. In such case, the position $\bm{x}_i$ and the velocity $\bm{v}_i$ of an atom $i$, an individual one or part of a molecule, are assumed to evolve according to the ordinary differential equations
+(sec-statistical-distribution)=
+## <span class="intermediate"></span> Distribution of microscopic states in thermodynamic equilibrium
+
+The motion of atoms in ordinary fluids can often be approximated using classical Newtonian mechanics. In such a case, the position $\bm{x}_i$ and the velocity $\bm{v}_i$ of an atom $i$ of mass $m_i$ are assumed to evolve according to the ordinary differential equations
+
 :::{math}
+:label: eq-microscopic-equations
 \begin{aligned}
 \frac{d\bm{x}_i}{dt}&=\bm{v}_i,\\
 m_i\frac{d\bm{v}_i}{dt}&=\bm{F}_i,
 \end{aligned}
 :::
-where $\bm{F}_i=-\nabla_{\bm{x}_i}\Phi$ is the force exerted on the atom $i$, of mass $m_i$, by the other atoms. Although the mechanical treatment is classical, the potential $\Phi(\bm{x}_i,\ldots,\bm{x}_N)$ that depends on the positions of all of the atoms and the force $\bm{F}_i$ resulting from it implicitly account for the underlying electronic structure of matter. 
 
-When a large enough collection of atoms or molecules is studied for a long enough time without external perturbations in this manner, their energy is observed to distribute in a particular way. This is illustrated in {numref}`gif-maxwell-boltzmann-3d` with a simulation of identical hard spheres in box, that are allowed to move on straight paths apart from the occasional collisions with each other and the walls of the box. Even if each sphere at the beginning of the simulation has equal velocity into one direction, the collisions ultimately scatter the spheres and the distribution of sphere speeds equilibriate to a particular shape.
+where $\bm{F}_i=-\nabla_{\bm{x}_i}\Phi$ is the force exerted on atom $i$ by the other atoms. The potential energy function $\Phi(\bm{x}_1,\ldots,\bm{x}_N)$ depends on the positions of all atoms and accounts for their interactions. Although the mechanical treatment is classical, the potential energy function and the forces resulting from it implicitly account for the underlying electronic structure of matter.
+
+When a large enough collection of atoms is studied according to their microscopic equations of motion {numref}`eq-microscopic-equations` for a long enough time in the absence of external perturbations, the velocities of the atoms are observed to distribute in a particular way. This is illustrated in {numref}`gif-maxwell-boltzmann-3d` with a simulation of identical hard spheres in a box. In the simulation, the spheres are allowed to move along straight paths apart from the occasional elastic collisions with each other and the walls of the box. These collisions conserve the total kinetic energy of the spheres. Even if each sphere at the beginning of the simulation is given exactly the same velocity, the collisions ultimately scatter the speeds of the spheres, and the histogram of sphere speeds approaches a particular distribution. Furthermore, the larger the number of spheres in the simulated box, the smaller the relative fluctuations in the speed histogram become.
 
 :::{figure} ./gifs/maxwell_boltzmann_3d.gif
 :label: gif-maxwell-boltzmann-3d
 :width: 100%
-Simulation of hard speheres in a box. The colors indicate the instantinous speeds of the spheres. The spheres mimic the behaviour of monoatomic noble gases. Over time, the distribution sphere speeds relaxes towards a theoretical equilibrium distribution.
+Simulation of identical hard spheres in a box. The colors indicate the instantaneous speeds of the spheres. The spheres represent atoms in an idealized monoatomic gas. Over time, the distribution of sphere speeds relaxes towards the theoretical equilibrium distribution.
 :::
 
-The same behaviour is found for all collections of classical particles that behaves as hard spheres. The equilibrium distribution that describes the probability of finding a sphere of mass $m$ within a speed interval $[v,v+dv]$ can be derived analytically and obeys the Maxwell-Boltzmann speed distribution 
+For classical atoms with the kinetic energy $\frac{1}{2}m_i v^2$, the equilibrium speed distribution is given by the Maxwell-Boltzmann distribution. The probability of finding an atom of mass $m_i$ within a speed interval $[v,v+dv]$ is
+
 :::{math}
 :label: eq-maxwell-boltzmann-speed
-P(v)dv=\left(\frac{m}{2\pi k_BT}\right)^{3/2}4\pi v^2\exp\left(-\frac{mv^2}{2k_BT}\right)dv,
+P(v)\,dv =
+\left(\frac{m_i}{2\pi k_BT}\right)^{3/2}
+4\pi v^2
+\exp\left(-\frac{m_iv^2}{2k_BT}\right)dv,
 :::
-where $T$ is the temperature of the collection of spheres. Statistically, the temperature is related to the expectation value of the sphere energy
+
+where $T$ is the temperature of the equilibrium collection of atoms and $k_B=1.380649\times10^{-23}\,\text{J/K}$ is the Boltzmann constant. The product $k_BT$ has units of energy, and the temperature controls the width of the distribution as illustrated in {numref}`fig-maxwell-boltzmann-speed-distribution`.
+
+:::{figure} ./figs/fig-maxwell-boltzmann-speed-distribution.svg
+:label: fig-maxwell-boltzmann-speed-distribution
+:align: center
+:width: 80%
+The Maxwell-Boltzmann speed distribution for argon atoms at equilibrium at different temperatures.
+:::
+
+The speed distribution {numref}`eq-maxwell-boltzmann-speed` describes the probability of finding a classical atom with a speed between $v$ and $v+dv$. However, in equation {numref}`eq-microscopic-equations`, the classical state of an atom is described by its velocity $\bm{v}$ instead of its speed $v=|\bm{v}|$. In addition, the position $\bm{x}$ is needed to describe the complete state of the atom.
+The connection between the speed and velocity distributions follows from the volume element in velocity space. In spherical velocity coordinates, the differential volume element is
 :::{math}
-\frac{3}{2}k_bT=\int_0^\infty \frac{1}{2}mv^2P(v)dv.
+d^3\bm{v}=v^2\sin\theta\,dv\,d\theta\,d\phi.
 :::
-
-The distribution above describes the probability of finding a particle with a speed between $v$ and $v+dv$. However, the speed alone does not specify the velocity of a particle, since its direction must also be considered. In an equilibrium system without a preferred direction, the velocity distribution is isotropic. The probability of finding a particle with a velocity vector in a volume element $d^3\bm{v}$ of velocity space is therefore described by a probability density $f(\bm{v})$, such that
-
+In an equilibrium system without a preferred direction of motion, the velocity distribution is isotropic. Consequently, the probability of finding an atom with a velocity vector in a differential velocity space volume element $d^3\bm{v}$ centered around $\bm{v}$ is given by the Maxwell-Boltzmann velocity distribution
 :::{math}
-P(v)dv=\int_{|\bm{v}|\in[v,v+dv]} f(\bm{v})\,d\bm{v}=4\pi v^2 f(\bm v)\,dv.
+:label: eq-maxwell-boltzmann-velocity
+P(\bm{v})\,d^3\bm{v} =
+\left(\frac{m_i}{2\pi k_BT}\right)^{3/2}
+\exp\left(-\frac{m_i|\bm{v}|^2}{2k_BT}\right)d^3\bm{v}.
 :::
+Integrating this distribution over the velocity angles gives the speed distribution {numref}`eq-maxwell-boltzmann-speed`. The factor $4\pi v^2$ arises from the angular integration of the differential velocity space volume element while the exponential term containing the kinetic energy of the atom normalized against the temperature is present in both distributions.
 
-Consequently, the Maxwell–Boltzmann distribution of velocity vectors becomes
-
+In a collection of many atoms, the probability of finding a particular atom 1 within a velocity space volume $d^3\bm{v}_1$ around $\bm{v}_1$ and a particular atom 2 within a volume $d^3\bm{v}_2$ around $\bm{v}_2$ might at first be thought of as the joint probability
 :::{math}
-f(\bm{v})=
-\left(\frac{m}{2\pi k_BT}\right)^{3/2}
-\exp\left(-\frac{m|\bm{v}|^2}{2k_BT}\right).
+P(\bm{v}_1)P(\bm{v}_2)\,d^3\bm{v}_1d^3\bm{v}_2.
 :::
-
-The factor $4\pi v^2$ in the speed distribution accounts for the number of possible velocity directions corresponding to a given speed. It is therefore absent from the probability density defined directly in velocity space.
-
-The description can be extended from an individual particle to the complete collection of $N$ particles. A microscopic state of the collection is specified by the positions and momenta of every particle,
-
+However, the atoms interact through the forces between them, and their microscopic states are therefore not generally independent. To account for these interactions, the positions and velocities of all atoms must be considered simultaneously. The microscopic state of a collection of $N$ atoms is then described by the state vector
 :::{math}
-\bm\Gamma =(\bm{x}_1,\ldots,\bm{x}_N,\bm{p}_1,\ldots,\bm{p}_N),
+\bm\Gamma =
+(\bm{x}_1,\ldots,\bm{x}_N,\bm{p}_1,\ldots,\bm{p}_N),
 :::
-which together define a point in a $6N$-dimensional phase space. The equilibrium state of the collection can then be described by a probability distribution over this phase space.
-
-In the simulation above, the collection of particles is isolated, and its total energy remains constant. Such a system is described by the microcanonical ensemble. For a sufficiently large collection of particles, however, the statistical distribution observed for an individual particle approaches the Maxwell–Boltzmann distribution. This allows the equilibrium behaviour of a particle, or a smaller subsystem, to be described using the canonical ensemble, in which the subsystem is assumed to be in thermal contact with a much larger environment.
-
-In the canonical ensemble, the probability of finding the system in a particular microscopic state is proportional to the number of accessible states of the surrounding environment compatible with that state. Since the energy available to the environment depends on the energy of the system, states with higher energy become progressively less probable. The resulting equilibrium probability density takes the form
-
+where $\bm{p}_i=m_i\bm{v}_i$ is the momentum of atom $i$. The state vector defines a point in a $6N$-dimensional phase space, with the differential volume element being
 :::{math}
-\rho(\bm\Gamma)=\frac{1}{Z_N}
-\exp\left[-\frac{H_N(\bm{\Gamma})}{k_BT}\right],
+d\bm\Gamma=d^3\bm{x}_1\ldots d^3\bm{x}_N d^3\bm{p}_1\ldots d^3\bm{p}_N.
 :::
-
-where $H_N$ is the Hamiltonian, representing the total energy of the collection, and $Z_N$ is a normalisation factor. The parameter $T$ is the temperature of the environment.
-
-For particles interacting through position-dependent forces, the Hamiltonian consists of the kinetic and potential energies,
-
+If the collection of atoms described by the state vector $\bm{\Gamma}$ is kept in a fixed volume $V$ and allowed to exchange energy with its surroundings at a fixed temperature $T$, its equilibrium distribution is given by the canonical distribution. The probability of finding the collection in a differential phase space volume element $d\bm\Gamma$ around $\bm\Gamma$ is then
+:::{math}
+P(\bm\Gamma)\,d\bm\Gamma=\frac{\exp\left(-\frac{H_N(\bm\Gamma)}{k_BT}\right)d\bm{\Gamma}}{\displaystyle\int_{V^N}\int_{\mathbb{R}^{3N}}\exp\left(-\frac{H_N(\bm\Gamma)}{k_BT}\right)d\bm{\Gamma}},
+:::
+where $H_N$ is the Hamiltonian, representing the total energy of the collection,
 :::{math}
 H_N(\bm\Gamma)=\sum_{i=1}^{N}\frac{|\bm{p}_i|^2}{2m_i}+\Phi(\bm{x}_1,\ldots,\bm{x}_N).
 :::
-
-The potential energy $\Phi$ accounts for the interactions between particles and determines how probable different configurations of their positions are. For example, in the hard-sphere model, configurations in which two spheres overlap are inaccessible and have infinite potential energy, whereas configurations without overlaps have zero potential energy. For more general interactions, the potential energy varies continuously with the particle positions and contributes directly to the probability of each microscopic state.
-
-Since the Hamiltonian contains both kinetic and potential energy, the equilibrium distribution must account for both. In particular, considering only the kinetic energy would fail to describe the probability of different particle configurations and therefore the spatial structure arising from intermolecular interactions.
-
-The normalisation factor $Z_N$, known as the canonical partition function, is obtained by integrating the probability density over the entire accessible phase space. For $N$ identical classical particles, it is conventionally defined as
-
+The normalization factor used in the canonical distribution is related to the canonical partition function,
 :::{math}
 :label: eq-canonical-partition-function
-Z_N(T,V)=\frac{1}{N!h^{3N}}\int_{\mathcal V^N}\int_{\mathbb R^{3N}}\exp\left[-\frac{H_N(\bm{\Gamma})}{k_BT}\right]\,d^{3N}\bm{p}\,d^{3N}\bm{x}.
+Z_N(T,V)=\frac{1}{N!h^{3N}}\int_{V^N}\int_{\mathbb{R}^{3N}}\exp\left(-\frac{H_N(\bm\Gamma)}{k_BT}\right)\,d\bm{\Gamma}.
 :::
-
-Here, $h$ is Planck's constant. The factor $N!$ accounts for the indistinguishability of identical particles, while $h^{3N}$ provides the conventional phase-space normalisation, making the partition function dimensionless. These factors do not alter the classical equations of motion or the resulting probability distribution of particle velocities.
-
-The partition function contains the statistical description of the equilibrium system. Its dependence on temperature, volume and the number of particles provides the starting point for constructing the macroscopic thermodynamic properties.
+Here, $h$ is Planck's constant. The factor $N!$ accounts for the indistinguishability of identical atoms, while $h^{3N}$ provides the conventional phase-space normalization, making the partition function dimensionless. The partition function depends on the number of atoms, the temperature, the volume and the potential energy function describing their interactions. It contains the statistical description of the microscopic physics of a material volume and provides the foundation from which the fundamental relation and the rest of the thermodynamic framework is derived.
 
 
 (sec-partition-function)=
