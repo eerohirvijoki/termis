@@ -153,7 +153,7 @@ du&=dh-pdv-vdp\\
 :::
 Since $(\partial h/\partial p)_T$ is known in terms of state variables, the only unknown left is $(\partial h/\partial T)_p$. This one, too, can be determined by considering how a material volume reacts to heating.
 
-Here the fundamental relation {numref}`eq-fundamental-relation-du` necessary for the mathematical manipulations was assumed given and stated to originate from statistical mechanics. For those interested in how the fundamental relation is arrived at, the intermediate {numref}`sec-statistical-distribution` first provides a motivation for the statistical study of equilibrium properties, after which the advanced {numref}`sec-partition-function` illustrates the derivation of the fundamental relation. Those interested in following only the core path may jump over these two sections and continue with {numref}`sec-energy-balance-between-equilibrium-states`.
+Here the fundamental relation {numref}`eq-fundamental-relation-du` necessary for the mathematical manipulations was assumed given and stated to originate from statistical mechanics. For those interested in how the fundamental relation is arrived at, the intermediate {numref}`sec-statistical-distribution` first provides a motivation for the statistical study of equilibrium properties, after which the advanced {numref}`sec-fundamental-relation` illustrates the derivation of the fundamental relation. Those interested in following only the core path may jump over these two sections and continue with {numref}`sec-energy-balance-between-equilibrium-states`.
 
 
 (sec-statistical-distribution)=
@@ -171,15 +171,15 @@ m_i\frac{d\bm{v}_i}{dt}&=\bm{F}_i,
 
 where $\bm{F}_i=-\nabla_{\bm{x}_i}\Phi$ is the force exerted on atom $i$ by the other atoms. The potential energy function $\Phi(\bm{x}_1,\ldots,\bm{x}_N)$ depends on the positions of all atoms and accounts for their interactions. Although the mechanical treatment is classical, the potential energy function and the forces resulting from it implicitly account for the underlying electronic structure of matter.
 
-When a large enough collection of atoms is studied according to their microscopic equations of motion {numref}`eq-microscopic-equations` for a long enough time in the absence of external perturbations, the velocities of the atoms are observed to distribute in a particular way. This is illustrated in {numref}`gif-maxwell-boltzmann-3d` with a simulation of identical hard spheres in a box. In the simulation, the spheres are allowed to move along straight paths apart from the occasional elastic collisions with each other and the walls of the box. These collisions conserve the total kinetic energy of the spheres. Even if each sphere at the beginning of the simulation is given exactly the same velocity, the collisions ultimately scatter the speeds of the spheres, and the histogram of sphere speeds approaches a particular distribution. Furthermore, the larger the number of spheres in the simulated box, the smaller the relative fluctuations in the speed histogram become.
+When a large enough collection of atoms is studied according to their microscopic equations of motion {numref}`eq-microscopic-equations` for a long enough time in the absence of external perturbations, the velocities of the atoms are observed to distribute in a particular way. This is illustrated in {numref}`gif-maxwell-boltzmann-3d` with a simulation of identical hard spheres in a box. In the simulation, the spheres are allowed to move along straight paths apart from the occasional elastic collisions with each other and the walls of the box. Even if each sphere at the beginning of the simulation is given exactly the same velocity vector, the collisions ultimately scatter the velocities of the spheres, and the histogram of sphere speeds approaches a particular distribution, fluctuating around an equilibrium. Furthermore, the larger the number of spheres in the simulated box, the smaller the relative fluctuations in the speed histogram become.
 
 :::{figure} ./gifs/maxwell_boltzmann_3d.gif
 :label: gif-maxwell-boltzmann-3d
 :width: 100%
-Simulation of identical hard spheres in a box. The colors indicate the instantaneous speeds of the spheres. The spheres represent atoms in an idealized monoatomic gas. Over time, the distribution of sphere speeds relaxes towards the theoretical equilibrium distribution.
+Simulation of identical hard spheres in a box, resembling atoms of an idealized monoatomic gas. The colors indicate the instantaneous speeds of the spheres. Over time, the histogram of sphere speeds relaxes towards the theoretical equilibrium distribution.
 :::
 
-For classical atoms with the kinetic energy $\frac{1}{2}m_i v^2$, the equilibrium speed distribution is given by the Maxwell-Boltzmann distribution. The probability of finding an atom of mass $m_i$ within a speed interval $[v,v+dv]$ is
+For classical atoms with the kinetic energy $\frac{1}{2}m_i v^2$, the theoretical equilibrium speed distribution is given by the Maxwell-Boltzmann distribution. The probability of finding an atom of mass $m_i$ within a speed interval $[v,v+dv]$ is
 
 :::{math}
 :label: eq-maxwell-boltzmann-speed
@@ -203,14 +203,14 @@ The connection between the speed and velocity distributions follows from the vol
 :::{math}
 d^3\bm{v}=v^2\sin\theta\,dv\,d\theta\,d\phi.
 :::
-In an equilibrium system without a preferred direction of motion, the velocity distribution is isotropic. Consequently, the probability of finding an atom with a velocity vector in a differential velocity space volume element $d^3\bm{v}$ centered around $\bm{v}$ is given by the Maxwell-Boltzmann velocity distribution
+In an equilibrium system without a preferred direction of motion, the velocity distribution can be assumed isotropic. Consequently, the probability of finding an atom with a velocity vector in a differential velocity space volume element $d^3\bm{v}$ centered around $\bm{v}$ is given by the Maxwell-Boltzmann velocity distribution
 :::{math}
 :label: eq-maxwell-boltzmann-velocity
 P(\bm{v})\,d^3\bm{v} =
 \left(\frac{m_i}{2\pi k_BT}\right)^{3/2}
 \exp\left(-\frac{m_i|\bm{v}|^2}{2k_BT}\right)d^3\bm{v}.
 :::
-Integrating this distribution over the velocity angles gives the speed distribution {numref}`eq-maxwell-boltzmann-speed`. The factor $4\pi v^2$ arises from the angular integration of the differential velocity space volume element while the exponential term containing the kinetic energy of the atom normalized against the temperature is present in both distributions.
+Integrating this distribution over the velocity angles gives the speed distribution {numref}`eq-maxwell-boltzmann-speed`. The factor $4\pi v^2$ present in the speed distribution arises from the angular integration of the differential velocity space volume element while the exponential term containing the kinetic energy of the atom normalized against the temperature is present in both distributions.
 
 In a collection of many atoms, the probability of finding a particular atom 1 within a velocity space volume $d^3\bm{v}_1$ around $\bm{v}_1$ and a particular atom 2 within a volume $d^3\bm{v}_2$ around $\bm{v}_2$ might at first be thought of as the joint probability
 :::{math}
@@ -225,26 +225,108 @@ where $\bm{p}_i=m_i\bm{v}_i$ is the momentum of atom $i$. The state vector defin
 :::{math}
 d\bm\Gamma=d^3\bm{x}_1\ldots d^3\bm{x}_N d^3\bm{p}_1\ldots d^3\bm{p}_N.
 :::
-If the collection of atoms described by the state vector $\bm{\Gamma}$ is kept in a fixed volume $V$ and allowed to exchange energy with its surroundings at a fixed temperature $T$, its equilibrium distribution is given by the canonical distribution. The probability of finding the collection in a differential phase space volume element $d\bm\Gamma$ around $\bm\Gamma$ is then
+If the collection of atoms described by the state vector $\bm{\Gamma}$ is kept in a fixed volume $V$ and allowed to exchange energy with its surroundings at a fixed temperature $T$, its equilibrium distribution is given by the canonical distribution. The probability of finding the collection of atoms in a differential phase space volume element $d\bm\Gamma$ around the state vector $\bm\Gamma$ is then
 :::{math}
-P(\bm\Gamma)\,d\bm\Gamma=\frac{\exp\left(-\frac{H_N(\bm\Gamma)}{k_BT}\right)d\bm{\Gamma}}{\displaystyle\int_{V^N}\int_{\mathbb{R}^{3N}}\exp\left(-\frac{H_N(\bm\Gamma)}{k_BT}\right)d\bm{\Gamma}},
+:label: eq-canonical-distribution
+P(\bm\Gamma)\,d\bm\Gamma=\frac{\exp\left(-\frac{H(\bm\Gamma)}{k_BT}\right)d\bm{\Gamma}}{\int_{V^N}\int_{(\mathbb{R}^{3})^N}\exp\left(-\frac{H(\bm\Gamma)}{k_BT}\right)d\bm{\Gamma}},
 :::
-where $H_N$ is the Hamiltonian, representing the total energy of the collection,
+where the integration $\int_{V^N}\int_{(\mathbb{R}^{3})^N}$ refers to spatial integration over the volume $V$ and momentum integration over the entire $\mathbb{R}^3$ for each of the $N$ atoms. The function $H_N$ in the distribution is the Hamiltonian, representing the total energy of the atoms in the collection
 :::{math}
-H_N(\bm\Gamma)=\sum_{i=1}^{N}\frac{|\bm{p}_i|^2}{2m_i}+\Phi(\bm{x}_1,\ldots,\bm{x}_N).
+H(\bm\Gamma)=\sum_{i=1}^{N}\frac{|\bm{p}_i|^2}{2m_i}+\Phi(\bm{x}_1,\ldots,\bm{x}_N).
 :::
-The normalization factor used in the canonical distribution is related to the canonical partition function,
+While the the propability distribution {numref}`eq-canonical-distribution` may appear intimidating, it is only the generalization of the Maxwell-Boltzmann velocity distribution to account for the interaction between the atoms.
+
+
+The normalization factor used in the canonical distribution {numref}`eq-canonical-distribution` finally provides the canonical partition function
 :::{math}
 :label: eq-canonical-partition-function
-Z_N(T,V)=\frac{1}{N!h^{3N}}\int_{V^N}\int_{\mathbb{R}^{3N}}\exp\left(-\frac{H_N(\bm\Gamma)}{k_BT}\right)\,d\bm{\Gamma}.
+Z(T,V)=\frac{1}{N!h^{3N}}\int_{V^N}\int_{(\mathbb{R}^{3})^N}\exp\left(-\frac{H(\bm\Gamma)}{k_BT}\right)\,d\bm{\Gamma},
 :::
-Here, $h$ is Planck's constant. The factor $N!$ accounts for the indistinguishability of identical atoms, while $h^{3N}$ provides the conventional phase-space normalization, making the partition function dimensionless. The partition function depends on the number of atoms, the temperature, the volume and the potential energy function describing their interactions. It contains the statistical description of the microscopic physics of a material volume and provides the foundation from which the fundamental relation and the rest of the thermodynamic framework is derived.
+where $h$ is Planck's constant. The factor $N!$ accounts for the indistinguishability of identical atoms, while $h^{3N}$ provides the conventional phase-space normalization, making the partition function dimensionless. In terms of the partition function, the canonical distribution can be written
+:::{math}
+P(\bm{\Gamma})=\frac{\exp\left(-\frac{H(\bm{\Gamma})}{k_BT}\right)}{Z(T,V) N!h^{3N}}
+:::
+The partition function depends on the number of atoms, the temperature, the volume and the potential energy function describing their interactions. It contains the statistical description of equilibrium microscopic physics of a material volume and provides the foundation from which the fundamental relation and the rest of the thermodynamic framework is derived.
 
+(sec-fundamental-relation)=
+## <span class="advanced"></span> Derivation of the fundamental relation
 
-(sec-partition-function)=
-## <span class="advanced"></span> Derivation of the fundamental relation from statistical mechanics
+The canonical partition function {numref}`eq-canonical-partition-function` motivated in {numref}`sec-statistical-distribution` has depends on temperature and volume in a way that enables derivation of the fundamental relation and leads to the statistical definitions of entropy, internal energy, and pressure. To see how such results emerge, one starts by computing the derivatives of the partition function. 
 
+Since temperature in the partition function appears only inside the integral, differentiation with respect to it can be taken inside the integral and results in
+:::{math}
+\begin{aligned}
+\left(\frac{\partial Z}{\partial T}\right)_V&=\frac{1}{N!h^{3N}}\int_{V^N}\int_{(\mathbb{R}^{3})^N}\frac{\partial}{\partial T}\exp\left(-\frac{H(\bm\Gamma)}{k_BT}\right)\,d\bm{\Gamma}\\
+&=\frac{1}{k_BT^2}\frac{1}{N!h^{3N}}\int_{V^N}\int_{(\mathbb{R}^{3})^N}H(\bm{\Gamma})\exp\left(-\frac{H(\bm\Gamma)}{k_BT}\right)\,d\bm{\Gamma}.
+\end{aligned}
+:::
+Dividing the above expression with the partition function enables one to identify the presence of the canonical distribution
+:::{math}
+\begin{aligned}
+\frac{1}{Z}\left(\frac{\partial Z}{\partial T}\right)_V&=\frac{1}{k_BT^2}\frac{\int_{V^N}\int_{(\mathbb{R}^{3})^N}H(\bm{\Gamma})\exp\left(-\frac{H(\bm\Gamma)}{k_BT}\right)\,d\bm{\Gamma}}{\int_{V^N}\int_{(\mathbb{R}^{3})^N}\exp\left(-\frac{H(\bm\Gamma)}{k_BT}\right)\,d\bm{\Gamma}}\\
+&=\frac{1}{k_BT^2}\int_{V^N}\int_{(\mathbb{R}^{3})^N}H(\bm{\Gamma})P(\bm{\Gamma})d\bm{\Gamma}.
+\end{aligned}
+:::
+The integral term on the right is the statistical expectation value for the system's microscopic total energy $H$, and provides the definition for the equilibrium internal energy
+:::{math}
+U=\int_{V^N}\int_{(\mathbb{R}^{3})^N}H(\bm{\Gamma})P(\bm{\Gamma})d\bm{\Gamma}.
+:::
+The internal energy $U$ can therefore be expressed in terms of the temperature derivative of the logarihm of the partition function
+:::{math}
+U=k_BT^2\frac{1}{Z}\left(\frac{\partial Z}{\partial T}\right)_V=k_BT^2\left(\frac{\partial \ln Z}{\partial T}\right)_V.
+:::
 
+Calculating the derivative of the partition function with respect to volume is more involved for part of the integration domain for the function is the spatial volume $V$ itself. To carry it out, one uses a particular mathematical trick made famous by the late Richard Feynman. Instead of trying to calculate the volume derivative directly, one introduces a parameter-dependent volume $V(\epsilon)$ that coincides with the original volume at $\epsilon=0$, meaning $V(0)=V$. The trick is that the missing volume derivative is then obtained by calculating the $\epsilon$-derivative at $\epsilon=0$ and using the chain rule of differentiation
+:::{math}
+\frac{dZ(T,V(\epsilon))}{d\epsilon}\Big|_{\epsilon=0}=\left(\frac{\partial Z}{\partial V}\right)_T\frac{dV_\epsilon}{d\epsilon}\Big|_{\epsilon=0}.
+:::
+At first, the trick of introducing a parameter-dependent volume might seem to lead nowhere. The volume $V(\epsilon)$ in the partition function $Z(T,V(\epsilon))$ is still appearing as the spatial integration domain for each atom 
+:::{math}
+Z(T,V(\epsilon))=\frac{1}{N!h^{3N}}\int_{V(\epsilon)^N}\int_{(\mathbb{R}^{3})^N}\exp\left(-\frac{H(\bm\Gamma)}{k_BT}\right)\,d\bm{\Gamma}.
+:::
+However, if the parameter-depedendent volume $V(\epsilon)$ is chosen to result from artificial flow along a vector field $\bm{u}$, the situation becomes analogous to differentiating time-dependent integrals over material volumes. Instead of time, though, the parameter of interest is $\epsilon$. In such case, one may apply the Leibniz integral differentiation formula to take the $\epsilon$-derivative of $Z(T,V(\epsilon))$ inside the integral. The appropriate vector field $\bm{u}(\bm{x})$ to induce a change in the spatial domain volume only is isotropic and given by
+:::{math}
+\bm{u}(\bm{x})=\frac{1}{3}\bm{x}.
+:::
+The flow map $\bm{\psi}_\epsilon(\bm{x})$ associated with this flow is given by 
+:::{math}
+\bm{\psi}_\epsilon(\bm{x})=e^{\epsilon/3}\bm{x}
+:::
+and satisfies the standard ordinary flow map differential equation
+:::{math}
+\frac{d}{d\epsilon}\bm{\psi}_\epsilon(\bm{x})=\bm{u}(\bm{\psi}_\epsilon(\bm{x})), \qquad \bm{\psi}_0(\bm{x})=\bm{x}.
+:::
+Under the flow of vector field $\bm{u}$, the volume $V$ of a spatial domain is transformed into the $\epsilon$-dependent volume
+:::{math}
+V(\epsilon)=e^\epsilon V,
+:::
+which follows from solving
+:::{math}
+\frac{dV(\epsilon)}{d\epsilon}=\frac{d}{d\epsilon}\int_{V(\epsilon)}d^3\bm{x}=\int_{V(\epsilon)}\nabla\cdot\bm{u}d^3\bm{x}=\int_{V(\epsilon)}d^3\bm{x}=V(\epsilon),
+:::
+subject to the initial condition $V(0)=V$. 
+
+Using the Leibniz formula to differentiate "time-dependent" volume integrals, one may then compute
+:::{math}
+\frac{dZ(T,V(\epsilon))}{d\epsilon}=\frac{1}{N!h^{3N}}\int_{V(\epsilon)^N}\int_{(\mathbb{R}^3)^N}\sum_{i=1}^{N}\nabla_{\bm{x}_i}\cdot\left[\bm{u}(\bm{x}_i) e^{-\frac{H(\bm{\Gamma})}{k_BT}}\right] d\bm{\Gamma}.
+:::
+Here, the explicit derivative of the integrand with respect to $\epsilon$ vanishes because the Hamiltonian $H$ has no explicit dependence on $\epsilon$, leaving only the divergence term left. Of them, there are a total of $N$ pieces summed together, since the spatial coordinate $\bm{x}_i$ of each atom is integrated over the volume $V(\epsilon)$. The sum of the divergences can is then straightforward to compute using the chainrule andbe computed as is
+:::{math}
+\begin{aligned}
+&\sum_{i=1}^{N}\nabla_{\bm{x}_i}\cdot\left[\bm{u}(\bm{x}_i)\exp\left(-\frac{H(\bm{\Gamma})}{k_BT}\right)\right]\\
+&=\sum_{i=1}^{N}\left[\underbrace{\nabla_{\bm{x}_i}\cdot\bm{u}(\bm{x}_i)}_{=1}\exp\left(-\frac{H(\bm{\Gamma})}{k_BT}\right)+\bm{u}(\bm{x}_i)\cdot\nabla_{\bm{x}_i}\exp\left(-\frac{H(\bm{\Gamma})}{k_BT}\right)\right]\\
+&=\exp\left(-\frac{H(\bm{\Gamma})}{k_BT}\right)\sum_{i=1}^{N}\left[1-\frac{1}{k_BT}\bm{u}(\bm{x}_i)\cdot\nabla_{\bm{x}_i}H(\bm{\Gamma})\right]\\
+&=\exp\left(-\frac{H(\bm{\Gamma})}{k_BT}\right)\left[N+\frac{1}{3k_BT}\sum_{i=1}^{N}\bm{x}_i\cdot\bm{F}_i\right]
+\end{aligned}
+:::
+Substituting this into the $\epsilon$-derivative above one finds
+:::{math}
+\frac{dZ(T,V(\epsilon))}{d\epsilon}=\frac{1}{N!h^{3N}}\int_{V(\epsilon)^N}\int_{(\mathbb{R}^3)^N}e^{-\frac{H(\bm{\Gamma})}{k_BT}}\left[N+\frac{1}{3k_BT}\sum_{i=1}^{N}\bm{x}_i\cdot\bm{F}_i\right] d\bm{\Gamma}
+:::
+Evaluating the derivative at $\epsilon=0$ and dividing by the partition function, the result can be expressed in terms of an expectation value with respect to the canonical distribution
+:::{math}
+\frac{1}{Z}\frac{dZ(T,V(\epsilon))}{d\epsilon}\Big|_{\epsilon=0}=N+\frac{1}{3k_BT}\int_{V^N}\int_{(\mathbb{R}^3)^N}\sum_{i=1}^{N}\bm{x}_i\cdot\bm{F}_i\,P(\bm{\Gamma}) d\bm{\Gamma}
+:::
 
 
 (sec-energy-balance-between-equilibrium-states)=
